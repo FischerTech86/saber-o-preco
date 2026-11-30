@@ -17,7 +17,7 @@
       overflow-x: hidden;
     }
 
-    /* FUNDO ESTILO MOSAICO INCLINADO (ROBLOX) COM TEMA DE MERCADO */
+    /* MOSAICO INCLINADO ESTILO ROBLOX COM FOTOS REALISTAS DE MERCADO */
     .market-mosaic-wrap {
       position: fixed;
       inset: -25%;
@@ -42,26 +42,29 @@
       }
     }
     .market-tile {
+      position: relative;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
-      opacity: 0.34;
-      filter: brightness(0.75) saturate(1.15);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      background-color: #0f172a;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      opacity: 0.42;
+      filter: brightness(0.75) contrast(1.08);
       user-select: none;
     }
+    .market-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .market-tile.highlight {
-      opacity: 0.72;
-      filter: brightness(1) saturate(1.25);
-      border-color: rgba(255, 255, 255, 0.24);
+      opacity: 0.85;
+      filter: brightness(0.98) contrast(1.12);
+      border-color: rgba(255, 255, 255, 0.28);
     }
     .market-tile.dim {
-      opacity: 0.18;
+      opacity: 0.22;
       filter: brightness(0.55) blur(0.6px);
     }
 
@@ -71,8 +74,8 @@
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.38) 0%, rgba(5, 8, 17, 0.78) 65%, rgba(5, 8, 17, 0.94) 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.45) 0%, rgba(5, 8, 17, 0.70) 55%, rgba(5, 8, 17, 0.95) 100%);
+        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.32) 0%, rgba(5, 8, 17, 0.76) 65%, rgba(5, 8, 17, 0.94) 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.68) 55%, rgba(5, 8, 17, 0.95) 100%);
     }
 
     body.light-mode {
@@ -98,141 +101,9 @@
   </style>
 </head>
 <body class="relative antialiased">
-  <!-- MOSAICO INCLINADO DE COMPRAS DE MERCADO -->
+  <!-- MOSAICO INCLINADO COM FOTOS REALISTAS DE SUPERMERCADO -->
   <div class="market-mosaic-wrap" aria-hidden="true">
-    <div class="market-mosaic">
-      <div class="market-tile dim bg-gradient-to-br from-emerald-700 to-teal-950">
-        <span class="text-5xl mb-1.5">🥦🍎</span>
-        <span class="text-xs font-black tracking-wider text-emerald-100">HORTIFRUTI</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-amber-600 to-orange-950">
-        <span class="text-5xl mb-1.5">🥖🥐</span>
-        <span class="text-xs font-black tracking-wider text-amber-100">PADARIA</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-orange-500 via-amber-600 to-red-900">
-        <span class="text-5xl mb-1.5">🛒🏷️</span>
-        <span class="text-sm font-black tracking-wider text-white">SUPER OFERTA</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-sky-700 to-blue-950">
-        <span class="text-5xl mb-1.5">🥛🧀</span>
-        <span class="text-xs font-black tracking-wider text-sky-100">LATICÍNIOS</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-lime-600 to-emerald-950">
-        <span class="text-5xl mb-1.5">🍌🍓</span>
-        <span class="text-sm font-black tracking-wider text-white">FEIRA FRESCA</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-rose-700 to-red-950">
-        <span class="text-5xl mb-1.5">🥩🍗</span>
-        <span class="text-xs font-black tracking-wider text-rose-100">AÇOUGUE</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-cyan-700 to-slate-900">
-        <span class="text-5xl mb-1.5">🧴🫧</span>
-        <span class="text-xs font-black tracking-wider text-cyan-100">LIMPEZA</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-yellow-600 to-amber-950">
-        <span class="text-5xl mb-1.5">🍚🫘</span>
-        <span class="text-xs font-black tracking-wider text-yellow-100">MERCEARIA</span>
-      </div>
-
-      <div class="market-tile highlight bg-gradient-to-br from-emerald-600 to-green-950">
-        <span class="text-5xl mb-1.5">🥑🥕</span>
-        <span class="text-sm font-black tracking-wider text-white">ORGÂNICOS</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-purple-700 to-indigo-950">
-        <span class="text-5xl mb-1.5">🧃🥤</span>
-        <span class="text-xs font-black tracking-wider text-purple-100">BEBIDAS</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-orange-600 to-amber-950">
-        <span class="text-5xl mb-1.5">🛍️💰</span>
-        <span class="text-xs font-black tracking-wider text-orange-100">ECONOMIA</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-950">
-        <span class="text-5xl mb-1.5">🧾📊</span>
-        <span class="text-sm font-black tracking-wider text-white">MENOR PREÇO</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-teal-700 to-emerald-950">
-        <span class="text-5xl mb-1.5">🐟🦐</span>
-        <span class="text-xs font-black tracking-wider text-teal-100">PEIXARIA</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-amber-700 to-stone-950">
-        <span class="text-5xl mb-1.5">☕🍪</span>
-        <span class="text-xs font-black tracking-wider text-amber-100">CAFÉ & DOCES</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-rose-600 to-orange-900">
-        <span class="text-5xl mb-1.5">🍉🍍</span>
-        <span class="text-sm font-black tracking-wider text-white">SÓ HOJE</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-indigo-700 to-slate-950">
-        <span class="text-5xl mb-1.5">🧊🍨</span>
-        <span class="text-xs font-black tracking-wider text-indigo-100">CONGELADOS</span>
-      </div>
-
-      <div class="market-tile bg-gradient-to-br from-red-700 to-rose-950">
-        <span class="text-5xl mb-1.5">🍅🧅</span>
-        <span class="text-xs font-black tracking-wider text-red-100">TEMPEROS</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-amber-500 to-orange-800">
-        <span class="text-5xl mb-1.5">🧺🥖</span>
-        <span class="text-sm font-black tracking-wider text-white">CESTA BÁSICA</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-sky-800 to-slate-950">
-        <span class="text-5xl mb-1.5">🪥🧼</span>
-        <span class="text-xs font-black tracking-wider text-sky-100">HIGIENE</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-emerald-700 to-slate-950">
-        <span class="text-5xl mb-1.5">🥗🥬</span>
-        <span class="text-xs font-black tracking-wider text-emerald-100">VERDURAS</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-orange-800 to-stone-950">
-        <span class="text-5xl mb-1.5">🍝🥫</span>
-        <span class="text-xs font-black tracking-wider text-orange-100">MASSAS</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-teal-600 to-cyan-950">
-        <span class="text-5xl mb-1.5">🛒✨</span>
-        <span class="text-sm font-black tracking-wider text-white">OPTIMOS</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-yellow-700 to-orange-950">
-        <span class="text-5xl mb-1.5">🥚🧈</span>
-        <span class="text-xs font-black tracking-wider text-yellow-100">MATINAIS</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-slate-700 to-slate-950">
-        <span class="text-5xl mb-1.5">📦🏪</span>
-        <span class="text-xs font-black tracking-wider text-slate-200">ATACADO</span>
-      </div>
-
-      <div class="market-tile dim bg-gradient-to-br from-green-800 to-slate-950">
-        <span class="text-5xl mb-1.5">🍇🍊</span>
-        <span class="text-xs font-black tracking-wider text-green-100">FRUTAS</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-pink-700 to-rose-950">
-        <span class="text-5xl mb-1.5">🧁🍩</span>
-        <span class="text-xs font-black tracking-wider text-pink-100">CONFEITARIA</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-orange-600 to-red-950">
-        <span class="text-5xl mb-1.5">🔥🏷️</span>
-        <span class="text-sm font-black tracking-wider text-white">SALDÃO</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-blue-800 to-slate-950">
-        <span class="text-5xl mb-1.5">🧴🧻</span>
-        <span class="text-xs font-black tracking-wider text-blue-100">UTILIDADES</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-amber-600 to-yellow-950">
-        <span class="text-5xl mb-1.5">🥜🍯</span>
-        <span class="text-xs font-black tracking-wider text-amber-100">NATURAIS</span>
-      </div>
-      <div class="market-tile dim bg-gradient-to-br from-indigo-800 to-slate-950">
-        <span class="text-5xl mb-1.5">🐾🦴</span>
-        <span class="text-xs font-black tracking-wider text-indigo-100">PET SHOP</span>
-      </div>
-      <div class="market-tile highlight bg-gradient-to-br from-emerald-500 to-teal-900">
-        <span class="text-5xl mb-1.5">🥬🥒</span>
-        <span class="text-sm font-black tracking-wider text-white">DIRETO HORTA</span>
-      </div>
-      <div class="market-tile bg-gradient-to-br from-slate-800 to-zinc-950">
-        <span class="text-5xl mb-1.5">💳🛒</span>
-        <span class="text-xs font-black tracking-wider text-slate-200">CAIXA RÁPIDO</span>
-      </div>
-    </div>
+    <div id="market-mosaic" class="market-mosaic"></div>
   </div>
   <div class="bg-overlay"></div>
 
@@ -260,7 +131,10 @@
       </div>
     </div>
 
-    <div class="justify-self-end">
+    <div class="justify-self-end flex items-center gap-2">
+      <button id="btn-logout-top" type="button" onclick="handleLogout()" class="hidden surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-red-500/60 text-xs font-medium px-3 py-2 rounded-2xl text-red-400 shadow-lg transition cursor-pointer">
+        Sair
+      </button>
       <button type="button" onclick="toggleSettings(true)" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 text-xs sm:text-sm font-medium px-4 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition cursor-pointer">
         <span class="text-[#f97316]">⚙️</span>
         <span>Configurações</span>
@@ -315,6 +189,34 @@
         </div>
       </form>
     </div>
+  </section>
+
+  <!-- TELA LOGADA: BUSCADOR DE OFERTAS E PREÇOS -->
+  <section id="app-home-view" class="hidden relative z-10 min-h-[calc(100vh-84px)] max-w-5xl mx-auto px-4 py-10 flex flex-col items-center justify-center text-center">
+    <div class="mb-6">
+      <div class="text-4xl sm:text-5xl font-black tracking-tight">
+        <span class="text-[#f97316]">Optimos</span><span class="text-white">Store</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 text-muted-adaptive mt-2">
+        Olá, <strong id="welcome-user" class="text-[#fb923c]">Visitante</strong>! Pesquise produtos, ofertas ou categorias de mercado.
+      </p>
+    </div>
+
+    <form onsubmit="searchProducts(event)" class="w-full max-w-2xl flex items-center surface-card bg-[#0f172a]/95 border border-slate-700 focus-within:border-[#f97316] rounded-2xl overflow-hidden shadow-2xl">
+      <input id="search-input" type="text" placeholder="Pesquisar produtos, ofertas ou categorias..." class="input-field flex-1 bg-transparent px-5 py-3.5 text-sm outline-none" />
+      <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold px-5 py-3.5 text-sm transition cursor-pointer">
+        🔍 Buscar
+      </button>
+    </form>
+
+    <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs">
+      <button type="button" onclick="quickSearch('Arroz 5kg')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1.5 rounded-full cursor-pointer">🍚 Arroz 5kg</button>
+      <button type="button" onclick="quickSearch('Café Torrado 500g')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1.5 rounded-full cursor-pointer">☕ Café 500g</button>
+      <button type="button" onclick="quickSearch('Leite Integral 1L')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1.5 rounded-full cursor-pointer">🥛 Leite 1L</button>
+      <button type="button" onclick="quickSearch('Azeite Extra Virgem')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1.5 rounded-full cursor-pointer">🫒 Azeite</button>
+    </div>
+
+    <div id="search-results" class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7 text-left"></div>
   </section>
 
   <!-- TELA 2: INFORMAÇÕES DO APP & GUIA COMPLETO -->
@@ -600,6 +502,29 @@
     let linkedProviders = [];
     let toastTimer = null;
 
+    // Fotos realistas de supermercado para o mosaico estilo Roblox
+    const MARKET_PHOTOS = [
+      { url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=420&q=75', alt: 'Hortifruti supermercado', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=420&q=75', alt: 'Corredor de supermercado', style: '' },
+      { url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=420&q=75', alt: 'Padaria e pães frescos', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=420&q=75', alt: 'Carrinho de compras no mercado', style: 'dim' },
+      { url: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=420&q=75', alt: 'Prateleiras de ofertas', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=420&q=75', alt: 'Frutas e verduras frescas', style: '' },
+      { url: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=420&q=75', alt: 'Seção de mercado', style: 'dim' },
+      { url: 'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=420&q=75', alt: 'Produtos embalados', style: '' }
+    ];
+
+    function renderMarketMosaic() {
+      const container = document.getElementById('market-mosaic');
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < 32; i++) {
+        const item = MARKET_PHOTOS[i % MARKET_PHOTOS.length];
+        html += `<div class="market-tile ${item.style}"><img src="${item.url}" alt="${item.alt}" loading="lazy" /></div>`;
+      }
+      container.innerHTML = html;
+    }
+
     function notify(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -745,9 +670,9 @@
         chWhatsapp: document.getElementById('ch-whatsapp').checked
       };
       localStorage.setItem('optimos_settings_v1', JSON.stringify(data));
-      localStorage.setItem('optimos_bg_figures', 'on');
       if (displayName) {
         document.getElementById('status-badge').textContent = (data.avatar ? data.avatar + ' ' : '') + displayName;
+        document.getElementById('welcome-user').textContent = displayName;
       }
       if (data.newPass) {
         document.getElementById('pass').value = data.newPass;
@@ -784,7 +709,7 @@
             <label class="block font-semibold mb-1">Senha</label>
             <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
           </div>
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Preencher Login</button>
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Acessar</button>
         </form>`;
       const m = document.getElementById('app-modal');
       m.classList.remove('hidden');
@@ -799,9 +724,8 @@
       document.getElementById('user').value = u;
       document.getElementById('pass').value = p;
       document.getElementById('cfg-name').value = u;
-      document.getElementById('status-badge').textContent = u;
       closeModal();
-      notify('Conta preenchida! Clique em Acessar o OptimosStore.');
+      enterStore(u);
     }
 
     function closeModal() {
@@ -810,18 +734,77 @@
       m.classList.remove('flex');
     }
 
+    function enterStore(username) {
+      document.getElementById('status-badge').textContent = username;
+      document.getElementById('welcome-user').textContent = username;
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-home-view').classList.remove('hidden');
+      document.getElementById('btn-logout-top').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('user').value.trim();
+      if (!u) return;
       if (document.getElementById('remember').checked) {
         localStorage.setItem('optimos_user', u);
+        localStorage.setItem('optimos_logged_in', 'true');
       }
-      document.getElementById('status-badge').textContent = u;
-      notify('Acesso liberado para ' + u + '!');
+      enterStore(u);
+      notify('Bem-vindo ao OptimosStore, ' + u + '!');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('optimos_logged_in');
+      document.getElementById('app-home-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('btn-logout-top').classList.add('hidden');
+      document.getElementById('status-badge').textContent = 'Visitante';
+      notify('Sessão encerrada.');
+    }
+
+    function quickSearch(term) {
+      document.getElementById('search-input').value = term;
+      renderSearchResults(term);
+    }
+
+    function searchProducts(e) {
+      e.preventDefault();
+      const term = document.getElementById('search-input').value.trim();
+      if (!term) return;
+      renderSearchResults(term);
+    }
+
+    function renderSearchResults(term) {
+      const box = document.getElementById('search-results');
+      const stores = [
+        { loja: 'Atacadão Ofertas', preco: 'R$ 18,90', detalhe: 'Menor preço à vista • Retirada ou entrega' },
+        { loja: 'SuperMercado Express', preco: 'R$ 21,49', detalhe: 'Frete grátis acima de R$ 99' },
+        { loja: 'Hiper Econômico', preco: 'R$ 19,75', detalhe: 'Desconto no Pix • Estoque confirmado' },
+        { loja: 'Mercado Vizinhança', preco: 'R$ 22,90', detalhe: 'Entrega rápida no mesmo dia' }
+      ];
+      box.innerHTML = stores.map(s => `
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800 rounded-2xl p-4 shadow-lg flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm text-white">${term}</div>
+            <div class="text-xs text-[#fb923c] font-semibold mt-0.5">${s.loja}</div>
+            <div class="text-[11px] text-slate-400 mt-1">${s.detalhe}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-base font-black text-emerald-400">${s.preco}</div>
+            <button type="button" onclick="notify('Alerta de preço ativado para ${term}!')" class="mt-1.5 bg-[#e67e22] hover:bg-[#f97316] text-white text-[11px] font-bold px-3 py-1 rounded-lg cursor-pointer">
+              Salvar oferta
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderMarketMosaic();
       renderBagIcons();
+
       const savedUser = localStorage.getItem('optimos_user');
       if (savedUser) document.getElementById('user').value = savedUser;
 
@@ -837,6 +820,7 @@
           if (s.displayName) {
             document.getElementById('cfg-name').value = s.displayName;
             document.getElementById('status-badge').textContent = (s.avatar ? s.avatar + ' ' : '') + s.displayName;
+            document.getElementById('welcome-user').textContent = s.displayName;
           }
           if (s.avatar) document.getElementById('cfg-avatar').value = s.avatar;
           if (s.goal) document.getElementById('cfg-goal').value = s.goal;
@@ -860,6 +844,11 @@
           localStorage.removeItem('optimos_settings_v1');
         }
       }
+
+      if (savedUser && localStorage.getItem('optimos_logged_in') === 'true') {
+        enterStore(savedUser);
+      }
+
       renderProviders();
       renderDays();
     });
