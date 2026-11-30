@@ -20,42 +20,103 @@ O QUE EU QUERO MUDAR AGORA (SOMENTE ISTO):
       color: #e2e8f0;
       margin: 0;
       min-height: 100vh;
+      font-size: 16px;
     }
-    .bg-glow {
+    .bg-store-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px;
+      opacity: 0.20;
+    }
+    .bg-store-grid > div {
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      user-select: none;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
       background:
-        radial-gradient(circle at 50% 22%, rgba(249, 115, 22, 0.10), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(29, 78, 216, 0.20), transparent 55%),
-        #070c18;
+        radial-gradient(circle at 50% 22%, rgba(249, 115, 22, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(7, 12, 24, 0.78) 0%, rgba(7, 12, 24, 0.90) 60%, rgba(7, 12, 24, 0.96) 100%);
+    }
+    body.light-mode {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    body.light-mode .bg-overlay {
+      background: rgba(241, 245, 249, 0.90);
+    }
+    body.light-mode .surface-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body.light-mode .input-field {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body.light-mode .text-muted-adaptive {
+      color: #475569;
     }
   </style>
 </head>
 <body class="relative antialiased">
-  <div class="bg-glow"></div>
+  <!-- FUNDO EM GERAL (ESTILO VITRINE / OFERTAS ESCURECIDAS) -->
+  <div class="bg-store-grid" aria-hidden="true">
+    <div class="bg-gradient-to-br from-blue-900 to-slate-900 text-3xl text-blue-300/60">SALE</div>
+    <div class="bg-gradient-to-br from-orange-900/70 to-slate-900 text-2xl text-orange-200/60">🛒 OFERTAS</div>
+    <div class="bg-gradient-to-br from-indigo-900 to-slate-950 text-2xl text-indigo-200/60">📱 TECH</div>
+    <div class="bg-gradient-to-br from-slate-800 to-slate-950 text-2xl text-slate-300/60">🏷️ PREÇOS</div>
+    <div class="bg-gradient-to-br from-blue-950 to-orange-950/60 text-3xl text-orange-300/50">OPTIMOS</div>
+    <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-2xl text-blue-200/60">⚡ FLASH</div>
+    <div class="bg-gradient-to-br from-orange-950 to-slate-900 text-3xl text-orange-300/50">SALE</div>
+    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-2xl text-indigo-200/60">📦 LOJAS</div>
+    <div class="bg-gradient-to-br from-blue-900/70 to-slate-950 text-2xl text-blue-200/60">💰 ECONOMIA</div>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- ÍCONE SVG DE SACOLA (IGUAL À 2ª E 3ª IMAGEM) -->
+  <template id="bag-icon-tpl">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 7h12l1 13H5L6 7z"></path>
+      <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+    </svg>
+  </template>
 
   <!-- TOPO -->
   <header class="relative z-10 max-w-6xl mx-auto px-4 pt-5 pb-3 grid grid-cols-3 items-center gap-2">
-    <div class="justify-self-start bg-[#0f172a]/95 border border-slate-800 px-3.5 py-2 rounded-2xl flex items-center gap-2.5 shadow-lg">
-      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#ea580c] flex items-center justify-center text-white text-sm shadow">
-        🛍️
-      </div>
+    <div class="justify-self-start surface-card bg-[#0f172a]/95 border border-slate-800 px-3.5 py-2 rounded-2xl flex items-center gap-2.5 shadow-lg">
+      <div data-bag-slot class="w-8 h-8 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow"></div>
       <div class="leading-tight">
-        <div class="font-bold text-white text-xs sm:text-sm">OptimosStore</div>
-        <div class="text-[10px] text-slate-400">Operada por Fishtech</div>
+        <div class="font-bold text-xs sm:text-sm">OptimosStore</div>
+        <div class="text-[10px] text-slate-400 text-muted-adaptive">Operada por Fishtech</div>
       </div>
     </div>
 
     <div class="justify-self-center">
-      <div class="inline-flex items-center gap-2 bg-[#0f172a]/95 border border-slate-800 px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 shadow-lg">
+      <div class="inline-flex items-center gap-2 surface-card bg-[#0f172a]/95 border border-slate-800 px-4 py-1.5 rounded-full text-xs font-medium shadow-lg">
         <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
         <span id="status-badge">Visitante</span>
       </div>
     </div>
 
     <div class="justify-self-end">
-      <button type="button" onclick="toggleSettings(true)" class="bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/50 text-slate-200 text-xs sm:text-sm font-medium px-4 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition cursor-pointer">
+      <button type="button" onclick="toggleSettings(true)" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 text-xs sm:text-sm font-medium px-4 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition cursor-pointer">
         <span class="text-[#f97316]">⚙️</span>
         <span>Configurações</span>
       </button>
@@ -63,31 +124,29 @@ O QUE EU QUERO MUDAR AGORA (SOMENTE ISTO):
   </header>
 
   <!-- TELA 1: LOGIN -->
-  <section class="relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
-    <div class="w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
+  <section id="login-view" class="relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
+    <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#ea580c] flex items-center justify-center text-white text-lg shadow-md shadow-orange-500/20 mb-3">
-          🛍️
-        </div>
+        <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
         <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
-        <p class="text-xs text-slate-400 mt-1">Bem-vindo ao OptimosStore</p>
+        <p class="text-xs text-slate-400 text-muted-adaptive mt-1">Bem-vindo ao OptimosStore</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label for="user" class="block text-xs font-semibold text-slate-300 mb-1.5">Usuário ou E-mail</label>
-          <input id="user" type="text" required placeholder="Seu usuário ou e-mail" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
+          <label for="user" class="block text-xs font-semibold mb-1.5">Usuário ou E-mail</label>
+          <input id="user" type="text" required placeholder="Seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
         </div>
 
         <div>
-          <label for="pass" class="block text-xs font-semibold text-slate-300 mb-1.5">Senha</label>
+          <label for="pass" class="block text-xs font-semibold mb-1.5">Senha</label>
           <div class="relative">
-            <input id="pass" type="password" required placeholder="Sua senha" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
-            <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs cursor-pointer">👁️</button>
+            <input id="pass" type="password" required placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+            <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#f97316] text-xs cursor-pointer">👁️</button>
           </div>
         </div>
 
-        <label class="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-400 text-muted-adaptive cursor-pointer select-none">
           <input id="remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded cursor-pointer" />
           <span>Lembrar sessão neste dispositivo</span>
         </label>
@@ -98,13 +157,13 @@ O QUE EU QUERO MUDAR AGORA (SOMENTE ISTO):
 
         <div class="text-center space-y-1.5 pt-1 text-xs">
           <div>
-            <button type="button" onclick="openModal('Recuperar Senha', 'Use o e-mail ou usuário salvo localmente neste dispositivo ou cadastre uma conta rápida em &quot;Crie uma aqui&quot;.')" class="text-[#f97316] hover:underline cursor-pointer">
+            <button type="button" onclick="openForgotModal()" class="text-[#f97316] hover:underline cursor-pointer">
               Esqueceu a senha?
             </button>
           </div>
-          <div class="text-slate-400">
+          <div class="text-slate-400 text-muted-adaptive">
             Você não tem conta?
-            <button type="button" onclick="openRegister()" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
+            <button type="button" onclick="openRegisterModal()" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
               Crie uma aqui
             </button>
           </div>
@@ -116,172 +175,174 @@ O QUE EU QUERO MUDAR AGORA (SOMENTE ISTO):
   <!-- TELA 2: INFORMAÇÕES DO APP & GUIA COMPLETO -->
   <section class="relative z-10 max-w-6xl mx-auto px-4 pt-12 pb-16 border-t border-slate-800/80">
     <div class="text-center mb-10">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-white">🚀 Informações do App & Guia Completo</h2>
+      <h2 class="text-xl sm:text-2xl font-extrabold">🚀 Informações do App & Guia Completo</h2>
       <p class="text-xs sm:text-sm text-[#f97316] font-medium mt-1.5">
-        Conheça como o OptimosStore funciona, quais tecnologias sustentam nossas buscas de ofertas e quais são as regras de uso da plataforma
+        Tudo o que você precisa saber sobre a plataforma OptimosStore
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <!-- 1 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-2.5">🔍 Buscador OptimosStore</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Comparador inteligente de preços, histórico de ofertas, cupons verificados e vitrine de lojas confiáveis organizados por categoria — ajudando você a encontrar o menor valor real antes de comprar.
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">💡 O que é o OptimosStore?</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Buscador de preços e comparação de produtos desenvolvido pela <strong>Fishtech</strong>. Pesquise itens, compare lojas, veja fichas técnicas e encontre ofertas reais na hora de comprar.
         </p>
       </div>
 
-      <!-- 2 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-2.5">🔒 Segurança e Privacidade</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Seus alertas de preço e listas de desejo ficam protegidos no seu dispositivo. Não vendemos dados pessoais, não exigimos endereço físico e o acesso é protegido por hash criptográfico PBKDF2.
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🔒 Segurança e Privacidade Total</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Seus dados de acesso, listas, alertas e preferências ficam salvos localmente no seu dispositivo via <strong>LocalStorage</strong>, com navegação simples e foco em privacidade.
         </p>
       </div>
 
-      <!-- 3 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-2.5">📊 Comparação Inteligente</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Monitoramento contínuo de variações de valor, análise de custo-benefício, avaliação da reputação das lojas e filtros rápidos para você identificar promoções genuínas sem falsos descontos.
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">📊 Comparação Inteligente</h3>
+        <ul class="space-y-2 text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Menor Preço Real:</strong> Compare valores e condições entre lojas online.</li>
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Ficha Técnica:</strong> Confira especificações essenciais antes de comprar.</li>
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Custo-Benefício:</strong> Avalie se o preço corresponde ao produto.</li>
+        </ul>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🤖 IA Auxiliadora OptimosStore</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Assistente inteligente para tirar dúvidas sobre produtos, resumir especificações técnicas e ajudar na decisão de compra.
         </p>
       </div>
 
-      <!-- 4 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-2.5">⚡ Avaliador de Ofertas</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Busca otimizada que cruza especificações técnicas, compara condições de parcelamento à vista e destaca as melhores oportunidades entre diversas lojas virtuais em segundos.
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🏆 Alertas e Economia</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Salve produtos na sua lista de preços, acompanhe variações de valor e ative alertas para economizar nas compras.
         </p>
       </div>
 
-      <!-- 5 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-2.5">🏆 Alertas e Economia</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Salve produtos na sua seleção pessoal, acompanhe quedas de preço, registre metas de compra e visualize quanto você já economizou nas suas pesquisas pelo OptimosStore.
-        </p>
-      </div>
-
-      <!-- 6 -->
-      <div class="bg-[#0b1324]/95 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
-        <h3 class="text-sm font-bold text-[#60a5fa] mb-3">🔗 Links Rápidos e Termos</h3>
-        <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-          <button type="button" onclick="openModal('Guia do Comprador', 'Compare preços à vista e parcelados, confira especificações e verifique a loja antes de comprar.')" class="bg-[#111d36] hover:bg-[#192b4f] border border-blue-800/60 text-blue-200 py-2 px-2.5 rounded-lg transition cursor-pointer">
-            Guia do Comprador
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-3">🔗 Links Rápidos e Termos</h3>
+        <div class="flex flex-col gap-2 text-xs font-semibold">
+          <button type="button" onclick="openInfoModal('Termos de Serviço', 'O OptimosStore é um buscador e comparador de preços operado pela Fishtech. Os preços e condições podem variar na loja de destino.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            📄 Termos de Serviço
           </button>
-          <button type="button" onclick="openModal('Política de Privacidade', 'Seus dados ficam armazenados localmente no navegador e não são compartilhados indevidamente.')" class="bg-[#111d36] hover:bg-[#192b4f] border border-blue-800/60 text-blue-200 py-2 px-2.5 rounded-lg transition cursor-pointer">
-            Política de Privacidade
+          <button type="button" onclick="openInfoModal('Política de Privacidade', 'Seus dados, alertas e preferências ficam salvos localmente no navegador por LocalStorage.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            🔒 Política de Privacidade
           </button>
-          <button type="button" onclick="openModal('Termos de Uso', 'O OptimosStore tem caráter informativo de comparação de preços e ofertas operado pela Fishtech.')" class="bg-[#111d36] hover:bg-[#192b4f] border border-blue-800/60 text-blue-200 py-2 px-2.5 rounded-lg transition cursor-pointer">
-            Termos de Uso
+          <button type="button" onclick="openInfoModal('Guia do Comprador', 'Compare preços à vista e parcelados, confira a ficha técnica e verifique as condições da loja antes de finalizar.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            📖 Guia do Comprador
           </button>
-          <button type="button" onclick="openModal('Transparência de Ofertas', 'Critérios de comparação baseados em preço, condições e ficha técnica do produto.')" class="bg-[#111d36] hover:bg-[#192b4f] border border-blue-800/60 text-blue-200 py-2 px-2.5 rounded-lg transition cursor-pointer">
-            Transparência de Ofertas
-          </button>
-          <button type="button" onclick="openModal('Sobre a Fishtech', 'Plataforma OptimosStore desenvolvida e operada pela Fishtech.')" class="col-span-2 bg-[#111d36] hover:bg-[#192b4f] border border-blue-800/60 text-blue-200 py-2 px-2.5 rounded-lg transition cursor-pointer">
-            Sobre
+          <button type="button" onclick="openInfoModal('Transparência de Ofertas', 'Critérios de comparação focados em preço, especificações e clareza das ofertas exibidas.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            🛡️ Transparência de Ofertas
           </button>
         </div>
       </div>
     </div>
+
+    <p class="text-center text-[11px] text-slate-500 mt-8">
+      © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
+    </p>
   </section>
 
-  <!-- CONFIGURAÇÕES -->
-  <aside id="settings-panel" class="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[90vw] bg-[#0d1424] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 p-5 flex flex-col justify-between">
-    <div class="space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="font-bold text-white text-sm">⚙️ Configurações</h3>
-        <button type="button" onclick="toggleSettings(false)" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
-      </div>
-      <div>
-        <label for="cfg-name" class="block text-xs text-slate-300 mb-1">Nome de exibição</label>
-        <input id="cfg-name" type="text" placeholder="Ex: Peixinho1533" class="w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-[#f97316]" />
-      </div>
+  <!-- PAINEL LATERAL DE CONFIGURAÇÕES COMPLETO -->
+  <aside id="settings-panel" class="fixed top-0 right-0 bottom-0 z-50 w-96 max-w-[94vw] surface-card bg-[#0d1424] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+      <h3 class="font-bold text-sm">⚙️ Configurações Completas</h3>
+      <button type="button" onclick="toggleSettings(false)" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
     </div>
-    <button type="button" onclick="saveSettings()" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">
-      Salvar
-    </button>
-  </aside>
 
-  <!-- MODAL -->
-  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <h3 id="modal-title" class="font-bold text-white text-sm">Informação</h3>
-        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6 text-xs">
+      <!-- 1. DADOS DA CONTA E SEGURANÇA -->
+      <div class="space-y-3 border-b border-slate-800 pb-5">
+        <h4 class="font-bold text-[#fb923c] text-sm">1. Dados da Conta e Segurança (Login)</h4>
+
+        <div>
+          <label class="block text-slate-300 text-muted-adaptive mb-1">E-mail e Telefone</label>
+          <div class="grid grid-cols-1 gap-2">
+            <input id="cfg-email" type="email" placeholder="seu@email.com" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+            <div class="flex gap-2">
+              <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+              <button type="button" onclick="sendContactCode()" class="bg-[#1e293b] hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-lg font-semibold cursor-pointer">
+                Enviar código
+              </button>
+            </div>
+            <div id="code-verify-box" class="hidden flex gap-2">
+              <input id="cfg-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="input-field flex-1 bg-[#162035] border border-[#f97316] rounded-lg px-3 py-1.5 outline-none" />
+              <button type="button" onclick="confirmContactCode()" class="bg-[#e67e22] text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer">Confirmar</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="cfg-new-pass" class="block text-slate-300 text-muted-adaptive mb-1">Redefinir Senha & Força</label>
+          <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Nova senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          <div class="mt-1.5 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Força da senha:</span>
+            <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+            <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-slate-300 text-muted-adaptive mb-1.5">Login Social</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
+            <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
+            <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <div class="font-semibold">Autenticação em Dois Fatores (2FA)</div>
+            <div class="text-[11px] text-slate-400">Camada extra via app ou SMS</div>
+          </div>
+          <select id="cfg-2fa" class="input-field bg-[#0f172a] border border-slate-700 rounded px-2 py-1 text-[11px]">
+            <option value="off">Desativado</option>
+            <option value="app">App Autenticador</option>
+            <option value="sms">SMS</option>
+          </select>
+        </div>
+
+        <div class="bg-[#162035]/70 border border-slate-800 rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold">Sessões Ativas</span>
+            <button type="button" onclick="logoutAllDevices()" class="text-[#f97316] hover:underline font-semibold cursor-pointer">
+              Sair de todos os aparelhos
+            </button>
+          </div>
+          <ul id="sessions-list" class="space-y-1 text-[11px] text-slate-400">
+            <li>• Este navegador / dispositivo (Ativa agora)</li>
+            <li>• Notebook / Sessão compartilhada</li>
+          </ul>
+        </div>
       </div>
-      <div id="modal-body" class="text-xs text-slate-300 leading-relaxed"></div>
-    </div>
-  </div>
 
-  <script>
-    function togglePassword() {
-      const i = document.getElementById('pass');
-      i.type = i.type === 'password' ? 'text' : 'password';
-    }
-    function toggleSettings(open) {
-      document.getElementById('settings-panel').classList.toggle('translate-x-full', !open);
-    }
-    function saveSettings() {
-      const name = document.getElementById('cfg-name').value.trim();
-      if (name) {
-        localStorage.setItem('optimos_name', name);
-        document.getElementById('status-badge').textContent = name;
-      }
-      toggleSettings(false);
-    }
-    function openModal(title, text) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = `<p>${text}</p><button type="button" onclick="closeModal()" class="mt-4 w-full bg-[#e67e22] text-white font-bold py-2 rounded-lg cursor-pointer">Fechar</button>`;
-      const m = document.getElementById('app-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function openRegister() {
-      document.getElementById('modal-title').textContent = 'Criar Conta';
-      document.getElementById('modal-body').innerHTML = `
-        <form onsubmit="saveReg(event)" class="space-y-3">
-          <input id="reg-u" type="text" required placeholder="Usuário ou e-mail" class="w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 text-white outline-none" />
-          <input id="reg-p" type="password" required placeholder="Senha" class="w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 text-white outline-none" />
-          <button type="submit" class="w-full bg-[#e67e22] text-white font-bold py-2 rounded-lg cursor-pointer">Salvar e Preencher</button>
-        </form>`;
-      const m = document.getElementById('app-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function saveReg(e) {
-      e.preventDefault();
-      const u = document.getElementById('reg-u').value.trim();
-      const p = document.getElementById('reg-p').value;
-      localStorage.setItem('optimos_user', u);
-      document.getElementById('user').value = u;
-      document.getElementById('pass').value = p;
-      document.getElementById('status-badge').textContent = u;
-      closeModal();
-    }
-    function closeModal() {
-      const m = document.getElementById('app-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('user').value.trim();
-      if (document.getElementById('remember').checked) localStorage.setItem('optimos_user', u);
-      document.getElementById('status-badge').textContent = u;
-      alert('Login feito como ' + u + '!');
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      const u = localStorage.getItem('optimos_user');
-      const n = localStorage.getItem('optimos_name');
-      if (u) document.getElementById('user').value = u;
-      if (n) {
-        document.getElementById('cfg-name').value = n;
-        document.getElementById('status-badge').textContent = n;
-      }
-    });
-  </script>
-</body>
-</html>
+      <!-- 2. PERFIL -->
+      <div class="space-y-3 border-b border-slate-800 pb-5">
+        <h4 class="font-bold text-[#fb923c] text-sm">2. Perfil</h4>
+        <div>
+          <label for="cfg-fullname" class="block text-slate-300 text-muted-adaptive mb-1">Nome completo</label>
+          <input id="cfg-fullname" type="text" placeholder="Seu nome completo" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-name" class="block text-slate-300 text-muted-adaptive mb-1">Nome de exibição</label>
+          <input id="cfg-name" type="text" placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-avatar" class="block text-slate-300 text-muted-adaptive mb-1">Foto de perfil (URL ou emoji)</label>
+          <input id="cfg-avatar" type="text" placeholder="Ex: 🛍️ ou https://..." class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-goal" class="block text-slate-300 text-muted-adaptive mb-1">Objetivo / Foco na plataforma</label>
+          <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]">
+            <option value="Economizar em compras">Economizar em compras</option>
+            <option value="Comparar eletrônicos e tech">Comparar eletrônicos e tech</option>
+            <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
+            <option value="Pesquisar custo-benefício">Pesquisar custo-benefício</option>
+          </select>
+        </div>
+      </div>
 
+      <!-- 3. PREFERÊNCIAS E INTER
