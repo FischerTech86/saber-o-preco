@@ -25,19 +25,17 @@
       grid-template-rows: repeat(3, 1fr);
       gap: 10px;
       padding: 10px;
-      opacity: 0.42;
+      opacity: 0.35;
     }
     .bg-store-grid > div {
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       letter-spacing: 0.08em;
       user-select: none;
-      text-align: center;
-      padding: 8px;
     }
     .bg-overlay {
       position: fixed;
@@ -45,15 +43,15 @@
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 24%, rgba(249, 115, 22, 0.14), transparent 48%),
-        linear-gradient(180deg, rgba(7, 12, 24, 0.66) 0%, rgba(7, 12, 24, 0.80) 60%, rgba(7, 12, 24, 0.90) 100%);
+        radial-gradient(circle at 50% 22%, rgba(249, 115, 22, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(7, 12, 24, 0.72) 0%, rgba(7, 12, 24, 0.85) 60%, rgba(7, 12, 24, 0.94) 100%);
     }
     body.light-mode {
       background-color: #f1f5f9;
       color: #0f172a;
     }
     body.light-mode .bg-overlay {
-      background: rgba(241, 245, 249, 0.86);
+      background: rgba(241, 245, 249, 0.88);
     }
     body.light-mode .surface-card {
       background-color: rgba(255, 255, 255, 0.96);
@@ -61,4 +59,655 @@
       color: #0f172a;
     }
     body.light-mode .input-field {
-      background-
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body.light-mode .text-muted-adaptive {
+      color: #475569;
+    }
+  </style>
+</head>
+<body class="relative antialiased">
+  <div class="bg-store-grid" aria-hidden="true">
+    <div class="bg-gradient-to-br from-blue-900 to-slate-900 text-3xl text-blue-200/80">SALE</div>
+    <div class="bg-gradient-to-br from-orange-900/80 to-slate-900 text-2xl text-orange-200/80">🛒 OFERTAS</div>
+    <div class="bg-gradient-to-br from-indigo-900 to-slate-950 text-2xl text-indigo-200/80">📱 TECH</div>
+    <div class="bg-gradient-to-br from-slate-800 to-slate-950 text-2xl text-slate-200/80">🏷️ PREÇOS</div>
+    <div class="bg-gradient-to-br from-blue-950 to-orange-950/70 text-3xl text-orange-200/75">OPTIMOS</div>
+    <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-2xl text-blue-200/80">⚡ FLASH</div>
+    <div class="bg-gradient-to-br from-orange-950 to-slate-900 text-3xl text-orange-200/75">SALE</div>
+    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-2xl text-indigo-200/80">📦 LOJAS</div>
+    <div class="bg-gradient-to-br from-blue-900/80 to-slate-950 text-2xl text-blue-200/80">💰 ECONOMIA</div>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <template id="bag-icon-tpl">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 7h12l1 13H5L6 7z"></path>
+      <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+    </svg>
+  </template>
+
+  <!-- TOPO -->
+  <header class="relative z-10 max-w-6xl mx-auto px-4 pt-5 pb-3 grid grid-cols-3 items-center gap-2">
+    <div class="justify-self-start surface-card bg-[#0f172a]/95 border border-slate-800 px-3.5 py-2 rounded-2xl flex items-center gap-2.5 shadow-lg">
+      <div data-bag-slot class="w-8 h-8 rounded-xl bg-[#f97316] flex items-center justify-center text-white shrink-0 shadow"></div>
+      <div class="leading-tight">
+        <div class="font-bold text-xs sm:text-sm">OptimosStore</div>
+        <div class="text-[10px] text-slate-400 text-muted-adaptive">Operada por Fishtech</div>
+      </div>
+    </div>
+
+    <div class="justify-self-center">
+      <div class="inline-flex items-center gap-2 surface-card bg-[#0f172a]/95 border border-slate-800 px-4 py-1.5 rounded-full text-xs font-medium shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
+        <span id="status-badge">Visitante</span>
+      </div>
+    </div>
+
+    <div class="justify-self-end">
+      <button type="button" onclick="toggleSettings(true)" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 text-xs sm:text-sm font-medium px-4 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition cursor-pointer">
+        <span class="text-[#f97316]">⚙️</span>
+        <span>Configurações</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TELA 1: LOGIN -->
+  <section id="login-view" class="relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
+    <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
+        <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
+        <p class="text-xs text-slate-400 text-muted-adaptive mt-1">Bem-vindo ao OptimosStore</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="user" class="block text-xs font-semibold mb-1.5">Usuário ou E-mail</label>
+          <input id="user" type="text" required placeholder="Seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="pass" class="block text-xs font-semibold mb-1.5">Senha</label>
+          <div class="relative">
+            <input id="pass" type="password" required placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+            <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#f97316] text-xs cursor-pointer">👁️</button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs text-slate-400 text-muted-adaptive cursor-pointer select-none">
+          <input id="remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded cursor-pointer" />
+          <span>Lembrar sessão neste dispositivo</span>
+        </label>
+
+        <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-3 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
+          Acessar o OptimosStore
+        </button>
+
+        <div class="text-center space-y-1.5 pt-1 text-xs">
+          <div>
+            <button type="button" onclick="openForgotModal()" class="text-[#f97316] hover:underline cursor-pointer">
+              Esqueceu a senha?
+            </button>
+          </div>
+          <div class="text-slate-400 text-muted-adaptive">
+            Você não tem conta?
+            <button type="button" onclick="openRegisterModal()" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
+              Crie uma aqui
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TELA 2: INFORMAÇÕES DO APP & GUIA COMPLETO -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 pt-12 pb-16 border-t border-slate-800/80">
+    <div class="text-center mb-10">
+      <h2 class="text-xl sm:text-2xl font-extrabold">🚀 Informações do App & Guia Completo</h2>
+      <p class="text-xs sm:text-sm text-[#f97316] font-medium mt-1.5">
+        Tudo o que você precisa saber sobre a plataforma OptimosStore
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">💡 O que é o OptimosStore?</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Buscador de preços e comparação de produtos desenvolvido pela <strong>Fishtech</strong>. Pesquise itens, compare lojas, veja fichas técnicas e encontre ofertas reais na hora de comprar.
+        </p>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🔒 Segurança e Privacidade Total</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Seus dados de acesso, listas, alertas e preferências ficam salvos localmente no seu dispositivo via <strong>LocalStorage</strong>, com navegação simples e foco em privacidade.
+        </p>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">📊 Comparação Inteligente</h3>
+        <ul class="space-y-2 text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Menor Preço Real:</strong> Compare valores e condições entre lojas online.</li>
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Ficha Técnica:</strong> Confira especificações essenciais antes de comprar.</li>
+          <li><span class="text-[#f97316] font-bold">•</span> <strong>Custo-Benefício:</strong> Avalie se o preço corresponde ao produto.</li>
+        </ul>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🤖 IA Auxiliadora OptimosStore</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Assistente inteligente para tirar dúvidas sobre produtos, resumir especificações técnicas e ajudar na decisão de compra.
+        </p>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-2.5">🏆 Alertas e Economia</h3>
+        <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed">
+          Salve produtos na sua lista de preços, acompanhe variações de valor e ative alertas para economizar nas compras.
+        </p>
+      </div>
+
+      <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-sm font-bold text-[#fb923c] mb-3">🔗 Links Rápidos e Termos</h3>
+        <div class="flex flex-col gap-2 text-xs font-semibold">
+          <button type="button" onclick="openInfoModal('Termos de Serviço', 'O OptimosStore é um buscador e comparador de preços operado pela Fishtech. Os preços e condições podem variar na loja de destino.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            📄 Termos de Serviço
+          </button>
+          <button type="button" onclick="openInfoModal('Política de Privacidade', 'Seus dados, alertas e preferências ficam salvos localmente no navegador por LocalStorage.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            🔒 Política de Privacidade
+          </button>
+          <button type="button" onclick="openInfoModal('Guia do Comprador', 'Compare preços à vista e parcelados, confira a ficha técnica e verifique as condições da loja antes de finalizar.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            📖 Guia do Comprador
+          </button>
+          <button type="button" onclick="openInfoModal('Transparência de Ofertas', 'Critérios de comparação focados em preço, especificações e clareza das ofertas exibidas.')" class="w-full bg-[#132038] hover:bg-[#1c2e4f] border border-[#f97316]/35 hover:border-[#f97316] text-orange-300 py-2 px-3 rounded-lg transition cursor-pointer text-left">
+            🛡️ Transparência de Ofertas
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] text-slate-500 mt-8">
+      © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
+    </p>
+  </section>
+
+  <!-- PAINEL LATERAL DE CONFIGURAÇÕES COMPLETO -->
+  <aside id="settings-panel" class="fixed top-0 right-0 bottom-0 z-50 w-96 max-w-[94vw] surface-card bg-[#0d1424] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+      <h3 class="font-bold text-sm">⚙️ Configurações Completas</h3>
+      <button type="button" onclick="toggleSettings(false)" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6 text-xs">
+      <!-- 1. DADOS DA CONTA E SEGURANÇA -->
+      <div class="space-y-3 border-b border-slate-800 pb-5">
+        <h4 class="font-bold text-[#fb923c] text-sm">1. Dados da Conta e Segurança (Login)</h4>
+
+        <div>
+          <label class="block text-slate-300 text-muted-adaptive mb-1">E-mail e Telefone</label>
+          <div class="grid grid-cols-1 gap-2">
+            <input id="cfg-email" type="email" placeholder="seu@email.com" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+            <div class="flex gap-2">
+              <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+              <button type="button" onclick="sendContactCode()" class="bg-[#1e293b] hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-lg font-semibold cursor-pointer">
+                Enviar código
+              </button>
+            </div>
+            <div id="code-verify-box" class="hidden flex gap-2">
+              <input id="cfg-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="input-field flex-1 bg-[#162035] border border-[#f97316] rounded-lg px-3 py-1.5 outline-none" />
+              <button type="button" onclick="confirmContactCode()" class="bg-[#e67e22] text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer">Confirmar</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="cfg-new-pass" class="block text-slate-300 text-muted-adaptive mb-1">Redefinir Senha & Força</label>
+          <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Nova senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          <div class="mt-1.5 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Força da senha:</span>
+            <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+            <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-slate-300 text-muted-adaptive mb-1.5">Login Social</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
+            <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
+            <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <div class="font-semibold">Autenticação em Dois Fatores (2FA)</div>
+            <div class="text-[11px] text-slate-400">Camada extra via app ou SMS</div>
+          </div>
+          <select id="cfg-2fa" class="input-field bg-[#0f172a] border border-slate-700 rounded px-2 py-1 text-[11px]">
+            <option value="off">Desativado</option>
+            <option value="app">App Autenticador</option>
+            <option value="sms">SMS</option>
+          </select>
+        </div>
+
+        <div class="bg-[#162035]/70 border border-slate-800 rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold">Sessões Ativas</span>
+            <button type="button" onclick="logoutAllDevices()" class="text-[#f97316] hover:underline font-semibold cursor-pointer">
+              Sair de todos os aparelhos
+            </button>
+          </div>
+          <ul id="sessions-list" class="space-y-1 text-[11px] text-slate-400">
+            <li>• Este navegador / dispositivo (Ativa agora)</li>
+            <li>• Notebook / Sessão compartilhada</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. PERFIL -->
+      <div class="space-y-3 border-b border-slate-800 pb-5">
+        <h4 class="font-bold text-[#fb923c] text-sm">2. Perfil</h4>
+        <div>
+          <label for="cfg-fullname" class="block text-slate-300 text-muted-adaptive mb-1">Nome completo</label>
+          <input id="cfg-fullname" type="text" placeholder="Seu nome completo" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-name" class="block text-slate-300 text-muted-adaptive mb-1">Nome de exibição</label>
+          <input id="cfg-name" type="text" placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-avatar" class="block text-slate-300 text-muted-adaptive mb-1">Foto de perfil (URL ou emoji)</label>
+          <input id="cfg-avatar" type="text" placeholder="Ex: 🛍️ ou https://..." class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+        <div>
+          <label for="cfg-goal" class="block text-slate-300 text-muted-adaptive mb-1">Objetivo / Foco na plataforma</label>
+          <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]">
+            <option value="Economizar em compras">Economizar em compras</option>
+            <option value="Comparar eletrônicos e tech">Comparar eletrônicos e tech</option>
+            <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
+            <option value="Pesquisar custo-benefício">Pesquisar custo-benefício</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. PREFERÊNCIAS E INTERFACE -->
+      <div class="space-y-3 border-b border-slate-800 pb-5">
+        <h4 class="font-bold text-[#fb923c] text-sm">3. Preferências e Interface</h4>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="cfg-theme" class="block text-slate-300 text-muted-adaptive mb-1">Aparência</label>
+            <select id="cfg-theme" onchange="applyTheme(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
+              <option value="dark">Modo Escuro</option>
+              <option value="light">Modo Claro</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-font" class="block text-slate-300 text-muted-adaptive mb-1">Tamanho da fonte</label>
+            <select id="cfg-font" onchange="applyFontSize(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
+              <option value="14px">Pequena</option>
+              <option value="16px" selected>Padrão</option>
+              <option value="18px">Grande</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="cfg-daily-goal" class="block text-slate-300 text-muted-adaptive mb-1">Meta diária de comparações / tempo</label>
+          <input id="cfg-daily-goal" type="text" placeholder="Ex: 5 comparações ou 20 min/dia" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 items-center">
+          <div>
+            <label for="cfg-speed" class="block text-slate-300 text-muted-adaptive mb-1">Velocidade mídia</label>
+            <select id="cfg-speed" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
+              <option value="1x">1.0x</option>
+              <option value="1.25x">1.25x</option>
+              <option value="1.5x">1.5x</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-2 pt-5 cursor-pointer">
+            <input id="cfg-captions" type="checkbox" class="accent-[#f97316]" />
+            <span>Legendas auto</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. NOTIFICAÇÕES E LEMBRETES -->
+      <div class="space-y-3">
+        <h4 class="font-bold text-[#fb923c] text-sm">4. Notificações e Lembretes</h4>
+
+        <div>
+          <label for="cfg-reminder-time" class="block text-slate-300 text-muted-adaptive mb-1">Horário de lembrete de ofertas</label>
+          <input id="cfg-reminder-time" type="time" value="19:00" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        </div>
+
+        <div>
+          <span class="block text-slate-300 text-muted-adaptive mb-1">Dias da semana</span>
+          <div id="days-group" class="flex flex-wrap gap-1.5">
+            <button type="button" data-day="Seg" onclick="toggleDay('Seg')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Seg</button>
+            <button type="button" data-day="Ter" onclick="toggleDay('Ter')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Ter</button>
+            <button type="button" data-day="Qua" onclick="toggleDay('Qua')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qua</button>
+            <button type="button" data-day="Qui" onclick="toggleDay('Qui')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qui</button>
+            <button type="button" data-day="Sex" onclick="toggleDay('Sex')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sex</button>
+            <button type="button" data-day="Sáb" onclick="toggleDay('Sáb')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sáb</button>
+            <button type="button" data-day="Dom" onclick="toggleDay('Dom')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Dom</button>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <span class="block text-slate-300 text-muted-adaptive">Comunicações (novas ofertas, alertas e novidades)</span>
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>E-mail</span>
+            <input id="ch-email" type="checkbox" checked class="accent-[#f97316]" />
+          </label>
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>Push no navegador</span>
+            <input id="ch-push" type="checkbox" checked class="accent-[#f97316]" />
+          </label>
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>WhatsApp</span>
+            <input id="ch-whatsapp" type="checkbox" class="accent-[#f97316]" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800 p-4">
+      <button type="button" onclick="saveAllSettings()" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-3 rounded-xl cursor-pointer">
+        Salvar Todas as Configurações
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 id="modal-title" class="font-bold text-sm">Informação</h3>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="text-xs text-slate-300 text-muted-adaptive leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0f172a] border border-[#f97316] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl"></div>
+
+  <script>
+    let generatedCode = '';
+    let selectedDays = ['Seg', 'Qua', 'Sex'];
+    let linkedProviders = [];
+    let toastTimer = null;
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function renderBagIcons() {
+      const tpl = document.getElementById('bag-icon-tpl');
+      if (!tpl) return;
+      document.querySelectorAll('[data-bag-slot]').forEach(slot => {
+        slot.innerHTML = '';
+        slot.appendChild(tpl.content.cloneNode(true));
+      });
+    }
+
+    function togglePassword() {
+      const i = document.getElementById('pass');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    }
+
+    function toggleSettings(open) {
+      document.getElementById('settings-panel').classList.toggle('translate-x-full', !open);
+    }
+
+    function sendContactCode() {
+      generatedCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('code-verify-box').classList.remove('hidden');
+      notify('Código de verificação gerado: ' + generatedCode);
+    }
+
+    function confirmContactCode() {
+      const typed = document.getElementById('cfg-code-input').value.trim();
+      if (typed && typed === generatedCode) {
+        localStorage.setItem('optimos_contact_verified', 'true');
+        document.getElementById('code-verify-box').classList.add('hidden');
+        document.getElementById('cfg-code-input').value = '';
+        notify('Contato confirmado com sucesso!');
+      } else {
+        notify('Código inválido. Tente novamente.');
+      }
+    }
+
+    function updatePassStrength() {
+      const val = document.getElementById('cfg-new-pass').value;
+      const bar = document.getElementById('pass-strength-bar');
+      const label = document.getElementById('pass-strength-label');
+      let score = 0;
+      if (val.length >= 6) score += 35;
+      if (/[A-Z]/.test(val)) score += 25;
+      if (/[0-9]/.test(val)) score += 20;
+      if (/[^A-Za-z0-9]/.test(val)) score += 20;
+
+      bar.style.width = score + '%';
+      if (score < 40) {
+        bar.className = 'h-full bg-red-500 transition-all';
+        label.textContent = 'Fraca';
+        label.className = 'font-bold text-red-400';
+      } else if (score < 75) {
+        bar.className = 'h-full bg-amber-400 transition-all';
+        label.textContent = 'Média';
+        label.className = 'font-bold text-amber-400';
+      } else {
+        bar.className = 'h-full bg-emerald-400 transition-all';
+        label.textContent = 'Forte';
+        label.className = 'font-bold text-emerald-400';
+      }
+    }
+
+    function toggleProvider(name) {
+      if (linkedProviders.includes(name)) {
+        linkedProviders = linkedProviders.filter(p => p !== name);
+      } else {
+        linkedProviders.push(name);
+      }
+      renderProviders();
+      notify(linkedProviders.includes(name) ? name + ' vinculado.' : name + ' desvinculado.');
+    }
+
+    function renderProviders() {
+      ['Google', 'Apple', 'Microsoft'].forEach(name => {
+        const btn = document.getElementById('prov-' + name);
+        const active = linkedProviders.includes(name);
+        btn.className = active
+          ? 'bg-[#e67e22]/25 border border-[#f97316] text-[#fb923c] py-2 rounded-lg font-bold cursor-pointer'
+          : 'bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer';
+      });
+    }
+
+    function logoutAllDevices() {
+      document.getElementById('sessions-list').innerHTML = '<li>• Apenas esta sessão atual permanece ativa.</li>';
+      notify('Sessões de outros aparelhos encerradas.');
+    }
+
+    function toggleDay(day) {
+      if (selectedDays.includes(day)) {
+        selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+        selectedDays.push(day);
+      }
+      renderDays();
+    }
+
+    function renderDays() {
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        const active = selectedDays.includes(btn.dataset.day);
+        btn.className = active
+          ? 'day-btn px-2.5 py-1 rounded bg-[#e67e22] text-white font-bold cursor-pointer'
+          : 'day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer';
+      });
+    }
+
+    function applyTheme(mode) {
+      document.body.classList.toggle('light-mode', mode === 'light');
+    }
+
+    function applyFontSize(size) {
+      document.body.style.fontSize = size;
+    }
+
+    function saveAllSettings() {
+      const displayName = document.getElementById('cfg-name').value.trim();
+      const data = {
+        email: document.getElementById('cfg-email').value.trim(),
+        phone: document.getElementById('cfg-phone').value.trim(),
+        newPass: document.getElementById('cfg-new-pass').value,
+        twoFA: document.getElementById('cfg-2fa').value,
+        providers: linkedProviders,
+        fullName: document.getElementById('cfg-fullname').value.trim(),
+        displayName,
+        avatar: document.getElementById('cfg-avatar').value.trim(),
+        goal: document.getElementById('cfg-goal').value,
+        theme: document.getElementById('cfg-theme').value,
+        font: document.getElementById('cfg-font').value,
+        dailyGoal: document.getElementById('cfg-daily-goal').value.trim(),
+        speed: document.getElementById('cfg-speed').value,
+        captions: document.getElementById('cfg-captions').checked,
+        reminderTime: document.getElementById('cfg-reminder-time').value,
+        days: selectedDays,
+        chEmail: document.getElementById('ch-email').checked,
+        chPush: document.getElementById('ch-push').checked,
+        chWhatsapp: document.getElementById('ch-whatsapp').checked
+      };
+      localStorage.setItem('optimos_settings_v1', JSON.stringify(data));
+      if (displayName) {
+        document.getElementById('status-badge').textContent = (data.avatar ? data.avatar + ' ' : '') + displayName;
+      }
+      if (data.newPass) {
+        document.getElementById('pass').value = data.newPass;
+        document.getElementById('cfg-new-pass').value = '';
+        updatePassStrength();
+      }
+      applyTheme(data.theme);
+      applyFontSize(data.font);
+      toggleSettings(false);
+      notify('Todas as configurações foram salvas!');
+    }
+
+    function openInfoModal(title, text) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = `<p>${text}</p><button type="button" onclick="closeModal()" class="mt-4 w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 rounded-lg cursor-pointer">Fechar</button>`;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openForgotModal() {
+      openInfoModal('Esqueceu a Senha', 'Use o campo "Redefinir Senha" dentro de Configurações ou crie uma nova conta local em "Crie uma aqui".');
+    }
+
+    function openRegisterModal() {
+      document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
+      document.getElementById('modal-body').innerHTML = `
+        <form onsubmit="saveRegister(event)" class="space-y-3">
+          <div>
+            <label class="block font-semibold mb-1">Usuário ou E-mail</label>
+            <input id="reg-u" type="text" required placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Senha</label>
+            <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Preencher Login</button>
+        </form>`;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function saveRegister(e) {
+      e.preventDefault();
+      const u = document.getElementById('reg-u').value.trim();
+      const p = document.getElementById('reg-p').value;
+      localStorage.setItem('optimos_user', u);
+      document.getElementById('user').value = u;
+      document.getElementById('pass').value = p;
+      document.getElementById('cfg-name').value = u;
+      document.getElementById('status-badge').textContent = u;
+      closeModal();
+      notify('Conta preenchida! Clique em Acessar o OptimosStore.');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      if (document.getElementById('remember').checked) {
+        localStorage.setItem('optimos_user', u);
+      }
+      document.getElementById('status-badge').textContent = u;
+      notify('Acesso liberado para ' + u + '!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBagIcons();
+      const savedUser = localStorage.getItem('optimos_user');
+      if (savedUser) document.getElementById('user').value = savedUser;
+
+      const raw = localStorage.getItem('optimos_settings_v1');
+      if (raw) {
+        try {
+          const s = JSON.parse(raw);
+          if (s.email) document.getElementById('cfg-email').value = s.email;
+          if (s.phone) document.getElementById('cfg-phone').value = s.phone;
+          if (s.twoFA) document.getElementById('cfg-2fa').value = s.twoFA;
+          if (Array.isArray(s.providers)) linkedProviders = s.providers;
+          if (s.fullName) document.getElementById('cfg-fullname').value = s.fullName;
+          if (s.displayName) {
+            document.getElementById('cfg-name').value = s.displayName;
+            document.getElementById('status-badge').textContent = (s.avatar ? s.avatar + ' ' : '') + s.displayName;
+          }
+          if (s.avatar) document.getElementById('cfg-avatar').value = s.avatar;
+          if (s.goal) document.getElementById('cfg-goal').value = s.goal;
+          if (s.theme) {
+            document.getElementById('cfg-theme').value = s.theme;
+            applyTheme(s.theme);
+          }
+          if (s.font) {
+            document.getElementById('cfg-font').value = s.font;
+            applyFontSize(s.font);
+          }
+          if (s.dailyGoal) document.getElementById('cfg-daily-goal').value = s.dailyGoal;
+          if (s.speed) document.getElementById('cfg-speed').value = s.speed;
+          document.getElementById('cfg-captions').checked = Boolean(s.captions);
+          if (s.reminderTime) document.getElementById('cfg-reminder-time').value = s.reminderTime;
+          if (Array.isArray(s.days)) selectedDays = s.days;
+          document.getElementById('ch-email').checked = s.chEmail !== false;
+          document.getElementById('ch-push').checked = s.chPush !== false;
+          document.getElementById('ch-whatsapp').checked = Boolean(s.chWhatsapp);
+        } catch (err) {
+          localStorage.removeItem('optimos_settings_v1');
+        }
+      }
+      renderProviders();
+      renderDays();
+    });
+  </script>
+</body>
+</html>
