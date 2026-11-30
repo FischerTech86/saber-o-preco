@@ -9,49 +9,79 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #070c18;
+      background-color: #050811;
       color: #e2e8f0;
       margin: 0;
       min-height: 100vh;
       font-size: 16px;
+      overflow-x: hidden;
     }
-    .bg-store-grid {
+
+    /* FUNDO ESTILO MOSAICO INCLINADO (ROBLOX) COM TEMA DE MERCADO */
+    .market-mosaic-wrap {
       position: fixed;
-      inset: 0;
+      inset: -25%;
       pointer-events: none;
       z-index: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 10px;
-      padding: 10px;
-      opacity: 0.35;
-    }
-    .bg-store-grid > div {
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      transform: rotate(-16deg) scale(1.12);
+    }
+    .market-mosaic {
+      display: grid;
+      grid-template-columns: repeat(6, 155px);
+      grid-auto-rows: 155px;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .market-mosaic {
+        grid-template-columns: repeat(8, 195px);
+        grid-auto-rows: 195px;
+        gap: 22px;
+      }
+    }
+    .market-tile {
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      opacity: 0.34;
+      filter: brightness(0.75) saturate(1.15);
       user-select: none;
     }
+    /* Cartões em destaque mais nítidos, igual ao mosaico da imagem */
+    .market-tile.highlight {
+      opacity: 0.72;
+      filter: brightness(1) saturate(1.25);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .market-tile.dim {
+      opacity: 0.18;
+      filter: brightness(0.55) blur(0.6px);
+    }
+
     .bg-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 22%, rgba(249, 115, 22, 0.14), transparent 45%),
-        linear-gradient(180deg, rgba(7, 12, 24, 0.72) 0%, rgba(7, 12, 24, 0.85) 60%, rgba(7, 12, 24, 0.94) 100%);
+        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.38) 0%, rgba(5, 8, 17, 0.78) 65%, rgba(5, 8, 17, 0.94) 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.45) 0%, rgba(5, 8, 17, 0.70) 55%, rgba(5, 8, 17, 0.95) 100%);
     }
+
     body.light-mode {
       background-color: #f1f5f9;
       color: #0f172a;
     }
     body.light-mode .bg-overlay {
-      background: rgba(241, 245, 249, 0.88);
+      background: rgba(241, 245, 249, 0.86);
     }
     body.light-mode .surface-card {
       background-color: rgba(255, 255, 255, 0.96);
@@ -69,42 +99,140 @@
   </style>
 </head>
 <body class="relative antialiased">
-  <div class="bg-store-grid" aria-hidden="true">
-    <div class="bg-gradient-to-br from-blue-900 to-slate-900 flex-col gap-1 text-blue-200/80">
-      <span class="text-4xl">🛍️</span>
-      <span class="text-2xl">SALE</span>
-    </div>
-    <div class="bg-gradient-to-br from-orange-900/80 to-slate-900 flex-col gap-1 text-orange-200/80">
-      <span class="text-4xl">🛒</span>
-      <span class="text-xl">OFERTAS</span>
-    </div>
-    <div class="bg-gradient-to-br from-indigo-900 to-slate-950 flex-col gap-1 text-indigo-200/80">
-      <span class="text-4xl">📱💻</span>
-      <span class="text-xl">TECH</span>
-    </div>
-    <div class="bg-gradient-to-br from-slate-800 to-slate-950 flex-col gap-1 text-slate-200/80">
-      <span class="text-4xl">🏷️💳</span>
-      <span class="text-xl">PREÇOS</span>
-    </div>
-    <div class="bg-gradient-to-br from-blue-950 to-orange-950/70 flex-col gap-1 text-orange-200/75">
-      <span class="text-4xl">🏪✨</span>
-      <span class="text-2xl">OPTIMOS</span>
-    </div>
-    <div class="bg-gradient-to-br from-slate-900 to-blue-950 flex-col gap-1 text-blue-200/80">
-      <span class="text-4xl">⚡🔥</span>
-      <span class="text-xl">FLASH</span>
-    </div>
-    <div class="bg-gradient-to-br from-orange-950 to-slate-900 flex-col gap-1 text-orange-200/75">
-      <span class="text-4xl">🎁🛍️</span>
-      <span class="text-2xl">SALE</span>
-    </div>
-    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 flex-col gap-1 text-indigo-200/80">
-      <span class="text-4xl">📦🏬</span>
-      <span class="text-xl">LOJAS</span>
-    </div>
-    <div class="bg-gradient-to-br from-blue-900/80 to-slate-950 flex-col gap-1 text-blue-200/80">
-      <span class="text-4xl">💰📉</span>
-      <span class="text-xl">ECONOMIA</span>
+  <!-- MOSAICO INCLINADO DE COMPRAS DE MERCADO -->
+  <div class="market-mosaic-wrap" aria-hidden="true">
+    <div class="market-mosaic">
+      <div class="market-tile dim bg-gradient-to-br from-emerald-700 to-teal-950">
+        <span class="text-5xl mb-1.5">🥦🍎</span>
+        <span class="text-xs font-black tracking-wider text-emerald-100">HORTIFRUTI</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-amber-600 to-orange-950">
+        <span class="text-5xl mb-1.5">🥖🥐</span>
+        <span class="text-xs font-black tracking-wider text-amber-100">PADARIA</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-orange-500 via-amber-600 to-red-900">
+        <span class="text-5xl mb-1.5">🛒🏷️</span>
+        <span class="text-sm font-black tracking-wider text-white">SUPER OFERTA</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-sky-700 to-blue-950">
+        <span class="text-5xl mb-1.5">🥛🧀</span>
+        <span class="text-xs font-black tracking-wider text-sky-100">LATICÍNIOS</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-lime-600 to-emerald-950">
+        <span class="text-5xl mb-1.5">🍌🍓</span>
+        <span class="text-sm font-black tracking-wider text-white">FEIRA FRESCA</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-rose-700 to-red-950">
+        <span class="text-5xl mb-1.5">🥩🍗</span>
+        <span class="text-xs font-black tracking-wider text-rose-100">AÇOUGUE</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-cyan-700 to-slate-900">
+        <span class="text-5xl mb-1.5">🧴🫧</span>
+        <span class="text-xs font-black tracking-wider text-cyan-100">LIMPEZA</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-yellow-600 to-amber-950">
+        <span class="text-5xl mb-1.5">🍚🫘</span>
+        <span class="text-xs font-black tracking-wider text-yellow-100">MERCEARIA</span>
+      </div>
+
+      <div class="market-tile highlight bg-gradient-to-br from-emerald-600 to-green-950">
+        <span class="text-5xl mb-1.5">🥑🥕</span>
+        <span class="text-sm font-black tracking-wider text-white">ORGÂNICOS</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-purple-700 to-indigo-950">
+        <span class="text-5xl mb-1.5">🧃🥤</span>
+        <span class="text-xs font-black tracking-wider text-purple-100">BEBIDAS</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-orange-600 to-amber-950">
+        <span class="text-5xl mb-1.5">🛍️💰</span>
+        <span class="text-xs font-black tracking-wider text-orange-100">ECONOMIA</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-950">
+        <span class="text-5xl mb-1.5">🧾📊</span>
+        <span class="text-sm font-black tracking-wider text-white">MENOR PREÇO</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-teal-700 to-emerald-950">
+        <span class="text-5xl mb-1.5">🐟🦐</span>
+        <span class="text-xs font-black tracking-wider text-teal-100">PEIXARIA</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-amber-700 to-stone-950">
+        <span class="text-5xl mb-1.5">☕🍪</span>
+        <span class="text-xs font-black tracking-wider text-amber-100">CAFÉ & DOCES</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-rose-600 to-orange-900">
+        <span class="text-5xl mb-1.5">🍉🍍</span>
+        <span class="text-sm font-black tracking-wider text-white">SÓ HOJE</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-indigo-700 to-slate-950">
+        <span class="text-5xl mb-1.5">🧊🍨</span>
+        <span class="text-xs font-black tracking-wider text-indigo-100">CONGELADOS</span>
+      </div>
+
+      <div class="market-tile bg-gradient-to-br from-red-700 to-rose-950">
+        <span class="text-5xl mb-1.5">🍅🧅</span>
+        <span class="text-xs font-black tracking-wider text-red-100">TEMPEROS</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-amber-500 to-orange-800">
+        <span class="text-5xl mb-1.5">🧺🥖</span>
+        <span class="text-sm font-black tracking-wider text-white">CESTA BÁSICA</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-sky-800 to-slate-950">
+        <span class="text-5xl mb-1.5">🪥🧼</span>
+        <span class="text-xs font-black tracking-wider text-sky-100">HIGIENE</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-emerald-700 to-slate-950">
+        <span class="text-5xl mb-1.5">🥗🥬</span>
+        <span class="text-xs font-black tracking-wider text-emerald-100">VERDURAS</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-orange-800 to-stone-950">
+        <span class="text-5xl mb-1.5">🍝🥫</span>
+        <span class="text-xs font-black tracking-wider text-orange-100">MASSAS</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-teal-600 to-cyan-950">
+        <span class="text-5xl mb-1.5">🛒✨</span>
+        <span class="text-sm font-black tracking-wider text-white">OPTIMOS</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-yellow-700 to-orange-950">
+        <span class="text-5xl mb-1.5">🥚🧈</span>
+        <span class="text-xs font-black tracking-wider text-yellow-100">MATINAIS</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-slate-700 to-slate-950">
+        <span class="text-5xl mb-1.5">📦🏪</span>
+        <span class="text-xs font-black tracking-wider text-slate-200">ATACADO</span>
+      </div>
+
+      <div class="market-tile dim bg-gradient-to-br from-green-800 to-slate-950">
+        <span class="text-5xl mb-1.5">🍇🍊</span>
+        <span class="text-xs font-black tracking-wider text-green-100">FRUTAS</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-pink-700 to-rose-950">
+        <span class="text-5xl mb-1.5">🧁🍩</span>
+        <span class="text-xs font-black tracking-wider text-pink-100">CONFEITARIA</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-orange-600 to-red-950">
+        <span class="text-5xl mb-1.5">🔥🏷️</span>
+        <span class="text-sm font-black tracking-wider text-white">SALDÃO</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-blue-800 to-slate-950">
+        <span class="text-5xl mb-1.5">🧴🧻</span>
+        <span class="text-xs font-black tracking-wider text-blue-100">UTILIDADES</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-amber-600 to-yellow-950">
+        <span class="text-5xl mb-1.5">🥜🍯</span>
+        <span class="text-xs font-black tracking-wider text-amber-100">NATURAIS</span>
+      </div>
+      <div class="market-tile dim bg-gradient-to-br from-indigo-800 to-slate-950">
+        <span class="text-5xl mb-1.5">🐾🦴</span>
+        <span class="text-xs font-black tracking-wider text-indigo-100">PET SHOP</span>
+      </div>
+      <div class="market-tile highlight bg-gradient-to-br from-emerald-500 to-teal-900">
+        <span class="text-5xl mb-1.5">🥬🥒</span>
+        <span class="text-sm font-black tracking-wider text-white">DIRETO HORTA</span>
+      </div>
+      <div class="market-tile bg-gradient-to-br from-slate-800 to-zinc-950">
+        <span class="text-5xl mb-1.5">💳🛒</span>
+        <span class="text-xs font-black tracking-wider text-slate-200">CAIXA RÁPIDO</span>
+      </div>
     </div>
   </div>
   <div class="bg-overlay"></div>
