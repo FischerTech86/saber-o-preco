@@ -20,36 +20,36 @@
     /* MOSAICO INCLINADO ESTILO ROBLOX COM FOTOS REALISTAS DE MERCADO */
     .market-mosaic-wrap {
       position: fixed;
-      inset: -25%;
+      inset: -32%;
       pointer-events: none;
       z-index: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: rotate(-16deg) scale(1.12);
+      transform: rotate(-16deg) scale(1.22);
     }
     .market-mosaic {
       display: grid;
-      grid-template-columns: repeat(6, 155px);
-      grid-auto-rows: 155px;
+      grid-template-columns: repeat(8, 175px);
+      grid-auto-rows: 175px;
       gap: 18px;
     }
     @media (min-width: 768px) {
       .market-mosaic {
-        grid-template-columns: repeat(8, 195px);
-        grid-auto-rows: 195px;
-        gap: 22px;
+        grid-template-columns: repeat(10, 205px);
+        grid-auto-rows: 205px;
+        gap: 20px;
       }
     }
     .market-tile {
       position: relative;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       overflow: hidden;
-      background-color: #0f172a;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
-      opacity: 0.42;
-      filter: brightness(0.75) contrast(1.08);
+      background-color: #111827;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      opacity: 0.56;
+      filter: brightness(0.84) contrast(1.08);
       user-select: none;
     }
     .market-tile img {
@@ -61,11 +61,11 @@
     .market-tile.highlight {
       opacity: 0.85;
       filter: brightness(0.98) contrast(1.12);
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(249, 115, 22, 0.35);
     }
-    .market-tile.dim {
-      opacity: 0.22;
-      filter: brightness(0.55) blur(0.6px);
+    .market-tile.soft {
+      opacity: 0.44;
+      filter: brightness(0.76) contrast(1.05);
     }
 
     .bg-overlay {
@@ -74,8 +74,8 @@
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.32) 0%, rgba(5, 8, 17, 0.76) 65%, rgba(5, 8, 17, 0.94) 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.68) 55%, rgba(5, 8, 17, 0.95) 100%);
+        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.24) 0%, rgba(5, 8, 17, 0.56) 65%, rgba(5, 8, 17, 0.76) 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.34) 0%, rgba(5, 8, 17, 0.52) 55%, rgba(5, 8, 17, 0.78) 100%);
     }
 
     body.light-mode {
@@ -83,7 +83,7 @@
       color: #0f172a;
     }
     body.light-mode .bg-overlay {
-      background: rgba(241, 245, 249, 0.86);
+      background: rgba(241, 245, 249, 0.84);
     }
     body.light-mode .surface-card {
       background-color: rgba(255, 255, 255, 0.96);
@@ -219,8 +219,226 @@
     <div id="search-results" class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7 text-left"></div>
   </section>
 
+  <!-- TELA DE CONFIGURAÇÕES (FORMATO AMPLO CENTRALIZADO COM BOTÃO VOLTAR) -->
+  <section id="settings-page-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-16">
+    <div class="surface-card bg-[#0b1324]/95 border border-slate-800/90 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-[#f97316] text-lg">⚙️</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Configurações</h2>
+        </div>
+        <button type="button" onclick="toggleSettings(false)" class="bg-[#162035] hover:bg-[#1e2d4a] border border-slate-700 hover:border-[#f97316] text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+          Voltar
+        </button>
+      </div>
+
+      <!-- 1. CREDENCIAIS E ACESSO (DADOS DA CONTA E SEGURANÇA) -->
+      <div class="surface-card bg-[#0d1629]/95 border border-slate-800/80 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-[#f97316]">1. Credenciais e Acesso</h3>
+          <p class="text-xs text-slate-400 text-muted-adaptive mt-1">
+            E-mail principal atual: <strong id="current-email-label" class="text-slate-200">Nenhuma conta ativa</strong>
+          </p>
+        </div>
+
+        <div>
+          <label for="cfg-email" class="block text-xs font-semibold mb-1.5">Novo e-mail principal</label>
+          <input id="cfg-email" type="email" placeholder="Novo e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="cfg-email-confirm" class="block text-xs font-semibold mb-1.5">Confirmar novo e-mail</label>
+          <input id="cfg-email-confirm" type="email" placeholder="Confirmar novo e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="cfg-current-pass" class="block text-xs font-semibold mb-1.5">Senha atual</label>
+          <input id="cfg-current-pass" type="password" placeholder="Digite sua senha atual" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" onclick="saveEmailChange()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition cursor-pointer">
+            Salvar Novo E-mail
+          </button>
+          <button type="button" onclick="sendContactCode()" class="bg-[#162035] hover:bg-[#1e2d4a] border border-slate-700 hover:border-[#f97316] text-xs font-semibold px-3.5 py-2.5 rounded-lg transition cursor-pointer">
+            Enviar código de confirmação
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label for="cfg-phone" class="block text-xs font-semibold mb-1.5">Telefone para alertas e verificação</label>
+            <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2 text-xs placeholder-slate-500 outline-none transition" />
+          </div>
+          <div id="code-verify-box" class="hidden flex items-end gap-2">
+            <input id="cfg-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="input-field flex-1 bg-[#162035] border border-[#f97316] rounded-lg px-3 py-2 text-xs outline-none" />
+            <button type="button" onclick="confirmContactCode()" class="bg-[#e67e22] text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">Confirmar</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800/80">
+          <label for="cfg-new-pass" class="block text-xs font-semibold mb-1.5">Redefinir senha do OptimosStore</label>
+          <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Digite a nova senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-xs placeholder-slate-500 outline-none transition" />
+          <div class="mt-1.5 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Força da senha:</span>
+            <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+            <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <span class="block text-xs font-semibold mb-1.5">Login social vinculado</span>
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
+              <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
+              <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="cfg-2fa" class="block text-xs font-semibold mb-1.5">Autenticação em dois fatores (2FA)</label>
+            <select id="cfg-2fa" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#f97316]">
+              <option value="off">Desativado</option>
+              <option value="app">Aplicativo autenticador</option>
+              <option value="sms">SMS / Código</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-[#162035]/60 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">Sessões ativas da conta</span>
+            <button type="button" onclick="logoutAllDevices()" class="text-[#f97316] hover:underline font-semibold cursor-pointer">
+              Sair de todos os aparelhos
+            </button>
+          </div>
+          <ul id="sessions-list" class="space-y-1 text-[11px] text-slate-400">
+            <li>• Este navegador / dispositivo (Ativa agora)</li>
+            <li>• Notebook / Sessão compartilhada</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. PERFIL NO OPTIMOSSTORE -->
+      <div class="surface-card bg-[#0d1629]/95 border border-slate-800/80 rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-bold text-[#f97316]">2. Perfil do Comprador</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label for="cfg-fullname" class="block font-semibold mb-1">Nome completo</label>
+            <input id="cfg-fullname" type="text" placeholder="Seu nome completo" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          </div>
+          <div>
+            <label for="cfg-name" class="block font-semibold mb-1">Nome de exibição</label>
+            <input id="cfg-name" type="text" placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          </div>
+          <div>
+            <label for="cfg-avatar" class="block font-semibold mb-1">Foto de perfil (emoji ou URL)</label>
+            <input id="cfg-avatar" type="text" placeholder="Ex: 🛒 ou https://..." class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          </div>
+          <div>
+            <label for="cfg-goal" class="block font-semibold mb-1">Objetivo de compra</label>
+            <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]">
+              <option value="Economizar no mercado">Economizar no mercado</option>
+              <option value="Comparar preços e ofertas">Comparar preços e ofertas</option>
+              <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
+              <option value="Montar lista de compras">Montar lista de compras</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PREFERÊNCIAS E INTERFACE -->
+      <div class="surface-card bg-[#0d1629]/95 border border-slate-800/80 rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-bold text-[#f97316]">3. Preferências e Interface</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label for="cfg-theme" class="block font-semibold mb-1">Aparência</label>
+            <select id="cfg-theme" onchange="applyTheme(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none">
+              <option value="dark">Modo Escuro</option>
+              <option value="light">Modo Claro</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-font" class="block font-semibold mb-1">Tamanho da fonte</label>
+            <select id="cfg-font" onchange="applyFontSize(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none">
+              <option value="14px">Pequena</option>
+              <option value="16px" selected>Padrão</option>
+              <option value="18px">Grande</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-daily-goal" class="block font-semibold mb-1">Meta diária de economia</label>
+            <input id="cfg-daily-goal" type="text" placeholder="Ex: 5 itens comparados/dia" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs items-center">
+          <div>
+            <label for="cfg-speed" class="block font-semibold mb-1">Velocidade de reprodução</label>
+            <select id="cfg-speed" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none">
+              <option value="1x">1.0x</option>
+              <option value="1.25x">1.25x</option>
+              <option value="1.5x">1.5x</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-2 pt-5 cursor-pointer">
+            <input id="cfg-captions" type="checkbox" class="accent-[#f97316]" />
+            <span>Ativar legendas automáticas</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. NOTIFICAÇÕES E LEMBRETES -->
+      <div class="surface-card bg-[#0d1629]/95 border border-slate-800/80 rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-bold text-[#f97316]">4. Notificações e Lembretes</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label for="cfg-reminder-time" class="block font-semibold mb-1">Horário de lembrete de ofertas</label>
+            <input id="cfg-reminder-time" type="time" value="19:00" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+          </div>
+          <div>
+            <span class="block font-semibold mb-1">Dias da semana</span>
+            <div id="days-group" class="flex flex-wrap gap-1.5">
+              <button type="button" data-day="Seg" onclick="toggleDay('Seg')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Seg</button>
+              <button type="button" data-day="Ter" onclick="toggleDay('Ter')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Ter</button>
+              <button type="button" data-day="Qua" onclick="toggleDay('Qua')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qua</button>
+              <button type="button" data-day="Qui" onclick="toggleDay('Qui')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qui</button>
+              <button type="button" data-day="Sex" onclick="toggleDay('Sex')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sex</button>
+              <button type="button" data-day="Sáb" onclick="toggleDay('Sáb')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sáb</button>
+              <button type="button" data-day="Dom" onclick="toggleDay('Dom')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Dom</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>E-mail</span>
+            <input id="ch-email" type="checkbox" checked class="accent-[#f97316]" />
+          </label>
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>Push</span>
+            <input id="ch-push" type="checkbox" checked class="accent-[#f97316]" />
+          </label>
+          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
+            <span>WhatsApp</span>
+            <input id="ch-whatsapp" type="checkbox" class="accent-[#f97316]" />
+          </label>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="saveAllSettings()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg transition cursor-pointer">
+          Salvar Todas as Configurações
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- TELA 2: INFORMAÇÕES DO APP & GUIA COMPLETO -->
-  <section class="relative z-10 max-w-6xl mx-auto px-4 pt-12 pb-16 border-t border-slate-800/80">
+  <section id="info-guide-section" class="relative z-10 max-w-6xl mx-auto px-4 pt-12 pb-16 border-t border-slate-800/80">
     <div class="text-center mb-10">
       <h2 class="text-xl sm:text-2xl font-extrabold">🚀 Informações do App & Guia Completo</h2>
       <p class="text-xs sm:text-sm text-[#f97316] font-medium mt-1.5">
@@ -290,198 +508,6 @@
     </p>
   </section>
 
-  <!-- PAINEL LATERAL DE CONFIGURAÇÕES COMPLETO -->
-  <aside id="settings-panel" class="fixed top-0 right-0 bottom-0 z-50 w-96 max-w-[94vw] surface-card bg-[#0d1424] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
-    <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-      <h3 class="font-bold text-sm">⚙️ Configurações Completas</h3>
-      <button type="button" onclick="toggleSettings(false)" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6 text-xs">
-      <!-- 1. DADOS DA CONTA E SEGURANÇA -->
-      <div class="space-y-3 border-b border-slate-800 pb-5">
-        <h4 class="font-bold text-[#fb923c] text-sm">1. Dados da Conta e Segurança (Login)</h4>
-
-        <div>
-          <label class="block text-slate-300 text-muted-adaptive mb-1">E-mail e Telefone</label>
-          <div class="grid grid-cols-1 gap-2">
-            <input id="cfg-email" type="email" placeholder="seu@email.com" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-            <div class="flex gap-2">
-              <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-              <button type="button" onclick="sendContactCode()" class="bg-[#1e293b] hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-lg font-semibold cursor-pointer">
-                Enviar código
-              </button>
-            </div>
-            <div id="code-verify-box" class="hidden flex gap-2">
-              <input id="cfg-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="input-field flex-1 bg-[#162035] border border-[#f97316] rounded-lg px-3 py-1.5 outline-none" />
-              <button type="button" onclick="confirmContactCode()" class="bg-[#e67e22] text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer">Confirmar</button>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <label for="cfg-new-pass" class="block text-slate-300 text-muted-adaptive mb-1">Redefinir Senha & Força</label>
-          <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Nova senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-          <div class="mt-1.5 flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Força da senha:</span>
-            <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
-          </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-            <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
-          </div>
-        </div>
-
-        <div>
-          <span class="block text-slate-300 text-muted-adaptive mb-1.5">Login Social</span>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
-            <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
-            <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2">
-          <div>
-            <div class="font-semibold">Autenticação em Dois Fatores (2FA)</div>
-            <div class="text-[11px] text-slate-400">Camada extra via app ou SMS</div>
-          </div>
-          <select id="cfg-2fa" class="input-field bg-[#0f172a] border border-slate-700 rounded px-2 py-1 text-[11px]">
-            <option value="off">Desativado</option>
-            <option value="app">App Autenticador</option>
-            <option value="sms">SMS</option>
-          </select>
-        </div>
-
-        <div class="bg-[#162035]/70 border border-slate-800 rounded-lg p-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-semibold">Sessões Ativas</span>
-            <button type="button" onclick="logoutAllDevices()" class="text-[#f97316] hover:underline font-semibold cursor-pointer">
-              Sair de todos os aparelhos
-            </button>
-          </div>
-          <ul id="sessions-list" class="space-y-1 text-[11px] text-slate-400">
-            <li>• Este navegador / dispositivo (Ativa agora)</li>
-            <li>• Notebook / Sessão compartilhada</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 2. PERFIL -->
-      <div class="space-y-3 border-b border-slate-800 pb-5">
-        <h4 class="font-bold text-[#fb923c] text-sm">2. Perfil</h4>
-        <div>
-          <label for="cfg-fullname" class="block text-slate-300 text-muted-adaptive mb-1">Nome completo</label>
-          <input id="cfg-fullname" type="text" placeholder="Seu nome completo" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        </div>
-        <div>
-          <label for="cfg-name" class="block text-slate-300 text-muted-adaptive mb-1">Nome de exibição</label>
-          <input id="cfg-name" type="text" placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        </div>
-        <div>
-          <label for="cfg-avatar" class="block text-slate-300 text-muted-adaptive mb-1">Foto de perfil (URL ou emoji)</label>
-          <input id="cfg-avatar" type="text" placeholder="Ex: 🛍️ ou https://..." class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        </div>
-        <div>
-          <label for="cfg-goal" class="block text-slate-300 text-muted-adaptive mb-1">Objetivo / Foco na plataforma</label>
-          <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]">
-            <option value="Economizar em compras">Economizar em compras</option>
-            <option value="Comparar eletrônicos e tech">Comparar eletrônicos e tech</option>
-            <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
-            <option value="Pesquisar custo-benefício">Pesquisar custo-benefício</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- 3. PREFERÊNCIAS E INTERFACE -->
-      <div class="space-y-3 border-b border-slate-800 pb-5">
-        <h4 class="font-bold text-[#fb923c] text-sm">3. Preferências e Interface</h4>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="cfg-theme" class="block text-slate-300 text-muted-adaptive mb-1">Aparência</label>
-            <select id="cfg-theme" onchange="applyTheme(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
-              <option value="dark">Modo Escuro</option>
-              <option value="light">Modo Claro</option>
-            </select>
-          </div>
-          <div>
-            <label for="cfg-font" class="block text-slate-300 text-muted-adaptive mb-1">Tamanho da fonte</label>
-            <select id="cfg-font" onchange="applyFontSize(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
-              <option value="14px">Pequena</option>
-              <option value="16px" selected>Padrão</option>
-              <option value="18px">Grande</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="cfg-daily-goal" class="block text-slate-300 text-muted-adaptive mb-1">Meta diária de comparações / tempo</label>
-          <input id="cfg-daily-goal" type="text" placeholder="Ex: 5 comparações ou 20 min/dia" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 items-center">
-          <div>
-            <label for="cfg-speed" class="block text-slate-300 text-muted-adaptive mb-1">Velocidade mídia</label>
-            <select id="cfg-speed" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-2.5 py-2 outline-none">
-              <option value="1x">1.0x</option>
-              <option value="1.25x">1.25x</option>
-              <option value="1.5x">1.5x</option>
-            </select>
-          </div>
-          <label class="inline-flex items-center gap-2 pt-5 cursor-pointer">
-            <input id="cfg-captions" type="checkbox" class="accent-[#f97316]" />
-            <span>Legendas auto</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 4. NOTIFICAÇÕES E LEMBRETES -->
-      <div class="space-y-3">
-        <h4 class="font-bold text-[#fb923c] text-sm">4. Notificações e Lembretes</h4>
-
-        <div>
-          <label for="cfg-reminder-time" class="block text-slate-300 text-muted-adaptive mb-1">Horário de lembrete de ofertas</label>
-          <input id="cfg-reminder-time" type="time" value="19:00" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        </div>
-
-        <div>
-          <span class="block text-slate-300 text-muted-adaptive mb-1">Dias da semana</span>
-          <div id="days-group" class="flex flex-wrap gap-1.5">
-            <button type="button" data-day="Seg" onclick="toggleDay('Seg')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Seg</button>
-            <button type="button" data-day="Ter" onclick="toggleDay('Ter')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Ter</button>
-            <button type="button" data-day="Qua" onclick="toggleDay('Qua')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qua</button>
-            <button type="button" data-day="Qui" onclick="toggleDay('Qui')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qui</button>
-            <button type="button" data-day="Sex" onclick="toggleDay('Sex')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sex</button>
-            <button type="button" data-day="Sáb" onclick="toggleDay('Sáb')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sáb</button>
-            <button type="button" data-day="Dom" onclick="toggleDay('Dom')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Dom</button>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <span class="block text-slate-300 text-muted-adaptive">Comunicações (novas ofertas, alertas e novidades)</span>
-          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
-            <span>E-mail</span>
-            <input id="ch-email" type="checkbox" checked class="accent-[#f97316]" />
-          </label>
-          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
-            <span>Push no navegador</span>
-            <input id="ch-push" type="checkbox" checked class="accent-[#f97316]" />
-          </label>
-          <label class="flex items-center justify-between bg-[#162035]/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
-            <span>WhatsApp</span>
-            <input id="ch-whatsapp" type="checkbox" class="accent-[#f97316]" />
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <div class="border-t border-slate-800 p-4">
-      <button type="button" onclick="saveAllSettings()" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-3 rounded-xl cursor-pointer">
-        Salvar Todas as Configurações
-      </button>
-    </div>
-  </aside>
-
   <!-- MODAL -->
   <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
@@ -501,24 +527,27 @@
     let selectedDays = ['Seg', 'Qua', 'Sex'];
     let linkedProviders = [];
     let toastTimer = null;
+    let previousViewBeforeSettings = 'login-view';
 
-    // Fotos realistas de supermercado para o mosaico estilo Roblox
+    // Fotos realistas de mercado distribuídas sem deixar espaços escuros vazios
     const MARKET_PHOTOS = [
-      { url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=420&q=75', alt: 'Hortifruti supermercado', style: 'highlight' },
-      { url: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=420&q=75', alt: 'Corredor de supermercado', style: '' },
-      { url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=420&q=75', alt: 'Padaria e pães frescos', style: 'highlight' },
-      { url: 'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=420&q=75', alt: 'Carrinho de compras no mercado', style: 'dim' },
-      { url: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=420&q=75', alt: 'Prateleiras de ofertas', style: 'highlight' },
-      { url: 'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=420&q=75', alt: 'Frutas e verduras frescas', style: '' },
-      { url: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=420&q=75', alt: 'Seção de mercado', style: 'dim' },
-      { url: 'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=420&q=75', alt: 'Produtos embalados', style: '' }
+      { url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=440&q=78', alt: 'Hortifruti supermercado', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=440&q=78', alt: 'Padaria e pães frescos', style: '' },
+      { url: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=440&q=78', alt: 'Corredor de supermercado', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=440&q=78', alt: 'Frutas e verduras frescas', style: '' },
+      { url: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=440&q=78', alt: 'Prateleiras de ofertas', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=440&q=78', alt: 'Carrinho de compras no mercado', style: '' },
+      { url: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=440&q=78', alt: 'Seção de mercado', style: 'soft' },
+      { url: 'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=440&q=78', alt: 'Produtos embalados', style: '' },
+      { url: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=440&q=78', alt: 'Feira e produtos frescos', style: 'highlight' },
+      { url: 'https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=440&q=78', alt: 'Alimentos no mercado', style: '' }
     ];
 
     function renderMarketMosaic() {
       const container = document.getElementById('market-mosaic');
       if (!container) return;
       let html = '';
-      for (let i = 0; i < 32; i++) {
+      for (let i = 0; i < 60; i++) {
         const item = MARKET_PHOTOS[i % MARKET_PHOTOS.length];
         html += `<div class="market-tile ${item.style}"><img src="${item.url}" alt="${item.alt}" loading="lazy" /></div>`;
       }
@@ -547,14 +576,53 @@
       i.type = i.type === 'password' ? 'text' : 'password';
     }
 
+    function refreshCurrentEmailLabel() {
+      const savedUser = localStorage.getItem('optimos_user');
+      const cfgEmail = document.getElementById('cfg-email').value.trim();
+      const label = document.getElementById('current-email-label');
+      label.textContent = cfgEmail || savedUser || 'Nenhuma conta ativa';
+    }
+
     function toggleSettings(open) {
-      document.getElementById('settings-panel').classList.toggle('translate-x-full', !open);
+      const settingsPage = document.getElementById('settings-page-view');
+      const loginView = document.getElementById('login-view');
+      const homeView = document.getElementById('app-home-view');
+
+      if (open) {
+        previousViewBeforeSettings = !homeView.classList.contains('hidden') ? 'app-home-view' : 'login-view';
+        loginView.classList.add('hidden');
+        homeView.classList.add('hidden');
+        settingsPage.classList.remove('hidden');
+        refreshCurrentEmailLabel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        settingsPage.classList.add('hidden');
+        document.getElementById(previousViewBeforeSettings).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function saveEmailChange() {
+      const newEmail = document.getElementById('cfg-email').value.trim();
+      const confirmEmail = document.getElementById('cfg-email-confirm').value.trim();
+      if (!newEmail) {
+        notify('Digite o novo e-mail do OptimosStore.');
+        return;
+      }
+      if (confirmEmail && newEmail !== confirmEmail) {
+        notify('A confirmação do e-mail não coincide.');
+        return;
+      }
+      localStorage.setItem('optimos_user', newEmail);
+      document.getElementById('user').value = newEmail;
+      refreshCurrentEmailLabel();
+      notify('E-mail principal atualizado para ' + newEmail + '!');
     }
 
     function sendContactCode() {
       generatedCode = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById('code-verify-box').classList.remove('hidden');
-      notify('Código de verificação gerado: ' + generatedCode);
+      notify('Código de confirmação gerado: ' + generatedCode);
     }
 
     function confirmContactCode() {
@@ -648,8 +716,9 @@
 
     function saveAllSettings() {
       const displayName = document.getElementById('cfg-name').value.trim();
+      const emailVal = document.getElementById('cfg-email').value.trim();
       const data = {
-        email: document.getElementById('cfg-email').value.trim(),
+        email: emailVal,
         phone: document.getElementById('cfg-phone').value.trim(),
         newPass: document.getElementById('cfg-new-pass').value,
         twoFA: document.getElementById('cfg-2fa').value,
@@ -670,6 +739,10 @@
         chWhatsapp: document.getElementById('ch-whatsapp').checked
       };
       localStorage.setItem('optimos_settings_v1', JSON.stringify(data));
+      if (emailVal) {
+        localStorage.setItem('optimos_user', emailVal);
+        document.getElementById('user').value = emailVal;
+      }
       if (displayName) {
         document.getElementById('status-badge').textContent = (data.avatar ? data.avatar + ' ' : '') + displayName;
         document.getElementById('welcome-user').textContent = displayName;
@@ -679,10 +752,11 @@
         document.getElementById('cfg-new-pass').value = '';
         updatePassStrength();
       }
+      refreshCurrentEmailLabel();
       applyTheme(data.theme);
       applyFontSize(data.font);
       toggleSettings(false);
-      notify('Todas as configurações foram salvas!');
+      notify('Configurações do OptimosStore salvas!');
     }
 
     function openInfoModal(title, text) {
@@ -694,7 +768,7 @@
     }
 
     function openForgotModal() {
-      openInfoModal('Esqueceu a Senha', 'Use o campo "Redefinir Senha" dentro de Configurações ou crie uma nova conta local em "Crie uma aqui".');
+      openInfoModal('Esqueceu a Senha', 'Abra Configurações, vá em "1. Credenciais e Acesso" para redefinir sua senha ou crie uma conta rápida em "Crie uma aqui".');
     }
 
     function openRegisterModal() {
@@ -724,6 +798,7 @@
       document.getElementById('user').value = u;
       document.getElementById('pass').value = p;
       document.getElementById('cfg-name').value = u;
+      refreshCurrentEmailLabel();
       closeModal();
       enterStore(u);
     }
@@ -737,9 +812,11 @@
     function enterStore(username) {
       document.getElementById('status-badge').textContent = username;
       document.getElementById('welcome-user').textContent = username;
+      document.getElementById('settings-page-view').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-home-view').classList.remove('hidden');
       document.getElementById('btn-logout-top').classList.remove('hidden');
+      refreshCurrentEmailLabel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -757,6 +834,7 @@
 
     function handleLogout() {
       localStorage.removeItem('optimos_logged_in');
+      document.getElementById('settings-page-view').classList.add('hidden');
       document.getElementById('app-home-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
       document.getElementById('btn-logout-top').classList.add('hidden');
@@ -844,6 +922,8 @@
           localStorage.removeItem('optimos_settings_v1');
         }
       }
+
+      refreshCurrentEmailLabel();
 
       if (savedUser && localStorage.getItem('optimos_logged_in') === 'true') {
         enterStore(savedUser);
