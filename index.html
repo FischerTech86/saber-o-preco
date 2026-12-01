@@ -935,3 +935,282 @@
   </script>
 </body>
 </html>
+
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition bg-[#e67e22] text-white font-bold'
+          : 'cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition bg-[#121b2e] text-slate-300 hover:bg-[#1a2640]';
+      });
+      document.querySelectorAll('.cfg-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== 'cfg-tab-' + tabId);
+      });
+    }
+
+    function checkUsernameAvailability() {
+      const u = document.getElementById('cfg-username').value.trim() || 'Peixinho1533';
+      document.getElementById('username-status').textContent = `Disponível! "${u}" pode ser usado.`;
+    }
+
+    function discardSettingsChanges() {
+      loadSettingsFromStorage();
+      notify('Alterações descartadas.');
+    }
+
+    function updatePassStrength() {
+      const val = document.getElementById('cfg-new-pass').value;
+      const bar = document.getElementById('pass-strength-bar');
+      const label = document.getElementById('pass-strength-label');
+      let score = 0;
+      if (val.length >= 6) score += 35;
+      if (/[A-Z]/.test(val)) score += 25;
+      if (/[0-9]/.test(val)) score += 20;
+      if (/[^A-Za-z0-9]/.test(val)) score += 20;
+
+      bar.style.width = score + '%';
+      if (score < 40) {
+        bar.className = 'h-full bg-red-500 transition-all';
+        label.textContent = 'Fraca';
+        label.className = 'font-bold text-red-400';
+      } else if (score < 75) {
+        bar.className = 'h-full bg-amber-400 transition-all';
+        label.textContent = 'Média';
+        label.className = 'font-bold text-amber-400';
+      } else {
+        bar.className = 'h-full bg-emerald-400 transition-all';
+        label.textContent = 'Forte';
+        label.className = 'font-bold text-emerald-400';
+      }
+    }
+
+    function toggleProvider(name) {
+      if (linkedProviders.includes(name)) {
+        linkedProviders = linkedProviders.filter(p => p !== name);
+      } else {
+        linkedProviders.push(name);
+      }
+      renderProviders();
+    }
+
+    function renderProviders() {
+      ['Google', 'Apple', 'Microsoft'].forEach(name => {
+        const btn = document.getElementById('prov-' + name);
+        if (!btn) return;
+        const active = linkedProviders.includes(name);
+        btn.className = active
+          ? 'bg-[#e67e22]/25 border border-[#f97316] text-[#fb923c] py-2 rounded-lg font-bold cursor-pointer'
+          : 'bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer';
+      });
+    }
+
+    function toggleDay(day) {
+      if (selectedDays.includes(day)) {
+        selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+        selectedDays.push(day);
+      }
+      renderDays();
+    }
+
+    function renderDays() {
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        const active = selectedDays.includes(btn.dataset.day);
+        btn.className = active
+          ? 'day-btn px-2.5 py-1 rounded bg-[#e67e22] text-white font-bold cursor-pointer'
+          : 'day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer';
+      });
+    }
+
+    function applyTheme(mode) {
+      document.body.classList.toggle('light-mode', mode === 'light');
+    }
+
+    function applyFontSize(size) {
+      document.body.style.fontSize = size;
+    }
+
+    function saveAllSettings() {
+      const username = document.getElementById('cfg-username').value.trim() || 'Peixinho1533';
+      const email = document.getElementById('cfg-email').value.trim();
+      const data = {
+        fullName: document.getElementById('cfg-fullname').value.trim(),
+        username,
+        email,
+        phone: document.getElementById('cfg-phone').value.trim(),
+        birthDate: document.getElementById('cfg-birthdate').value,
+        newPass: document.getElementById('cfg-new-pass').value,
+        twoFA: document.getElementById('cfg-2fa').value,
+        providers: linkedProviders,
+        theme: document.getElementById('cfg-theme').value,
+        font: document.getElementById('cfg-font').value,
+        goal: document.getElementById('cfg-goal').value,
+        reminderTime: document.getElementById('cfg-reminder-time').value,
+        days: selectedDays,
+        chEmail: document.getElementById('ch-email').checked,
+        chPush: document.getElementById('ch-push').checked,
+        chWhatsapp: document.getElementById('ch-whatsapp').checked
+      };
+
+      localStorage.setItem('optimos_settings_v2', JSON.stringify(data));
+      localStorage.setItem('optimos_user', username);
+      document.getElementById('user').value = username;
+      document.getElementById('status-badge').textContent = username;
+      document.getElementById('status-badge-desktop').textContent = username;
+
+      if (data.newPass) {
+        document.getElementById('pass').value = data.newPass;
+        document.getElementById('cfg-new-pass').value = '';
+        updatePassStrength();
+      }
+
+      applyTheme(data.theme);
+      applyFontSize(data.font);
+      closeSettingsModal();
+      notify('Configurações salvas e sincronizadas!');
+    }
+
+    function loadSettingsFromStorage() {
+      const raw = localStorage.getItem('optimos_settings_v2');
+      if (!raw) return;
+      try {
+        const s = JSON.parse(raw);
+        if (s.fullName) document.getElementById('cfg-fullname').value = s.fullName;
+        if (s.username) {
+          document.getElementById('cfg-username').value = s.username;
+          checkUsernameAvailability();
+        }
+        if (s.email) document.getElementById('cfg-email').value = s.email;
+        if (s.phone) document.getElementById('cfg-phone').value = s.phone;
+        if (s.birthDate) document.getElementById('cfg-birthdate').value = s.birthDate;
+        if (s.twoFA) document.getElementById('cfg-2fa').value = s.twoFA;
+        if (Array.isArray(s.providers)) linkedProviders = s.providers;
+        if (s.theme) {
+          document.getElementById('cfg-theme').value = s.theme;
+          applyTheme(s.theme);
+        }
+        if (s.font) {
+          document.getElementById('cfg-font').value = s.font;
+          applyFontSize(s.font);
+        }
+        if (s.goal) document.getElementById('cfg-goal').value = s.goal;
+        if (s.reminderTime) document.getElementById('cfg-reminder-time').value = s.reminderTime;
+        if (Array.isArray(s.days)) selectedDays = s.days;
+        document.getElementById('ch-email').checked = s.chEmail !== false;
+        document.getElementById('ch-push').checked = s.chPush !== false;
+        document.getElementById('ch-whatsapp').checked = Boolean(s.chWhatsapp);
+      } catch (err) {
+        localStorage.removeItem('optimos_settings_v2');
+      }
+    }
+
+    function openInfoModal(title, text) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = `<p>${text}</p><button type="button" onclick="closeModal()" class="mt-4 w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 rounded-lg cursor-pointer">Fechar</button>`;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openForgotModal() {
+      openInfoModal('Esqueceu a Senha', 'Acesse a conta ou abra Configurações → 2. Segurança & Acesso para redefinir sua senha.');
+    }
+
+    function openRegisterModal() {
+      document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
+      document.getElementById('modal-body').innerHTML = `
+        <form onsubmit="saveRegister(event)" class="space-y-3">
+          <div>
+            <label class="block font-semibold mb-1">Usuário ou E-mail</label>
+            <input id="reg-u" type="text" required placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Senha</label>
+            <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Acessar</button>
+        </form>`;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function saveRegister(e) {
+      e.preventDefault();
+      const u = document.getElementById('reg-u').value.trim();
+      const p = document.getElementById('reg-p').value;
+      localStorage.setItem('optimos_user', u);
+      localStorage.setItem('optimos_logged_in', 'true');
+      document.getElementById('user').value = u;
+      document.getElementById('pass').value = p;
+      document.getElementById('cfg-username').value = u;
+      closeModal();
+      enterLoggedStore(u);
+    }
+
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function enterLoggedStore(username) {
+      document.getElementById('status-badge').textContent = username;
+      document.getElementById('status-badge-desktop').textContent = username;
+      if (!document.getElementById('cfg-username').value.trim()) {
+        document.getElementById('cfg-username').value = username;
+      }
+      document.getElementById('btn-drawer').classList.remove('hidden');
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-home-view').classList.remove('hidden');
+      updateCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      if (!u) return;
+      if (document.getElementById('remember').checked) {
+        localStorage.setItem('optimos_user', u);
+        localStorage.setItem('optimos_logged_in', 'true');
+      }
+      enterLoggedStore(u);
+      notify('Bem-vindo ao OptimosStore, ' + u + '!');
+    }
+
+    function handleLogout() {
+      toggleDrawer(false);
+      localStorage.removeItem('optimos_logged_in');
+      document.getElementById('app-home-view').classList.add('hidden');
+      document.getElementById('btn-drawer').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('status-badge').textContent = 'Visitante';
+      document.getElementById('status-badge-desktop').textContent = 'Visitante';
+      notify('Você saiu da conta.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMarketMosaic();
+      renderBagIcons();
+
+      try {
+        const listRaw = localStorage.getItem('optimos_saved_list');
+        if (listRaw) savedList = JSON.parse(listRaw) || [];
+        const alertsRaw = localStorage.getItem('optimos_price_alerts');
+        if (alertsRaw) priceAlerts = JSON.parse(alertsRaw) || [];
+      } catch (e) {}
+
+      const savedUser = localStorage.getItem('optimos_user');
+      if (savedUser) document.getElementById('user').value = savedUser;
+
+      loadSettingsFromStorage();
+      renderProviders();
+      renderDays();
+      updateCounters();
+
+      if (savedUser && localStorage.getItem('optimos_logged_in') === 'true') {
+        enterLoggedStore(savedUser);
+      }
+    });
+  </script>
+</body>
+</html>
