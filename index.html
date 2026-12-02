@@ -19,36 +19,39 @@
 
     .market-mosaic-wrap {
       position: fixed;
-      inset: -32%;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: rotate(-16deg) scale(1.22);
+      transform: rotate(0deg);
     }
     .market-mosaic {
       display: grid;
-      grid-template-columns: repeat(8, 175px);
-      grid-auto-rows: 175px;
-      gap: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 170px;
+      gap: 16px;
+      width: 100%;
+      max-width: 1600px;
+      padding: 16px;
     }
     @media (min-width: 768px) {
       .market-mosaic {
-        grid-template-columns: repeat(10, 205px);
-        grid-auto-rows: 205px;
-        gap: 20px;
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: 190px;
+        gap: 18px;
       }
     }
     .market-tile {
       position: relative;
-      border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       overflow: hidden;
       background-color: #111827;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
-      opacity: 0.42;
-      filter: brightness(0.76) contrast(1.06);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0.72;
+      filter: brightness(0.95) contrast(1.06);
       user-select: none;
     }
     .market-tile img {
@@ -64,8 +67,8 @@
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 35%, rgba(5, 8, 17, 0.45) 0%, rgba(5, 8, 17, 0.82) 65%, rgba(5, 8, 17, 0.94) 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.55) 0%, rgba(5, 8, 17, 0.78) 55%, rgba(5, 8, 17, 0.95) 100%);
+        radial-gradient(circle at 50% 40%, rgba(5, 8, 17, 0.36) 0%, rgba(5, 8, 17, 0.62) 70%, rgba(5, 8, 17, 0.78) 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.56) 55%, rgba(5, 8, 17, 0.76) 100%);
     }
 
     .hero-brand-wrap {
@@ -77,10 +80,10 @@
       position: absolute;
       left: 50%;
       top: 56%;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(249, 115, 16, 0.35);
-      color: rgba(251, 146, 60, 0.32);
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(249, 115, 16, 0.4);
+      color: rgba(251, 146, 60, 0.45);
       font-weight: 900;
       letter-spacing: 0.14em;
       font-size: 0.7rem;
@@ -100,7 +103,7 @@
       color: #0f172a;
     }
     body.light-mode .bg-overlay {
-      background: rgba(241, 245, 249, 0.86);
+      background: rgba(241, 245, 249, 0.78);
     }
     body.light-mode .surface-card {
       background-color: rgba(255, 255, 255, 0.96);
@@ -239,7 +242,7 @@
       <div class="bg-[#111a2e] border border-slate-800/90 rounded-xl p-3 text-[11px] space-y-1.5 leading-relaxed">
         <div class="font-bold text-[#fb923c]">ℹ️ Informações do App</div>
         <p class="text-slate-300 text-muted-adaptive">
-          OptimosStore (Fishtech) compara preços, organiza listas e salva dados em bloco separado apenas após criar conta. Sem conta, não salvará as coisas do site.
+          OptimosStore (Fishtech) compara preços, organiza listas e salva dados em bloco separado apenas após criar conta.
         </p>
         <div class="text-[10px] text-slate-400 text-muted-adaptive pt-1 border-t border-slate-800/80">
           © 2026 Fishtech • OptimosStore
@@ -248,18 +251,14 @@
     </div>
   </aside>
 
-  <!-- LOGIN COMPLETO NA PRIMEIRA VISÃO + INFORMAÇÕES DO APP SÓ QUANDO DESCER -->
+  <!-- LOGIN LIMPO NA PRIMEIRA VISÃO + INFORMAÇÕES DO APP SÓ QUANDO DESCER -->
   <section id="login-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-3 pb-16">
     <div class="min-h-[88vh] flex flex-col items-center justify-center">
       <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-6 shadow-2xl">
-        <div class="flex flex-col items-center text-center mb-4">
+        <div class="flex flex-col items-center text-center mb-5">
           <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-2.5"></div>
           <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
           <p class="text-xs text-slate-400 text-muted-adaptive mt-0.5">Bem-vindo ao OptimosStore</p>
-        </div>
-
-        <div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-2.5 mb-3.5 text-xs leading-relaxed">
-          ⚠️ Se você não criar uma conta, <strong>não salvará as coisas do site</strong>.
         </div>
 
         <form onsubmit="handleLogin(event)" class="space-y-3.5">
@@ -311,17 +310,7 @@
 
   <!-- TELA PRINCIPAL DO SITE (APENAS BUSCA/TECLADO NA PRIMEIRA VISÃO; INFORMAÇÕES SÓ APARECEM QUANDO DESCER) -->
   <main id="app-home-view" class="relative z-10 min-h-screen max-w-5xl mx-auto px-4 pt-3 pb-16">
-    <!-- AVISO DE CONTA PARA SALVAR + BOTÃO CRIAR CONTA -->
-    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
-      <div class="text-xs leading-relaxed">
-        <strong class="text-[#fb923c]">Atenção:</strong> Se você não criar uma conta, <span class="font-bold text-white">não salvará as coisas do site</span> (lista, alertas e configurações). Os dados salvos ficam em um bloco separado no seu navegador após criar conta.
-      </div>
-      <button type="button" onclick="openRegisterModal()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer">
-        Criar Conta
-      </button>
-    </div>
-
-    <!-- ÁREA SUPERIOR LIMPA PARA DIGITAR / TECLADO (OCUPA A PRIMEIRA TELA SEM CORTAR NADA EMBAIXO) -->
+    <!-- ÁREA SUPERIOR LIMPA PARA DIGITAR / TECLADO -->
     <div id="search-hero" class="min-h-[82vh] flex flex-col items-center justify-center text-center pb-12 transition-all">
       <div class="hero-brand-wrap select-none">
         <span class="hero-brand-banner">SALE • OFERTAS</span>
@@ -397,7 +386,7 @@
   <template id="app-info-template">
     <section class="pt-4 space-y-5">
       <div class="text-center space-y-1">
-        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2">
+        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center justify-center gap-2">
           <span>🚀</span>
           <span>Informações do App & Guia Completo</span>
         </h2>
@@ -423,7 +412,7 @@
             <span>Segurança e Privacidade Total</span>
           </h3>
           <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Se você não criar uma conta, <strong class="text-white">não salvará as coisas do site</strong>. Quando você cria conta, seus dados e listas ficam salvos em um bloco separado no armazenamento local (<strong class="text-white">LocalStorage</strong>) do seu navegador.
+            Ao criar conta, seus dados e listas ficam salvos em um bloco separado no armazenamento local (<strong class="text-white">LocalStorage</strong>) do seu navegador, sem rastreamento invasivo.
           </p>
         </div>
 
@@ -468,7 +457,7 @@
             <button type="button" onclick="openInfoModal('Termos de Serviço', 'O OptimosStore é operado pela Fishtech para comparação de preços, consultas técnicas e organização de listas pessoais.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
               📄 Termos de Serviço
             </button>
-            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Se você não criar conta, não salvará as coisas do site. Ao criar conta, os dados ficam salvos em um bloco separado no seu navegador.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Ao criar conta, os dados ficam salvos em um bloco separado no seu navegador.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
               🔒 Política de Privacidade
             </button>
             <button type="button" onclick="openInfoModal('Guia do Comprador', 'Digite o produto na barra de busca, compare ofertas, adicione à lista e consulte a OptimosIA.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
@@ -706,14 +695,18 @@
     let currentSearchedTerm = '';
 
     const MARKET_PHOTOS = [
-      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=440&q=75'
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1567306226416-28f0ebdc88ce?auto=format&fit=crop&w=600&q=80'
     ];
 
     const CATALOG_DATA = {
@@ -810,7 +803,7 @@
       const container = document.getElementById('market-mosaic');
       if (!container) return;
       let html = '';
-      for (let i = 0; i < 64; i++) {
+      for (let i = 0; i < 24; i++) {
         const url = MARKET_PHOTOS[i % MARKET_PHOTOS.length];
         html += `<div class="market-tile"><img src="${url}" alt="" loading="lazy" /></div>`;
       }
@@ -858,7 +851,6 @@
       const activeUser = hasAccount() ? acc.username : 'Visitante';
       document.getElementById('status-badge').textContent = activeUser;
       document.getElementById('status-badge-desktop').textContent = activeUser;
-      document.getElementById('account-save-banner').classList.toggle('hidden', hasAccount());
       document.getElementById('btn-top-register').classList.toggle('hidden', hasAccount());
     }
 
@@ -1097,7 +1089,7 @@
         saveIsolatedDataBlock();
         notify(`${product} (${price}) salvo no bloco separado da sua conta!`);
       } else {
-        notify('Adicionado apenas nesta sessão: se não criar conta, não salvará as coisas do site!');
+        notify('Adicionado apenas nesta sessão. Crie conta para salvar no bloco separado.');
       }
     }
 
@@ -1110,15 +1102,11 @@
 
     function renderSavedList() {
       const box = document.getElementById('saved-list-items');
-      const warningHtml = !hasAccount()
-        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Você não criou uma conta: não salvará as coisas do site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
-        : '';
-
       if (!savedList.length) {
-        box.innerHTML = warningHtml + '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
+        box.innerHTML = '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
         return;
       }
-      box.innerHTML = warningHtml + savedList.map(item => `
+      box.innerHTML = savedList.map(item => `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-white">${item.product}</div>
@@ -1143,7 +1131,7 @@
         saveIsolatedDataBlock();
         notify('Alerta salvo no bloco separado da sua conta!');
       } else {
-        notify('Criado apenas nesta sessão: se não criar conta, não salvará as coisas do site!');
+        notify('Criado apenas nesta sessão. Crie conta para salvar no bloco separado.');
       }
     }
 
@@ -1156,15 +1144,11 @@
 
     function renderPriceAlerts() {
       const box = document.getElementById('alerts-list-items');
-      const warningHtml = !hasAccount()
-        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Sem criar uma conta, não salvará as coisas do site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
-        : '';
-
       if (!priceAlerts.length) {
-        box.innerHTML = warningHtml + '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
+        box.innerHTML = '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
         return;
       }
-      box.innerHTML = warningHtml + priceAlerts.map(a => `
+      box.innerHTML = priceAlerts.map(a => `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-white">${a.prod}</div>
@@ -1177,8 +1161,8 @@
 
     function renderProfileSummary() {
       const acc = getAccountBlock();
-      const user = hasAccount() ? acc.username : 'Visitante (sem conta)';
-      const email = hasAccount() ? (document.getElementById('cfg-email').value.trim() || acc.email || 'Não informado') : 'Não salvo sem conta';
+      const user = hasAccount() ? acc.username : 'Visitante';
+      const email = hasAccount() ? (document.getElementById('cfg-email').value.trim() || acc.email || 'Não informado') : 'Não informado';
       const goal = document.getElementById('cfg-goal').value;
       document.getElementById('profile-summary-card').innerHTML = `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
@@ -1188,12 +1172,6 @@
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
           <div class="text-[10px] text-slate-400 uppercase">E-mail Principal</div>
           <div class="font-bold text-white mt-0.5">${email}</div>
-        </div>
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
-          <div class="text-[10px] text-slate-400 uppercase">Armazenamento</div>
-          <div class="font-bold ${hasAccount() ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">
-            ${hasAccount() ? 'Conta criada — dados salvos em bloco separado no navegador.' : 'Sem conta — se não criar conta, não salvará as coisas do site.'}
-          </div>
         </div>
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
           <div class="text-[10px] text-slate-400 uppercase">Objetivo</div>
@@ -1337,7 +1315,7 @@
         updateAccountUI();
         notify('Configurações salvas no bloco separado da conta!');
       } else {
-        notify('Aplicado nesta sessão, mas sem criar conta não salvará as coisas do site!');
+        notify('Alterações aplicadas nesta sessão.');
       }
     }
 
@@ -1393,9 +1371,6 @@
     function openRegisterModal() {
       document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
       document.getElementById('modal-body').innerHTML = `
-        <div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-3">
-          ⚠️ Se você não criar uma conta, não salvará as coisas do site. Ao criar, seus dados ficam salvos em um bloco separado no navegador.
-        </div>
         <form onsubmit="saveRegister(event)" class="space-y-3">
           <div>
             <label class="block font-semibold mb-1">Usuário ou E-mail</label>
@@ -1405,7 +1380,7 @@
             <label class="block font-semibold mb-1">Senha</label>
             <input id="reg-p" type="password" required minlength="4" placeholder="Crie uma senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
           </div>
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar Conta e Salvar</button>
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar Conta</button>
         </form>`;
       const m = document.getElementById('app-modal');
       m.classList.remove('hidden');
@@ -1433,7 +1408,7 @@
 
       closeModal();
       enterSiteDirectly();
-      notify('Conta criada! Agora suas coisas do site são salvas em bloco separado.');
+      notify('Conta criada! Dados salvos em bloco separado no navegador.');
     }
 
     function closeModal() {
@@ -1462,7 +1437,7 @@
       loadIsolatedDataBlock();
       saveIsolatedDataBlock();
       enterSiteDirectly();
-      notify('Acesso concluído! Seus dados ficam salvos no bloco separado da conta.');
+      notify('Acesso concluído!');
     }
 
     function handleLogout() {
@@ -1483,7 +1458,7 @@
       updateCounters();
       document.getElementById('app-home-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
-      notify('Você saiu. Sem criar conta, não salvará as coisas do site.');
+      notify('Você saiu da conta.');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
