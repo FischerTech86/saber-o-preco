@@ -71,7 +71,7 @@
     .hero-brand-wrap {
       position: relative;
       display: inline-block;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
     .hero-brand-banner {
       position: absolute;
@@ -173,9 +173,9 @@
     </div>
   </header>
 
-  <!-- MENU LATERAL (DRAWER) -->
+  <!-- MENU LATERAL (DRAWER) COM INFORMAÇÕES DO APP NO RODAPÉ -->
   <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-[1px]"></div>
-  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] surface-card bg-[#0b1220] border-r border-slate-800/90 shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col justify-between">
+  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] surface-card bg-[#0b1220] border-r border-slate-800/90 shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
     <div>
       <div class="flex items-center justify-between px-4 py-4 border-b border-slate-800/90">
         <div class="flex items-center gap-2.5">
@@ -192,6 +192,11 @@
         <button type="button" onclick="selectDrawerSection('search')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
           <span class="text-[#f97316] text-sm">🔍</span>
           <span>Início / Buscador IA</span>
+        </button>
+
+        <button type="button" onclick="selectDrawerSection('login')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
+          <span class="text-[#f97316] text-sm">🔑</span>
+          <span>Entrar na Conta</span>
         </button>
 
         <button type="button" onclick="selectDrawerSection('list')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
@@ -222,83 +227,102 @@
       </nav>
     </div>
 
-    <div class="p-4 border-t border-slate-800/90 space-y-2">
+    <div class="p-4 border-t border-slate-800/90 space-y-3">
       <button type="button" onclick="toggleDrawer(false); openRegisterModal();" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
         Criar Conta
       </button>
       <button type="button" onclick="handleLogout()" class="w-full bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-semibold text-xs py-2.5 rounded-xl transition cursor-pointer">
         Sair da Conta
       </button>
+
+      <!-- INFORMAÇÕES DO APP NO RODAPÉ LATERAL -->
+      <div class="bg-[#111a2e] border border-slate-800/90 rounded-xl p-3 text-[11px] space-y-1.5 leading-relaxed">
+        <div class="font-bold text-[#fb923c]">ℹ️ Informações do App</div>
+        <p class="text-slate-300 text-muted-adaptive">
+          OptimosStore (Fishtech) compara preços, organiza listas e salva dados em bloco separado apenas após criar conta. Sem conta, não salvará as coisas do site.
+        </p>
+        <div class="text-[10px] text-slate-400 text-muted-adaptive pt-1 border-t border-slate-800/80">
+          © 2026 Fishtech • OptimosStore
+        </div>
+      </div>
     </div>
   </aside>
 
-  <!-- TELA DE LOGIN (QUANDO CLICAR EM SAIR) -->
-  <section id="login-view" class="hidden relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
-    <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
-        <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
-        <p class="text-xs text-slate-400 text-muted-adaptive mt-1">Bem-vindo ao OptimosStore</p>
-      </div>
-
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label for="user" class="block text-xs font-semibold mb-1.5">Usuário ou E-mail</label>
-          <input id="user" type="text" required placeholder="Seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+  <!-- LOGIN EM CIMA + INFORMAÇÕES DO APP EMBAIXO (MESMA ROLAGEM) -->
+  <section id="login-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-16 space-y-8">
+    <div class="flex flex-col items-center justify-center">
+      <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
+        <div class="flex flex-col items-center text-center mb-5">
+          <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
+          <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
+          <p class="text-xs text-slate-400 text-muted-adaptive mt-1">Bem-vindo ao OptimosStore</p>
         </div>
 
-        <div>
-          <label for="pass" class="block text-xs font-semibold mb-1.5">Senha</label>
-          <div class="relative">
-            <input id="pass" type="password" required placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
-            <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#f97316] text-xs cursor-pointer">👁️</button>
-          </div>
+        <div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-4 text-xs leading-relaxed">
+          ⚠️ Se você não criar uma conta, <strong>não salvará as coisas do site</strong>.
         </div>
 
-        <label class="inline-flex items-center gap-2 text-xs text-slate-400 text-muted-adaptive cursor-pointer select-none">
-          <input id="remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded cursor-pointer" />
-          <span>Lembrar sessão neste dispositivo</span>
-        </label>
-
-        <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-3 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
-          Acessar o OptimosStore
-        </button>
-
-        <div class="text-center space-y-1.5 pt-1 text-xs">
+        <form onsubmit="handleLogin(event)" class="space-y-4">
           <div>
-            <button type="button" onclick="openForgotModal()" class="text-[#f97316] hover:underline cursor-pointer">
-              Esqueceu a senha?
-            </button>
+            <label for="user" class="block text-xs font-semibold mb-1.5">Usuário ou E-mail</label>
+            <input id="user" type="text" required placeholder="Digite seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
           </div>
-          <div class="text-slate-400 text-muted-adaptive">
-            Você não tem conta?
-            <button type="button" onclick="openRegisterModal()" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
-              Crie uma aqui
-            </button>
+
+          <div>
+            <label for="pass" class="block text-xs font-semibold mb-1.5">Senha</label>
+            <div class="relative">
+              <input id="pass" type="password" required placeholder="Digite sua senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm placeholder-slate-500 outline-none transition" />
+              <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#f97316] text-xs cursor-pointer">👁️</button>
+            </div>
           </div>
-          <div class="pt-1">
-            <button type="button" onclick="enterSiteDirectly()" class="text-slate-300 hover:text-white underline cursor-pointer">
-              Voltar para a tela do site
-            </button>
+
+          <label class="inline-flex items-center gap-2 text-xs text-slate-400 text-muted-adaptive cursor-pointer select-none">
+            <input id="remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded cursor-pointer" />
+            <span>Lembrar sessão neste dispositivo</span>
+          </label>
+
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-3 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
+            Acessar o OptimosStore
+          </button>
+
+          <button type="button" onclick="openRegisterModal()" class="w-full bg-[#162035] hover:bg-[#1f2e4b] border border-[#f97316]/60 text-[#fb923c] font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
+            Criar Conta
+          </button>
+
+          <div class="text-center space-y-1.5 pt-1 text-xs">
+            <div>
+              <button type="button" onclick="openForgotModal()" class="text-[#f97316] hover:underline cursor-pointer">
+                Esqueceu a senha?
+              </button>
+            </div>
+            <div class="pt-1">
+              <button type="button" onclick="enterSiteDirectly()" class="text-slate-300 hover:text-white underline cursor-pointer">
+                Ir para a tela do site
+              </button>
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
+
+    <!-- INFORMAÇÕES DO APP EMBAIXO DO LOGIN -->
+    <div id="login-app-info-slot"></div>
   </section>
 
-  <!-- TELA PRINCIPAL DO SITE -->
-  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-5xl mx-auto px-4 pt-4 pb-16">
-    <!-- AVISO DE CONTA PARA SALVAR -->
-    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+  <!-- TELA PRINCIPAL DO SITE (ENTRADA DIRETA COM ESPAÇO PARA O TECLADO/BUSCA EM CIMA E INFORMAÇÕES EMBAIXO) -->
+  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-5xl mx-auto px-4 pt-3 pb-16">
+    <!-- AVISO DE CONTA PARA SALVAR + BOTÃO CRIAR CONTA -->
+    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
       <div class="text-xs leading-relaxed">
-        <strong class="text-[#fb923c]">Atenção:</strong> Se você não criar uma conta, <span class="font-bold text-white">não salvará as coisas do site</span> (sua lista, alertas e configurações).
+        <strong class="text-[#fb923c]">Atenção:</strong> Se você não criar uma conta, <span class="font-bold text-white">não salvará as coisas do site</span> (lista, alertas e configurações). Os dados salvos ficam em um bloco separado no seu navegador após criar conta.
       </div>
       <button type="button" onclick="openRegisterModal()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer">
         Criar Conta
       </button>
     </div>
 
-    <div id="search-hero" class="flex flex-col items-center justify-center text-center pt-4 pb-4 transition-all">
+    <!-- ÁREA SUPERIOR FOCADA NA ENTRADA / TECLADO / BUSCA -->
+    <div id="search-hero" class="flex flex-col items-center justify-center text-center pt-2 pb-4 transition-all">
       <div class="hero-brand-wrap select-none">
         <span class="hero-brand-banner">SALE • OFERTAS</span>
         <h1 class="hero-brand-title text-4xl sm:text-5xl font-black tracking-tight">
@@ -307,14 +331,14 @@
       </div>
 
       <form onsubmit="handleSearchSubmit(event)" class="w-full max-w-xl flex items-center surface-card bg-[#0f172a]/95 border border-[#f97316]/60 focus-within:border-[#f97316] rounded-xl overflow-hidden shadow-2xl">
-        <input id="search-input" type="text" oninput="toggleClearBtn()" placeholder="Pesquisar produtos, ofertas ou categor..." class="input-field flex-1 bg-transparent px-4 py-3 text-sm placeholder-slate-400 outline-none" />
+        <input id="search-input" type="text" oninput="toggleClearBtn()" placeholder="Digite aqui para pesquisar produtos ou ofertas..." class="input-field flex-1 bg-transparent px-4 py-3.5 text-sm placeholder-slate-400 outline-none" />
         <button id="btn-clear-search" type="button" onclick="clearSearch()" aria-label="Limpar busca" class="hidden text-slate-400 hover:text-white px-2.5 py-2 text-sm cursor-pointer">✕</button>
-        <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-slate-200 hover:text-white px-4 py-3 text-sm transition cursor-pointer border-l border-slate-700/80">
+        <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-slate-200 hover:text-white px-4 py-3.5 text-sm transition cursor-pointer border-l border-slate-700/80">
           🔍
         </button>
       </form>
 
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-3.5 text-[11px]">
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-[11px]">
         <button type="button" onclick="runProductSearch('Remédio de dor de cabeça')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">💊 Remédio de dor de cabeça</button>
         <button type="button" onclick="runProductSearch('Arroz 5kg & Cesta')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">🛒 Arroz 5kg & Cesta</button>
         <button type="button" onclick="runProductSearch('Fone Bluetooth ANC')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">🎧 Fone Bluetooth ANC</button>
@@ -371,8 +395,13 @@
       <div id="profile-summary-card" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
     </div>
 
-    <!-- INFORMAÇÕES DO APP & GUIA COMPLETO (SEMPRE VISÍVEL EMBAIXO) -->
-    <section id="app-info-guide" class="mt-10 pt-6 space-y-5">
+    <!-- INFORMAÇÕES DO APP & GUIA COMPLETO EMBAIXO -->
+    <div id="home-app-info-slot" class="mt-8"></div>
+  </main>
+
+  <!-- TEMPLATE REUTILIZÁVEL DE INFORMAÇÕES DO APP -->
+  <template id="app-info-template">
+    <section class="pt-4 space-y-5">
       <div class="text-center space-y-1">
         <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2">
           <span>🚀</span>
@@ -400,7 +429,7 @@
             <span>Segurança e Privacidade Total</span>
           </h3>
           <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Seus dados, listas e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via <strong class="text-white">LocalStorage</strong>, sem rastreamento invasivo.
+            Se você não criar uma conta, <strong class="text-white">não salvará as coisas do site</strong>. Quando você cria conta, seus dados e listas ficam salvos em um bloco separado no armazenamento local (<strong class="text-white">LocalStorage</strong>) do seu navegador.
           </p>
         </div>
 
@@ -445,10 +474,10 @@
             <button type="button" onclick="openInfoModal('Termos de Serviço', 'O OptimosStore é operado pela Fishtech para comparação de preços, consultas técnicas e organização de listas pessoais.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
               📄 Termos de Serviço
             </button>
-            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Seus dados são salvos localmente no navegador após criar sua conta. Sem conta, as alterações não ficam salvas.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Se você não criar conta, não salvará as coisas do site. Ao criar conta, os dados ficam salvos em um bloco separado no seu navegador.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
               🔒 Política de Privacidade
             </button>
-            <button type="button" onclick="openInfoModal('Guia do Comprador', 'Pesquise um produto, compare lojas do menor para o maior preço, adicione à sua lista e consulte a OptimosIA antes de comprar.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+            <button type="button" onclick="openInfoModal('Guia do Comprador', 'Digite o produto na barra de busca, compare ofertas, adicione à lista e consulte a OptimosIA.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
               📖 Guia do Comprador
             </button>
             <button type="button" onclick="openInfoModal('Transparência de Ofertas', 'As ofertas exibidas são organizadas por preço e condição informada; confira frete, estoque e validade na loja final.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
@@ -462,7 +491,7 @@
         © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
       </footer>
     </section>
-  </main>
+  </template>
 
   <!-- MODAL DE CONFIGURAÇÕES DA CONTA & PREFERÊNCIAS -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
@@ -492,7 +521,7 @@
         <div id="cfg-tab-1" class="cfg-panel space-y-4">
           <div>
             <label for="cfg-fullname" class="block font-semibold mb-1.5">Nome de Exibição</label>
-            <input id="cfg-fullname" type="text" placeholder="Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
+            <input id="cfg-fullname" type="text" placeholder="Seu nome de exibição" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
           </div>
 
           <div>
@@ -501,10 +530,10 @@
               <span class="text-[11px] text-[#fb923c] font-semibold">Obrigatório</span>
             </div>
             <div class="relative">
-              <input id="cfg-username" type="text" oninput="checkUsernameAvailability()" placeholder="Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-9 py-2.5 text-sm outline-none" />
+              <input id="cfg-username" type="text" oninput="checkUsernameAvailability()" placeholder="Escolha um nome de usuário" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-9 py-2.5 text-sm outline-none" />
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold">✓</span>
             </div>
-            <p id="username-status" class="text-[11px] text-emerald-400 mt-1">Disponível! "Peixinho1533" pode ser usado.</p>
+            <p id="username-status" class="text-[11px] text-emerald-400 mt-1">Digite um nome de usuário para verificar disponibilidade.</p>
           </div>
 
           <div>
@@ -512,7 +541,7 @@
               <label for="cfg-email" class="font-semibold">E-mail Principal <span class="text-[#f97316]">*</span></label>
               <span class="text-[11px] text-[#fb923c] font-semibold">Obrigatório</span>
             </div>
-            <input id="cfg-email" type="email" placeholder="peixinho1533@gmail.com" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
+            <input id="cfg-email" type="email" placeholder="seuemail@exemplo.com" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
           </div>
 
           <div>
@@ -525,7 +554,7 @@
                 <span>+55 (BR)</span>
                 <span class="text-slate-400">⌄</span>
               </div>
-              <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
+              <input id="cfg-phone" type="tel" placeholder="(00) 00000-0000" class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
             </div>
           </div>
 
@@ -643,7 +672,7 @@
 
       <div class="border-t border-slate-800/90 px-5 py-4 space-y-3">
         <div class="text-center text-xs font-semibold text-emerald-400">
-          ● Tudo salvo e sincronizado
+          ● Bloco de dados isolado por conta
         </div>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="discardSettingsChanges()" class="bg-[#162035] hover:bg-[#1f2c47] border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition cursor-pointer">
@@ -657,7 +686,7 @@
     </div>
   </div>
 
-  <!-- MODAL GENÉRICO -->
+  <!-- MODAL GENÉRICO (INCLUI CRIAÇÃO DE CONTA) -->
   <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -672,6 +701,9 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0f172a] border border-[#f97316] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl"></div>
 
   <script>
+    const ACCOUNT_BLOCK_KEY = 'optimos_account_block_v1';
+    const DATA_BLOCK_KEY = 'optimos_data_block_v1';
+
     let selectedDays = ['Seg', 'Qua', 'Sex'];
     let linkedProviders = [];
     let toastTimer = null;
@@ -729,8 +761,55 @@
       }
     };
 
+    function getAccountBlock() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNT_BLOCK_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
     function hasAccount() {
-      return localStorage.getItem('optimos_account_created') === 'true' && Boolean(localStorage.getItem('optimos_user'));
+      const acc = getAccountBlock();
+      return Boolean(acc && acc.created && acc.username);
+    }
+
+    function saveIsolatedDataBlock() {
+      if (!hasAccount()) return;
+      const block = {
+        savedList,
+        priceAlerts,
+        settings: {
+          fullName: document.getElementById('cfg-fullname').value.trim(),
+          username: document.getElementById('cfg-username').value.trim(),
+          email: document.getElementById('cfg-email').value.trim(),
+          phone: document.getElementById('cfg-phone').value.trim(),
+          birthDate: document.getElementById('cfg-birthdate').value,
+          twoFA: document.getElementById('cfg-2fa').value,
+          providers: linkedProviders,
+          theme: document.getElementById('cfg-theme').value,
+          font: document.getElementById('cfg-font').value,
+          goal: document.getElementById('cfg-goal').value,
+          reminderTime: document.getElementById('cfg-reminder-time').value,
+          days: selectedDays,
+          chEmail: document.getElementById('ch-email').checked,
+          chPush: document.getElementById('ch-push').checked,
+          chWhatsapp: document.getElementById('ch-whatsapp').checked
+        }
+      };
+      localStorage.setItem(DATA_BLOCK_KEY, JSON.stringify(block));
+    }
+
+    function mountAppInfoBlocks() {
+      const tpl = document.getElementById('app-info-template');
+      if (!tpl) return;
+      ['login-app-info-slot', 'home-app-info-slot'].forEach(id => {
+        const slot = document.getElementById(id);
+        if (slot) {
+          slot.innerHTML = '';
+          slot.appendChild(tpl.content.cloneNode(true));
+        }
+      });
     }
 
     function renderMarketMosaic() {
@@ -781,7 +860,8 @@
     }
 
     function updateAccountUI() {
-      const activeUser = hasAccount() ? localStorage.getItem('optimos_user') : 'Visitante';
+      const acc = getAccountBlock();
+      const activeUser = hasAccount() ? acc.username : 'Visitante';
       document.getElementById('status-badge').textContent = activeUser;
       document.getElementById('status-badge-desktop').textContent = activeUser;
       document.getElementById('account-save-banner').classList.toggle('hidden', hasAccount());
@@ -790,6 +870,14 @@
 
     function selectDrawerSection(section) {
       toggleDrawer(false);
+
+      if (section === 'login') {
+        document.getElementById('app-home-view').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-home-view').classList.remove('hidden');
       document.getElementById('section-list').classList.add('hidden');
@@ -859,7 +947,7 @@
       document.getElementById('section-profile').classList.add('hidden');
 
       const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-4');
+      hero.classList.remove('pt-2');
       hero.classList.add('pt-1');
 
       const toolbar = document.getElementById('search-toolbar');
@@ -966,7 +1054,7 @@
           </div>
 
           <form onsubmit="handleAiQuestion(event)" class="flex gap-2">
-            <input id="ai-question-input" type="text" placeholder="Pergunte qualquer coisa sobre es..." class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs outline-none" />
+            <input id="ai-question-input" type="text" placeholder="Digite sua pergunta sobre o produto..." class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs outline-none" />
             <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
               Perguntar
             </button>
@@ -1004,7 +1092,7 @@
       document.getElementById('section-profile').classList.add('hidden');
       const hero = document.getElementById('search-hero');
       hero.classList.remove('pt-1');
-      hero.classList.add('pt-4');
+      hero.classList.add('pt-2');
       document.getElementById('search-hero').classList.remove('hidden');
     }
 
@@ -1012,18 +1100,16 @@
       savedList.push({ id: Date.now(), product, store, price });
       updateCounters();
       if (hasAccount()) {
-        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-        notify(`${product} (${price}) salvo na Minha Lista!`);
+        saveIsolatedDataBlock();
+        notify(`${product} (${price}) salvo no bloco separado da sua conta!`);
       } else {
-        notify(`Adicionado à lista, mas sem criar conta não salvará as coisas do site!`);
+        notify('Adicionado apenas nesta sessão: se não criar conta, não salvará as coisas do site!');
       }
     }
 
     function removeFromMyList(id) {
       savedList = savedList.filter(item => item.id !== id);
-      if (hasAccount()) {
-        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-      }
+      if (hasAccount()) saveIsolatedDataBlock();
       updateCounters();
       renderSavedList();
     }
@@ -1031,7 +1117,7 @@
     function renderSavedList() {
       const box = document.getElementById('saved-list-items');
       const warningHtml = !hasAccount()
-        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Você não criou uma conta: as coisas da lista não serão salvas ao fechar ou recarregar o site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
+        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Você não criou uma conta: não salvará as coisas do site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
         : '';
 
       if (!savedList.length) {
@@ -1060,18 +1146,16 @@
       updateCounters();
       renderPriceAlerts();
       if (hasAccount()) {
-        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
-        notify(`Alerta salvo para ${prod} (${target})!`);
+        saveIsolatedDataBlock();
+        notify(`Alerta salvo no bloco separado da sua conta!`);
       } else {
-        notify(`Alerta criado, mas sem criar conta não salvará as coisas do site!`);
+        notify('Criado apenas nesta sessão: se não criar conta, não salvará as coisas do site!');
       }
     }
 
     function removePriceAlert(id) {
       priceAlerts = priceAlerts.filter(a => a.id !== id);
-      if (hasAccount()) {
-        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
-      }
+      if (hasAccount()) saveIsolatedDataBlock();
       updateCounters();
       renderPriceAlerts();
     }
@@ -1079,7 +1163,7 @@
     function renderPriceAlerts() {
       const box = document.getElementById('alerts-list-items');
       const warningHtml = !hasAccount()
-        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Sem criar uma conta, os alertas não serão salvos. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
+        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Sem criar uma conta, não salvará as coisas do site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
         : '';
 
       if (!priceAlerts.length) {
@@ -1098,8 +1182,9 @@
     }
 
     function renderProfileSummary() {
-      const user = hasAccount() ? localStorage.getItem('optimos_user') : 'Visitante (sem conta)';
-      const email = document.getElementById('cfg-email').value.trim() || 'Não informado';
+      const acc = getAccountBlock();
+      const user = hasAccount() ? acc.username : 'Visitante (sem conta)';
+      const email = hasAccount() ? (document.getElementById('cfg-email').value.trim() || acc.email || 'Não informado') : 'Não salvo sem conta';
       const goal = document.getElementById('cfg-goal').value;
       document.getElementById('profile-summary-card').innerHTML = `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
@@ -1111,9 +1196,9 @@
           <div class="font-bold text-white mt-0.5">${email}</div>
         </div>
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
-          <div class="text-[10px] text-slate-400 uppercase">Status de Salvamento</div>
+          <div class="text-[10px] text-slate-400 uppercase">Armazenamento</div>
           <div class="font-bold ${hasAccount() ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">
-            ${hasAccount() ? 'Conta ativa — suas coisas do site são salvas.' : 'Sem conta — se não criar conta, não salvará as coisas do site.'}
+            ${hasAccount() ? 'Conta criada — dados salvos em bloco separado no navegador.' : 'Sem conta — se não criar conta, não salvará as coisas do site.'}
           </div>
         </div>
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
@@ -1150,12 +1235,17 @@
     }
 
     function checkUsernameAvailability() {
-      const u = document.getElementById('cfg-username').value.trim() || 'Peixinho1533';
-      document.getElementById('username-status').textContent = `Disponível! "${u}" pode ser usado.`;
+      const u = document.getElementById('cfg-username').value.trim();
+      const statusEl = document.getElementById('username-status');
+      if (!u) {
+        statusEl.textContent = 'Digite um nome de usuário para verificar disponibilidade.';
+        return;
+      }
+      statusEl.textContent = `Disponível! "${u}" pode ser usado.`;
     }
 
     function discardSettingsChanges() {
-      loadSettingsFromStorage();
+      loadIsolatedDataBlock();
       notify('Alterações descartadas.');
     }
 
@@ -1232,49 +1322,39 @@
     }
 
     function saveAllSettings() {
-      const username = document.getElementById('cfg-username').value.trim() || 'Peixinho1533';
+      const username = document.getElementById('cfg-username').value.trim();
       const email = document.getElementById('cfg-email').value.trim();
-      const data = {
-        fullName: document.getElementById('cfg-fullname').value.trim(),
-        username,
-        email,
-        phone: document.getElementById('cfg-phone').value.trim(),
-        birthDate: document.getElementById('cfg-birthdate').value,
-        newPass: document.getElementById('cfg-new-pass').value,
-        twoFA: document.getElementById('cfg-2fa').value,
-        providers: linkedProviders,
-        theme: document.getElementById('cfg-theme').value,
-        font: document.getElementById('cfg-font').value,
-        goal: document.getElementById('cfg-goal').value,
-        reminderTime: document.getElementById('cfg-reminder-time').value,
-        days: selectedDays,
-        chEmail: document.getElementById('ch-email').checked,
-        chPush: document.getElementById('ch-push').checked,
-        chWhatsapp: document.getElementById('ch-whatsapp').checked
-      };
+      const theme = document.getElementById('cfg-theme').value;
+      const font = document.getElementById('cfg-font').value;
 
-      applyTheme(data.theme);
-      applyFontSize(data.font);
+      applyTheme(theme);
+      applyFontSize(font);
       closeSettingsModal();
 
       if (hasAccount()) {
-        localStorage.setItem('optimos_settings_v2', JSON.stringify(data));
-        localStorage.setItem('optimos_user', username);
-        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+        const currentAcc = getAccountBlock();
+        localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
+          ...currentAcc,
+          created: true,
+          username: username || currentAcc.username,
+          email: email || currentAcc.email || ''
+        }));
+        saveIsolatedDataBlock();
         updateAccountUI();
-        notify('Configurações salvas e sincronizadas!');
+        notify('Configurações salvas no bloco separado da conta!');
       } else {
-        notify('Aplicado agora, mas sem criar conta não salvará as coisas do site!');
+        notify('Aplicado nesta sessão, mas sem criar conta não salvará as coisas do site!');
       }
     }
 
-    function loadSettingsFromStorage() {
+    function loadIsolatedDataBlock() {
       if (!hasAccount()) return;
-      const raw = localStorage.getItem('optimos_settings_v2');
-      if (!raw) return;
       try {
-        const s = JSON.parse(raw);
+        const block = JSON.parse(localStorage.getItem(DATA_BLOCK_KEY) || 'null');
+        if (!block) return;
+        savedList = Array.isArray(block.savedList) ? block.savedList : [];
+        priceAlerts = Array.isArray(block.priceAlerts) ? block.priceAlerts : [];
+        const s = block.settings || {};
         if (s.fullName) document.getElementById('cfg-fullname').value = s.fullName;
         if (s.username) {
           document.getElementById('cfg-username').value = s.username;
@@ -1300,7 +1380,7 @@
         document.getElementById('ch-push').checked = s.chPush !== false;
         document.getElementById('ch-whatsapp').checked = Boolean(s.chWhatsapp);
       } catch (err) {
-        localStorage.removeItem('optimos_settings_v2');
+        localStorage.removeItem(DATA_BLOCK_KEY);
       }
     }
 
@@ -1313,23 +1393,23 @@
     }
 
     function openForgotModal() {
-      openInfoModal('Esqueceu a Senha', 'Acesse a conta ou abra Configurações → 2. Segurança & Acesso para redefinir sua senha.');
+      openInfoModal('Esqueceu a Senha', 'Abra Configurações → 2. Segurança & Acesso para redefinir sua senha.');
     }
 
     function openRegisterModal() {
       document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
       document.getElementById('modal-body').innerHTML = `
         <div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-3">
-          ⚠️ Se você não criar uma conta, não salvará as coisas do site (lista, alertas e configurações).
+          ⚠️ Se você não criar uma conta, não salvará as coisas do site. Ao criar, seus dados ficam salvos em um bloco separado no navegador.
         </div>
         <form onsubmit="saveRegister(event)" class="space-y-3">
           <div>
             <label class="block font-semibold mb-1">Usuário ou E-mail</label>
-            <input id="reg-u" type="text" required placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+            <input id="reg-u" type="text" required placeholder="Digite seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
           </div>
           <div>
             <label class="block font-semibold mb-1">Senha</label>
-            <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
+            <input id="reg-p" type="password" required minlength="4" placeholder="Crie uma senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
           </div>
           <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar Conta e Salvar</button>
         </form>`;
@@ -1344,20 +1424,22 @@
       const p = document.getElementById('reg-p').value;
       if (!u) return;
 
-      localStorage.setItem('optimos_account_created', 'true');
-      localStorage.setItem('optimos_user', u);
-      localStorage.setItem('optimos_logged_in', 'true');
-      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+      const isEmail = u.includes('@');
+      localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
+        created: true,
+        username: u,
+        email: isEmail ? u : '',
+        pass: p
+      }));
 
-      document.getElementById('user').value = u;
-      document.getElementById('pass').value = p;
       document.getElementById('cfg-username').value = u;
+      if (isEmail) document.getElementById('cfg-email').value = u;
       checkUsernameAvailability();
+      saveIsolatedDataBlock();
 
       closeModal();
       enterSiteDirectly();
-      notify('Conta criada, ' + u + '! Agora suas coisas do site serão salvas.');
+      notify('Conta criada! Agora suas coisas do site são salvas em bloco separado.');
     }
 
     function closeModal() {
@@ -1369,44 +1451,58 @@
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
       if (!u) return;
-      localStorage.setItem('optimos_account_created', 'true');
-      localStorage.setItem('optimos_user', u);
-      localStorage.setItem('optimos_logged_in', 'true');
+
+      const isEmail = u.includes('@');
+      localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
+        created: true,
+        username: u,
+        email: isEmail ? u : '',
+        pass: p
+      }));
+
       document.getElementById('cfg-username').value = u;
-      loadSettingsFromStorage();
+      if (isEmail) document.getElementById('cfg-email').value = u;
+      checkUsernameAvailability();
+      loadIsolatedDataBlock();
+      saveIsolatedDataBlock();
       enterSiteDirectly();
-      notify('Bem-vindo ao OptimosStore, ' + u + '!');
+      notify('Acesso concluído! Seus dados ficam salvos no bloco separado da conta.');
     }
 
     function handleLogout() {
       toggleDrawer(false);
-      localStorage.removeItem('optimos_logged_in');
-      localStorage.removeItem('optimos_account_created');
+      localStorage.removeItem(ACCOUNT_BLOCK_KEY);
+      localStorage.removeItem(DATA_BLOCK_KEY);
+      savedList = [];
+      priceAlerts = [];
+      document.getElementById('user').value = '';
+      document.getElementById('pass').value = '';
+      document.getElementById('cfg-fullname').value = '';
+      document.getElementById('cfg-username').value = '';
+      document.getElementById('cfg-email').value = '';
+      document.getElementById('cfg-phone').value = '';
+      document.getElementById('cfg-birthdate').value = '';
+      checkUsernameAvailability();
       updateAccountUI();
+      updateCounters();
       document.getElementById('app-home-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
-      notify('Você saiu da conta. Sem conta, suas coisas não serão salvas.');
+      notify('Você saiu. Sem criar conta, não salvará as coisas do site.');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderMarketMosaic();
       renderBagIcons();
+      mountAppInfoBlocks();
 
       if (hasAccount()) {
-        try {
-          const listRaw = localStorage.getItem('optimos_saved_list');
-          if (listRaw) savedList = JSON.parse(listRaw) || [];
-          const alertsRaw = localStorage.getItem('optimos_price_alerts');
-          if (alertsRaw) priceAlerts = JSON.parse(alertsRaw) || [];
-        } catch (e) {}
-
-        const savedUser = localStorage.getItem('optimos_user');
-        if (savedUser) {
-          document.getElementById('user').value = savedUser;
-          document.getElementById('cfg-username').value = savedUser;
-        }
-        loadSettingsFromStorage();
+        const acc = getAccountBlock();
+        document.getElementById('cfg-username').value = acc.username || '';
+        if (acc.email) document.getElementById('cfg-email').value = acc.email;
+        checkUsernameAvailability();
+        loadIsolatedDataBlock();
       }
 
       renderProviders();
