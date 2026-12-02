@@ -232,7 +232,7 @@
     </div>
   </aside>
 
-  <!-- TELA 1: LOGIN (QUANDO CLICAR EM SAIR OU ACESSAR CONTA) -->
+  <!-- TELA DE LOGIN (QUANDO CLICAR EM SAIR) -->
   <section id="login-view" class="hidden relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
     <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-6">
@@ -286,8 +286,8 @@
     </div>
   </section>
 
-  <!-- TELA PRINCIPAL DO SITE (APARECE LOGO AO ENTRAR) -->
-  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-4xl mx-auto px-4 pt-4 pb-16">
+  <!-- TELA PRINCIPAL DO SITE -->
+  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-5xl mx-auto px-4 pt-4 pb-16">
     <!-- AVISO DE CONTA PARA SALVAR -->
     <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
       <div class="text-xs leading-relaxed">
@@ -370,6 +370,98 @@
       </div>
       <div id="profile-summary-card" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
     </div>
+
+    <!-- INFORMAÇÕES DO APP & GUIA COMPLETO (SEMPRE VISÍVEL EMBAIXO) -->
+    <section id="app-info-guide" class="mt-10 pt-6 space-y-5">
+      <div class="text-center space-y-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2">
+          <span>🚀</span>
+          <span>Informações do App & Guia Completo</span>
+        </h2>
+        <p class="text-xs text-slate-400 text-muted-adaptive">
+          Tudo o que você precisa saber sobre a plataforma OptimosStore
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>💡</span>
+            <span>O que é o OptimosStore?</span>
+          </h3>
+          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
+            O ecossistema definitivo de pesquisa inteligente, comparação de preços e fichas técnicas desenvolvido pela <strong class="text-white">Fishtech</strong>. Projetado para otimizar suas compras com análises de custo-benefício e ofertas verificadas.
+          </p>
+        </div>
+
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>🔒</span>
+            <span>Segurança e Privacidade Total</span>
+          </h3>
+          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
+            Seus dados, listas e credenciais são armazenados localmente no seu dispositivo utilizando criptografia via <strong class="text-white">LocalStorage</strong>, sem rastreamento invasivo.
+          </p>
+        </div>
+
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>📊</span>
+            <span>Comparação Inteligente</span>
+          </h3>
+          <ul class="text-slate-300 text-muted-adaptive space-y-1.5 leading-relaxed list-disc pl-4">
+            <li><strong class="text-white">Menor Preço Real:</strong> Varredura instantânea nas principais lojas online.</li>
+            <li><strong class="text-white">Ficha Técnica Oficial:</strong> Dados verificados e bulários da Anvisa.</li>
+            <li><strong class="text-white">Índice Custo-Benefício:</strong> Cruzamento direto entre preço e qualidade.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>🤖</span>
+            <span>IA Auxiliadora OptimosStore</span>
+          </h3>
+          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
+            Nossa IA integrada à web responde às suas dúvidas técnicas, compara concorrentes diretos e avalia se vale a pena comprar qualquer produto na hora.
+          </p>
+        </div>
+
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>🏆</span>
+            <span>Alertas e Economia</span>
+          </h3>
+          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
+            Acompanhe suas metas de economia, salve itens na sua Lista de Preços pessoal e ative alertas automáticos para nunca pagar mais caro.
+          </p>
+        </div>
+
+        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2.5">
+          <h3 class="font-bold text-[#fb923c] flex items-center gap-2">
+            <span>🔗</span>
+            <span>Links Rápidos e Termos</span>
+          </h3>
+          <div class="space-y-2">
+            <button type="button" onclick="openInfoModal('Termos de Serviço', 'O OptimosStore é operado pela Fishtech para comparação de preços, consultas técnicas e organização de listas pessoais.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+              📄 Termos de Serviço
+            </button>
+            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Seus dados são salvos localmente no navegador após criar sua conta. Sem conta, as alterações não ficam salvas.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+              🔒 Política de Privacidade
+            </button>
+            <button type="button" onclick="openInfoModal('Guia do Comprador', 'Pesquise um produto, compare lojas do menor para o maior preço, adicione à sua lista e consulte a OptimosIA antes de comprar.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+              📖 Guia do Comprador
+            </button>
+            <button type="button" onclick="openInfoModal('Transparência de Ofertas', 'As ofertas exibidas são organizadas por preço e condição informada; confira frete, estoque e validade na loja final.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
+              🛡️ Transparência de Ofertas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center text-[11px] text-slate-400 text-muted-adaptive pt-4">
+        © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
+      </footer>
+    </section>
   </main>
 
   <!-- MODAL DE CONFIGURAÇÕES DA CONTA & PREFERÊNCIAS -->
@@ -565,7 +657,7 @@
     </div>
   </div>
 
-  <!-- MODAL GENÉRICO (INCLUI CRIAÇÃO DE CONTA) -->
+  <!-- MODAL GENÉRICO -->
   <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -1316,6 +1408,7 @@
         }
         loadSettingsFromStorage();
       }
+
       renderProviders();
       renderDays();
       updateAccountUI();
