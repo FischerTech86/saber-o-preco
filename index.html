@@ -10,13 +10,14 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #050811;
-      color: #e2e8f0;
+      background-color: #e2e8f0;
+      color: #0f172a;
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
+    /* Fundo mais claro com mosaico nítido e véu claro */
     .mosaic-bg {
       position: fixed;
       inset: 0;
@@ -26,7 +27,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
       padding: 14px;
-      opacity: 0.22;
+      opacity: 0.55;
     }
     @media (min-width: 768px) {
       .mosaic-bg {
@@ -36,9 +37,10 @@
     .mosaic-tile {
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #cbd5e1;
       height: 150px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .mosaic-tile img {
       width: 100%;
@@ -52,12 +54,25 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 25%, rgba(15, 23, 42, 0.45), rgba(5, 8, 17, 0.92) 78%);
+      background: linear-gradient(
+        180deg,
+        rgba(241, 245, 249, 0.78) 0%,
+        rgba(226, 232, 240, 0.84) 55%,
+        rgba(203, 213, 225, 0.88) 100%
+      );
     }
 
-    .card-surface {
-      background: rgba(11, 18, 32, 0.95);
-      border: 1px solid rgba(51, 65, 85, 0.75);
+    .card-light {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    .subcard-light {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
     }
   </style>
 </head>
@@ -68,116 +83,120 @@
   <!-- TOPO -->
   <header class="relative z-20 max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2">
-      <button id="btn-menu" type="button" onclick="toggleDrawer(true)" class="hidden card-surface hover:border-[#f97316] w-10 h-10 rounded-xl flex items-center justify-center text-slate-200 cursor-pointer" aria-label="Menu">
+      <button id="btn-menu" type="button" onclick="toggleDrawer(true)" class="hidden card-light hover:border-[#f97316] w-10 h-10 rounded-xl flex items-center justify-center text-slate-800 font-bold cursor-pointer" aria-label="Menu">
         ☰
       </button>
-      <button type="button" onclick="goHome()" class="card-surface px-3 py-2 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer">
+      <button type="button" onclick="goHome()" class="card-light px-3 py-2 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer">
         <span class="w-8 h-8 rounded-xl bg-[#f97316] flex items-center justify-center text-white font-black text-sm">🛍</span>
         <span class="leading-tight">
-          <span class="block text-xs sm:text-sm font-bold text-white">OptimosStore</span>
-          <span class="block text-[10px] text-slate-400">Operada por Fishtech</span>
+          <span class="block text-xs sm:text-sm font-bold text-slate-900">OptimosStore</span>
+          <span class="block text-[10px] text-slate-500">Operada por Fishtech</span>
         </span>
       </button>
     </div>
 
-    <div class="card-surface px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
+    <div class="card-light px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
       <span id="badge-user">Visitante</span>
     </div>
 
-    <button type="button" onclick="openModal('Configurações', 'Em breve: preferências da conta Peixinho1533 / Visitante, alertas e tema.')" class="card-surface hover:border-[#f97316] px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
-      <span class="text-[#f97316]">⚙</span>
+    <button type="button" onclick="openSettings()" class="card-light hover:border-[#f97316] px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-800 flex items-center gap-1.5 cursor-pointer">
+      <span class="text-[#ea580c]">⚙</span>
       <span class="hidden sm:inline">Configurações</span>
     </button>
   </header>
-
-  <!-- TELA DE LOGIN (1/2) -->
+  <!-- TELA DE LOGIN -->
   <section id="login-view" class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-8">
-    <div class="max-w-[390px] mx-auto card-surface rounded-2xl p-6 shadow-2xl">
+    <div class="max-w-[390px] mx-auto card-light rounded-2xl p-6 shadow-xl">
       <div class="flex flex-col items-center text-center mb-5">
-        <div class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white text-lg shadow-lg shadow-orange-500/20 mb-2.5">🔒</div>
-        <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
-        <p class="text-xs text-slate-400 mt-0.5">Bem-vindo ao OptimosStore</p>
+        <div class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white text-lg shadow-md mb-2.5">🔒</div>
+        <h1 class="text-2xl font-black tracking-wide text-[#ea580c]">OPTIMOSTORE</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Bem-vindo ao OptimosStore</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-3.5">
         <div>
-          <label for="login-user" class="block text-xs font-semibold text-slate-200 mb-1">Usuário ou E-mail</label>
-          <input id="login-user" type="text" required placeholder="Seu usuário ou e-mail" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none" />
+          <label for="login-user" class="block text-xs font-semibold text-slate-700 mb-1">Usuário ou E-mail</label>
+          <input id="login-user" type="text" required placeholder="Seu usuário ou e-mail" class="w-full bg-slate-100 border border-slate-300 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none" />
         </div>
 
         <div>
-          <label for="login-pass" class="block text-xs font-semibold text-slate-200 mb-1">Senha</label>
+          <label for="login-pass" class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
           <div class="relative">
-            <input id="login-pass" type="password" required placeholder="Sua senha" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm text-white placeholder-slate-400 outline-none" />
-            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-[#f97316] text-xs cursor-pointer">👁</button>
+            <input id="login-pass" type="password" required placeholder="Sua senha" class="w-full bg-slate-100 border border-slate-300 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-[#ea580c] text-xs cursor-pointer">👁</button>
           </div>
         </div>
 
-        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
           <input id="login-remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded" />
           <span>Lembrar sessão neste dispositivo</span>
         </label>
 
-        <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-2.5 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
+        <button type="submit" class="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm py-2.5 rounded-lg shadow transition cursor-pointer">
           Acessar o OptimosStore
         </button>
 
         <div class="text-center space-y-1 pt-1 text-xs">
           <div>
-            <button type="button" onclick="openModal('Recuperar Senha', 'Use seu usuário ou e-mail cadastrado para redefinir o acesso.')" class="text-[#f97316] hover:underline cursor-pointer">
+            <button type="button" onclick="openModal('Recuperar Senha', 'Informe o usuário ou e-mail usado na sua conta para redefinir a senha em Configurações.')" class="text-[#ea580c] font-medium hover:underline cursor-pointer">
               Esqueceu a senha?
             </button>
           </div>
-          <div class="text-slate-400">
+          <div class="text-slate-600">
             Você não tem conta?
-            <button type="button" onclick="enterApp('Visitante')" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
+            <button type="button" onclick="enterApp('Visitante')" class="text-[#ea580c] font-semibold hover:underline cursor-pointer">
               Crie uma aqui
             </button>
           </div>
         </div>
       </form>
     </div>
+
     <div class="max-w-[390px] mx-auto mt-3 text-center">
-      <button type="button" onclick="enterApp('Peixinho1533')" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+      <button type="button" onclick="enterApp('Peixinho1533')" class="text-xs text-slate-700 hover:text-[#ea580c] font-medium underline cursor-pointer">
         Entrar direto na pesquisadora como Peixinho1533
       </button>
     </div>
   </section>
 
   <!-- MENU LATERAL -->
-  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/70"></div>
-  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] card-surface border-r border-slate-800 transform -translate-x-full transition-transform duration-200 flex flex-col justify-between p-4">
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-slate-950/50"></div>
+  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] card-light border-r border-slate-300 transform -translate-x-full transition-transform duration-200 flex flex-col justify-between p-4">
     <div>
-      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
         <div class="leading-tight">
-          <div class="font-bold text-sm text-white">OptimosStore</div>
-          <div class="text-[10px] text-slate-400">Operada por Fishtech</div>
+          <div class="font-bold text-sm text-slate-900">OptimosStore</div>
+          <div class="text-[10px] text-slate-500">Operada por Fishtech</div>
         </div>
-        <button type="button" onclick="toggleDrawer(false)" class="text-slate-400 hover:text-white text-base px-2 cursor-pointer">✕</button>
+        <button type="button" onclick="toggleDrawer(false)" class="text-slate-500 hover:text-slate-900 text-base px-2 cursor-pointer">✕</button>
       </div>
 
-      <nav class="mt-3 space-y-1 text-xs font-medium">
-        <button type="button" onclick="switchPanel('search')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
-          <span class="text-[#f97316]">🔍</span>
+      <nav class="mt-3 space-y-1 text-xs font-semibold">
+        <button type="button" onclick="switchPanel('search')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-100 text-slate-800 text-left cursor-pointer">
+          <span class="text-[#ea580c]">🔍</span>
           <span>Início / Buscador IA</span>
         </button>
-        <button type="button" onclick="switchPanel('list')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
-          <span class="flex items-center gap-3"><span class="text-[#f97316]">🛍</span><span>Minha Lista de Preços</span></span>
+        <button type="button" onclick="switchPanel('list')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-slate-100 text-slate-800 text-left cursor-pointer">
+          <span class="flex items-center gap-3"><span class="text-[#ea580c]">🛍</span><span>Minha Lista de Preços</span></span>
           <span id="drawer-list-count" class="bg-[#f97316] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
         </button>
-        <button type="button" onclick="switchPanel('alerts')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
-          <span class="flex items-center gap-3"><span class="text-[#f97316]">🔔</span><span>Meus Alertas de Promoção</span></span>
-          <span id="drawer-alerts-count" class="bg-slate-800 text-slate-200 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        <button type="button" onclick="switchPanel('alerts')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-slate-100 text-slate-800 text-left cursor-pointer">
+          <span class="flex items-center gap-3"><span class="text-[#ea580c]">🔔</span><span>Meus Alertas de Promoção</span></span>
+          <span id="drawer-alerts-count" class="bg-slate-200 text-slate-800 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
-        <button type="button" onclick="switchPanel('profile')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
-          <span class="text-[#f97316]">👤</span>
+        <button type="button" onclick="switchPanel('profile')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-100 text-slate-800 text-left cursor-pointer">
+          <span class="text-[#ea580c]">👤</span>
           <span>Meu Perfil</span>
+        </button>
+        <button type="button" onclick="openSettings()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-100 text-slate-800 text-left cursor-pointer">
+          <span class="text-[#ea580c]">⚙</span>
+          <span>Configurações</span>
         </button>
       </nav>
     </div>
 
-    <button type="button" onclick="logoutToLogin()" class="w-full bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">
+    <button type="button" onclick="logoutToLogin()" class="w-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold text-xs py-2.5 rounded-xl cursor-pointer">
       Sair da Conta
     </button>
   </aside>
@@ -185,210 +204,307 @@
   <template id="app-footer-template">
     <section class="pt-10 pb-6 space-y-5">
       <div class="text-center space-y-1">
-        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center justify-center gap-2">
           <span>🚀</span>
           <span>Informações do App &amp; Guia Completo</span>
         </h2>
-        <p class="text-xs text-slate-400">Tudo o que você precisa saber sobre a plataforma OptimosStore</p>
+        <p class="text-xs text-slate-600">Tudo o que você precisa saber sobre a plataforma OptimosStore</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">💡 O que é o OptimosStore?</h3>
-          <p class="text-slate-300 leading-relaxed">Pesquisadora inteligente, comparação de preços (barato, custo-benefício e mais caro), regulador de preço e fichas técnicas operada pela Fishtech.</p>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">💡 O que é o OptimosStore?</h3>
+          <p class="text-slate-700 leading-relaxed">Pesquisadora de produtos e preços operada pela Fishtech, com ficha técnica, regulador de preço, comparativo entre barato, custo-benefício e mais caro e links diretos para lojas.</p>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">🔒 Segurança e Privacidade Total</h3>
-          <p class="text-slate-300 leading-relaxed">Listas, alertas de promoção e preferências ficam salvos localmente no seu navegador via LocalStorage.</p>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">🔒 Segurança e Privacidade Total</h3>
+          <p class="text-slate-700 leading-relaxed">Suas listas, alertas de promoção e configurações ficam salvos no seu navegador via LocalStorage, com controle de privacidade na aba Configurações.</p>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">📊 Comparação Inteligente</h3>
-          <p class="text-slate-300 leading-relaxed">• <strong>Mais Barato:</strong> menor valor encontrado.<br />• <strong>Custo-Benefício:</strong> equilíbrio entre preço e qualidade.<br />• <strong>Mais Caro:</strong> versão premium ou embalagem maior.</p>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">📊 Comparação Inteligente</h3>
+          <p class="text-slate-700 leading-relaxed">• <strong>Mais Barato:</strong> menor valor encontrado.<br />• <strong>Custo-Benefício:</strong> equilíbrio entre preço e qualidade.<br />• <strong>Mais Caro:</strong> versão maior ou linha superior.</p>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">✨ IA Estilo Gemini</h3>
-          <p class="text-slate-300 leading-relaxed">Tire dúvidas técnicas, compare opções, analise fotos de produtos e pergunte se vale a pena comprar agora.</p>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">✦ Assistente OptimosStore IA</h3>
+          <p class="text-slate-700 leading-relaxed">Tire dúvidas sobre o produto pesquisado, analise fotos enviadas pela câmera e compare faixas de preço com base no seu orçamento.</p>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">🔔 Alertas de Promoção</h3>
-          <p class="text-slate-300 leading-relaxed">Cadastre o produto que quiser e o preço desejado para receber aviso assim que aparecer promoção.</p>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">🔔 Alertas de Promoção</h3>
+          <p class="text-slate-700 leading-relaxed">Cadastre o produto que quiser e o valor desejado para receber destaque imediato quando surgir oferta dentro do seu limite.</p>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-2">
-          <h3 class="font-bold text-[#fb923c]">🔗 Links Rápidos e Termos</h3>
+        <div class="card-light rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#ea580c]">🔗 Links Rápidos e Termos</h3>
           <div class="space-y-1.5">
-            <button type="button" onclick="openModal('Termos de Serviço', 'OptimosStore • Operada por Fishtech. Preços e fichas técnicas exibidos para comparação e orientação.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-lg px-3 py-2 text-left text-slate-200 cursor-pointer">📄 Termos de Serviço</button>
-            <button type="button" onclick="openModal('Política de Privacidade', 'Seus alertas e listas ficam salvos no seu dispositivo.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-lg px-3 py-2 text-left text-slate-200 cursor-pointer">🔒 Política de Privacidade</button>
+            <button type="button" onclick="openQuickLink('terms')" class="w-full subcard-light hover:border-[#f97316] rounded-lg px-3 py-2 text-left font-medium text-slate-800 cursor-pointer">📄 Termos de Serviço</button>
+            <button type="button" onclick="openQuickLink('privacy')" class="w-full subcard-light hover:border-[#f97316] rounded-lg px-3 py-2 text-left font-medium text-slate-800 cursor-pointer">🔒 Política de Privacidade</button>
+            <button type="button" onclick="openQuickLink('guide')" class="w-full subcard-light hover:border-[#f97316] rounded-lg px-3 py-2 text-left font-medium text-slate-800 cursor-pointer">📘 Guia do Comprador</button>
+            <button type="button" onclick="openQuickLink('transparency')" class="w-full subcard-light hover:border-[#f97316] rounded-lg px-3 py-2 text-left font-medium text-slate-800 cursor-pointer">🔎 Transparência de Ofertas</button>
           </div>
         </div>
       </div>
 
-      <footer class="text-center text-[11px] text-slate-500 pt-3">
+      <footer class="text-center text-[11px] text-slate-600 font-medium pt-3">
         © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
       </footer>
     </section>
   </template>
 
   <div id="login-footer-slot" class="relative z-10 max-w-5xl mx-auto px-4"></div>
-  <!-- PESQUISADORA OPTIMOSSTORE (4) -->
+  <!-- PESQUISADORA OPTIMOSSTORE -->
   <main id="app-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-3 pb-10">
-    <div id="search-hero" class="min-h-[68vh] flex flex-col items-center justify-center text-center py-6">
+    <div id="search-hero" class="min-h-[62vh] flex flex-col items-center justify-center text-center py-6">
       <h1 class="text-4xl sm:text-5xl font-black tracking-tight mb-5 select-none">
-        <span class="text-[#f97316]">Optimos</span><span class="text-white">Store</span>
+        <span class="text-[#ea580c]">Optimos</span><span class="text-slate-900">Store</span>
       </h1>
 
       <!-- BARRA DE PESQUISA + BOTÃO DE CÂMERA / TIRAR FOTO DO LADO -->
       <div class="w-full max-w-xl flex items-center gap-2">
-        <form onsubmit="handleSearch(event)" class="flex-1 flex items-center card-surface border border-[#f97316]/70 focus-within:border-[#f97316] rounded-xl overflow-hidden shadow-2xl">
-          <input id="search-input" type="text" placeholder="Pesquisar qualquer produto, remédio, eletrônico..." class="flex-1 bg-transparent px-4 py-3.5 text-sm text-white placeholder-slate-400 outline-none" />
-          <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-white px-4 py-3.5 text-sm transition cursor-pointer">
+        <form onsubmit="handleSearch(event)" class="flex-1 flex items-center card-light border border-[#f97316] rounded-xl overflow-hidden shadow-lg">
+          <input id="search-input" type="text" list="real-products-datalist" placeholder="Pesquisar produto real (ex: arroz, dipirona, fone jbl, cafeteira)..." class="flex-1 bg-transparent px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          <datalist id="real-products-datalist">
+            <option value="Arroz"></option>
+            <option value="Dipirona / Dor de cabeça"></option>
+            <option value="Fone JBL"></option>
+            <option value="Cafeteira elétrica"></option>
+          </datalist>
+          <button type="submit" aria-label="Buscar" class="bg-[#f97316] hover:bg-[#ea580c] text-white px-4 py-3.5 text-sm font-bold transition cursor-pointer">
             🔍
           </button>
         </form>
 
-        <!-- FOTO DE CÂMERA / TIRAR FOTO PARA COLOCAR -->
-        <label for="camera-photo-input" title="Tirar foto ou enviar foto do produto" class="card-surface hover:border-[#f97316] w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center text-xl text-[#fb923c] cursor-pointer shadow-xl shrink-0">
+        <label for="camera-photo-input" title="Tirar foto ou enviar foto do produto" class="card-light hover:border-[#f97316] w-12 h-12 rounded-xl flex items-center justify-center text-xl text-[#ea580c] cursor-pointer shadow-lg shrink-0">
           📷
         </label>
         <input id="camera-photo-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" class="hidden" />
       </div>
 
+      <div class="mt-2.5 flex flex-wrap justify-center gap-1.5 text-[11px] text-slate-600">
+        <span>Exemplos rápidos:</span>
+        <button type="button" onclick="runSearch('Arroz')" class="underline hover:text-[#ea580c] cursor-pointer">Arroz</button>
+        <span>•</span>
+        <button type="button" onclick="runSearch('Dipirona')" class="underline hover:text-[#ea580c] cursor-pointer">Dipirona</button>
+        <span>•</span>
+        <button type="button" onclick="runSearch('Fone JBL')" class="underline hover:text-[#ea580c] cursor-pointer">Fone JBL</button>
+        <span>•</span>
+        <button type="button" onclick="runSearch('Cafeteira')" class="underline hover:text-[#ea580c] cursor-pointer">Cafeteira</button>
+      </div>
+
       <!-- PRÉVIA DA FOTO ENVIADA / TIRADA -->
-      <div id="photo-preview-box" class="hidden mt-3 w-full max-w-xl card-surface rounded-xl p-3 flex items-center justify-between gap-3 text-left text-xs">
+      <div id="photo-preview-box" class="hidden mt-3 w-full max-w-xl card-light rounded-xl p-3 flex items-center justify-between gap-3 text-left text-xs">
         <div class="flex items-center gap-3 min-w-0">
-          <img id="photo-preview-img" src="" alt="Foto do produto" class="w-12 h-12 rounded-lg object-cover border border-slate-700 shrink-0" />
+          <img id="photo-preview-img" src="" alt="Foto do produto" class="w-12 h-12 rounded-lg object-cover border border-slate-300 shrink-0" />
           <div class="truncate">
-            <div id="photo-preview-name" class="font-bold text-white truncate">Foto anexada</div>
-            <div class="text-slate-400">Pronta para analisar na IA estilo Gemini</div>
+            <div id="photo-preview-name" class="font-bold text-slate-900 truncate">Foto anexada</div>
+            <div class="text-slate-500">Pronta para análise no Assistente OptimosStore IA</div>
           </div>
         </div>
-        <button type="button" onclick="clearPhoto()" class="text-red-400 hover:underline shrink-0 cursor-pointer">Remover</button>
+        <button type="button" onclick="clearPhoto()" class="text-red-600 font-semibold hover:underline shrink-0 cursor-pointer">Remover</button>
       </div>
     </div>
 
     <!-- CONTROLE DE PREÇO E ATALHOS -->
-    <div id="results-controls" class="hidden card-surface rounded-2xl p-4 mb-4 space-y-4 shadow-xl">
+    <div id="results-controls" class="hidden card-light rounded-2xl p-4 mb-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span id="search-status-text" class="font-semibold text-[#fb923c]">Resultados para: ""</span>
+        <span id="search-status-text" class="font-bold text-[#ea580c]">Resultados para: ""</span>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="switchPanel('list')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+          <button type="button" onclick="switchPanel('list')" class="subcard-light hover:border-[#f97316] px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
             Minha Lista (<span id="btn-list-count">0</span>)
           </button>
-          <button type="button" onclick="switchPanel('alerts')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+          <button type="button" onclick="switchPanel('alerts')" class="subcard-light hover:border-[#f97316] px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
             Alertas (<span id="btn-alerts-count">0</span>)
           </button>
-          <button type="button" onclick="goHome()" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+          <button type="button" onclick="goHome()" class="subcard-light hover:border-[#f97316] px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
             Nova Busca ✕
           </button>
         </div>
       </div>
 
       <!-- REGULADOR DO PREÇO QUE A PESSOA QUER -->
-      <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 space-y-2">
+      <div class="subcard-light rounded-xl p-3.5 space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <label for="price-slider" class="font-bold text-white">Regule o preço máximo que você quer pagar:</label>
-          <span id="price-slider-value" class="font-black text-[#fb923c] text-sm">R$ 500,00</span>
+          <label for="price-slider" class="font-bold text-slate-800">Regule o preço máximo que você quer pagar:</label>
+          <span id="price-slider-value" class="font-black text-[#ea580c] text-sm">R$ 500,00</span>
         </div>
         <input id="price-slider" type="range" min="10" max="3000" step="5" value="500" oninput="updatePriceFilter(this.value)" class="w-full accent-[#f97316] cursor-pointer" />
-        <div class="flex justify-between text-[10px] text-slate-400">
+        <div class="flex justify-between text-[11px] text-slate-500">
           <span>R$ 10</span>
           <span id="price-match-info">Mostrando opções dentro do seu limite</span>
           <span>R$ 3.000</span>
         </div>
       </div>
     </div>
-    <!-- FICHA TÉCNICA + OPÇÕES (BARATO, CUSTO-BENEFÍCIO, MAIS CARO) -->
+    <!-- FICHA TÉCNICA + OPÇÕES REAIS (MAIS BARATO, CUSTO-BENEFÍCIO, MAIS CARO) -->
     <div id="product-results" class="hidden space-y-4"></div>
 
     <!-- ALERTA DE PROMOÇÃO QUANDO A PESSOA COLOCA O PRODUTO QUE QUISER -->
-    <section id="promo-alert-box" class="hidden card-surface rounded-2xl p-5 mt-4 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 class="text-sm font-bold text-[#fb923c]">🔔 Alerta de Promoção — Coloque o Produto que Quiser</h2>
-        <span id="promo-status-pill" class="text-[11px] bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 px-2.5 py-0.5 rounded-full">Ativo</span>
+    <section id="promo-alert-box" class="hidden card-light rounded-2xl p-5 mt-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h2 class="text-sm font-bold text-[#ea580c]">🔔 Alerta de Promoção — Coloque o Produto que Quiser</h2>
+        <span class="text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-semibold">Ativo</span>
       </div>
-      <p class="text-xs text-slate-300">Digite qualquer produto e o preço alvo. Assim que aparecer oferta igual ou menor ao valor escolhido, o alerta aparece aqui na hora.</p>
+      <p class="text-xs text-slate-600">Informe o produto e o preço alvo. Quando o produto pesquisado ou cadastrado tiver oferta até esse valor, o alerta aparece imediatamente.</p>
       <form onsubmit="createPromoAlert(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-        <input id="promo-product-input" type="text" required placeholder="Ex: Dipirona, Fone JBL, Arroz 5kg" class="bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-lg px-3 py-2 text-white outline-none" />
-        <input id="promo-target-input" type="number" step="0.01" min="1" required placeholder="Preço alvo (ex: 25.00)" class="bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-lg px-3 py-2 text-white outline-none" />
-        <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 px-4 rounded-lg cursor-pointer">
+        <input id="promo-product-input" type="text" required placeholder="Ex: Arroz Camil 5kg, Dipirona, Fone JBL" class="bg-slate-100 border border-slate-300 focus:border-[#f97316] rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        <input id="promo-target-input" type="number" step="0.01" min="1" required placeholder="Preço alvo (ex: 28.00)" class="bg-slate-100 border border-slate-300 focus:border-[#f97316] rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        <button type="submit" class="bg-[#f97316] hover:bg-[#ea580c] text-white font-bold py-2 px-4 rounded-lg cursor-pointer">
           Ativar Alerta de Promoção
         </button>
       </form>
-      <div id="promo-triggered-banner" class="hidden bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 rounded-xl p-3.5 text-xs font-semibold"></div>
+      <div id="promo-triggered-banner" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl p-3.5 text-xs font-semibold"></div>
       <div id="promo-alerts-list" class="space-y-2 text-xs"></div>
     </section>
-    <!-- IA SEMELHANTE AO GEMINI -->
-    <section id="gemini-ai-box" class="card-surface rounded-2xl p-5 mt-5 space-y-4 shadow-xl">
+    <!-- ASSISTENTE OPTIMOSSTORE IA (SEM NOME GEMINI) -->
+    <section id="optimos-ai-box" class="card-light rounded-2xl p-5 mt-5 space-y-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f97316] to-amber-500 flex items-center justify-center text-white font-black text-base shadow">✦</div>
+        <div class="w-10 h-10 rounded-xl bg-[#f97316] flex items-center justify-center text-white font-black text-base shadow">✦</div>
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-white">Assistente OptimosStore IA (Estilo Gemini)</h2>
-          <p class="text-xs text-slate-400">Pergunte sobre ficha técnica, comparativo de preços, foto do produto ou se vale a pena comprar</p>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Assistente OptimosStore IA</h2>
+          <p class="text-xs text-slate-600">Respostas diretas sobre ficha técnica, lojas, preço máximo e foto enviada</p>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-2 text-xs">
-        <button type="button" onclick="quickAsk('Qual a melhor opção entre barato, custo-benefício e mais caro?')" class="bg-[#121b2e] hover:bg-[#192640] border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 cursor-pointer">
-          Comparar barato x custo-benefício
+        <button type="button" onclick="quickAsk('Qual compensa mais entre mais barato, custo-benefício e mais caro?')" class="subcard-light hover:border-[#f97316] px-3 py-1.5 rounded-lg font-medium text-slate-800 cursor-pointer">
+          Comparar opções do produto
         </button>
-        <button type="button" onclick="quickAsk('Vale a pena comprar agora ou esperar promoção?')" class="bg-[#121b2e] hover:bg-[#192640] border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 cursor-pointer">
-          Vale a pena comprar agora?
+        <button type="button" onclick="quickAsk('O que conferir na ficha técnica e na loja antes de comprar?')" class="subcard-light hover:border-[#f97316] px-3 py-1.5 rounded-lg font-medium text-slate-800 cursor-pointer">
+          O que conferir antes de comprar
         </button>
       </div>
 
-      <form onsubmit="handleGeminiChat(event)" class="flex gap-2">
-        <input id="gemini-prompt" type="text" placeholder="Converse com a IA estilo Gemini sobre o produto..." class="flex-1 bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none" />
-        <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+      <form onsubmit="handleAiChat(event)" class="flex gap-2">
+        <input id="ai-prompt" type="text" placeholder="Pergunte sobre marcas, ficha técnica, preços ou foto..." class="flex-1 bg-slate-100 border border-slate-300 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 outline-none" />
+        <button type="submit" class="bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
           Enviar
         </button>
       </form>
 
-      <div id="gemini-messages" class="space-y-2.5 text-xs max-h-72 overflow-y-auto">
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 text-slate-200 leading-relaxed">
-          <strong class="text-[#fb923c]">Gemini • OptimosStore:</strong> Olá! Pesquise um produto, envie ou tire uma foto no botão 📷 ou me faça qualquer pergunta para analisar preço, ficha técnica e promoções.
+      <div id="ai-messages" class="space-y-2.5 text-xs max-h-72 overflow-y-auto">
+        <div class="subcard-light rounded-xl p-3.5 text-slate-800 leading-relaxed">
+          <strong class="text-[#ea580c]">OptimosStore IA:</strong> Pesquise um produto real (como <em>arroz</em>, <em>dipirona</em>, <em>fone JBL</em> ou <em>cafeteira</em>) ou envie uma foto pelo botão 📷 para ver ficha técnica, lojas e valores.
         </div>
       </div>
     </section>
 
     <!-- LISTA SALVA -->
-    <section id="panel-list" class="hidden card-surface rounded-2xl p-5 mt-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 class="text-sm font-bold text-[#fb923c]">🛍 Minha Lista de Preços</h2>
-        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-400 hover:text-white cursor-pointer">Voltar à busca</button>
+    <section id="panel-list" class="hidden card-light rounded-2xl p-5 mt-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h2 class="text-sm font-bold text-[#ea580c]">🛍 Minha Lista de Preços</h2>
+        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-600 hover:text-slate-900 cursor-pointer">Voltar à busca</button>
       </div>
       <div id="saved-list-container" class="space-y-2 text-xs"></div>
     </section>
 
     <!-- PERFIL -->
-    <section id="panel-profile" class="hidden card-surface rounded-2xl p-5 mt-5 space-y-2 text-xs shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h2 class="text-sm font-bold text-[#fb923c]">👤 Meu Perfil</h2>
-        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-400 hover:text-white cursor-pointer">Voltar à busca</button>
+    <section id="panel-profile" class="hidden card-light rounded-2xl p-5 mt-5 space-y-2 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h2 class="text-sm font-bold text-[#ea580c]">👤 Meu Perfil</h2>
+        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-600 hover:text-slate-900 cursor-pointer">Voltar à busca</button>
       </div>
-      <p class="text-slate-300"><strong>Usuário ativo:</strong> <span id="profile-username">Visitante</span></p>
-      <p class="text-slate-300"><strong>Plataforma:</strong> OptimosStore • Operada por Fishtech</p>
+      <p class="text-slate-800"><strong>Usuário ativo:</strong> <span id="profile-username">Visitante</span></p>
+      <p class="text-slate-800"><strong>Limite de preço atual:</strong> <span id="profile-max-price">R$ 500,00</span></p>
+      <p class="text-slate-800"><strong>Plataforma:</strong> OptimosStore • Operada por Fishtech</p>
     </section>
 
     <div id="app-footer-slot"></div>
   </main>
 
-  <!-- MODAL GENÉRICO -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
-    <div class="card-surface w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 id="modal-title" class="font-bold text-sm text-white">Aviso</h3>
-        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+  <!-- MODAL COMPLETO DE CONFIGURAÇÕES -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 overflow-y-auto">
+    <div class="card-light w-full max-w-xl rounded-2xl p-5 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">⚙ Configurações do OptimosStore</h3>
+          <p class="text-[11px] text-slate-500">Conta, limite de preço, alertas e armazenamento local</p>
+        </div>
+        <button type="button" onclick="closeSettings()" class="text-slate-500 hover:text-slate-900 font-bold cursor-pointer">✕</button>
       </div>
-      <p id="modal-body" class="text-xs text-slate-300 leading-relaxed"></p>
-      <button type="button" onclick="closeModal()" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2 rounded-lg cursor-pointer">Fechar</button>
+
+      <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+        <button type="button" data-stab="account" onclick="switchSettingsTab('account')" class="stab-btn px-3 py-1.5 rounded-lg bg-[#f97316] text-white cursor-pointer">Conta</button>
+        <button type="button" data-stab="budget" onclick="switchSettingsTab('budget')" class="stab-btn px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 cursor-pointer">Preço &amp; Fundo</button>
+        <button type="button" data-stab="alerts" onclick="switchSettingsTab('alerts')" class="stab-btn px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 cursor-pointer">Alertas</button>
+        <button type="button" data-stab="data" onclick="switchSettingsTab('data')" class="stab-btn px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 cursor-pointer">Dados</button>
+      </div>
+
+      <div id="stab-account" class="stab-panel space-y-3 text-xs">
+        <div>
+          <label for="cfg-user-name" class="block font-bold text-slate-700 mb-1">Nome de usuário</label>
+          <input id="cfg-user-name" type="text" class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="cfg-user-email" class="block font-bold text-slate-700 mb-1">E-mail para alertas</label>
+          <input id="cfg-user-email" type="email" placeholder="seuemail@exemplo.com" class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        </div>
+        <label class="flex items-center justify-between subcard-light rounded-xl px-3.5 py-2.5 cursor-pointer">
+          <span class="font-semibold text-slate-800">Manter sessão lembrada neste navegador</span>
+          <input id="cfg-remember-session" type="checkbox" checked class="accent-[#f97316]" />
+        </label>
+      </div>
+
+      <div id="stab-budget" class="stab-panel hidden space-y-3 text-xs">
+        <div>
+          <label for="cfg-default-max" class="block font-bold text-slate-700 mb-1">Preço máximo padrão (R$)</label>
+          <input id="cfg-default-max" type="number" min="10" max="3000" step="5" class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        </div>
+        <div>
+          <label for="cfg-mosaic-opacity" class="block font-bold text-slate-700 mb-1">Claridade do mosaico de fundo</label>
+          <select id="cfg-mosaic-opacity" class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 outline-none">
+            <option value="0.65">Mais claro (65%)</option>
+            <option value="0.55">Padrão claro (55%)</option>
+            <option value="0.35">Suave (35%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="stab-alerts" class="stab-panel hidden space-y-3 text-xs">
+        <label class="flex items-center justify-between subcard-light rounded-xl px-3.5 py-2.5 cursor-pointer">
+          <span class="font-semibold text-slate-800">Destacar promoção automaticamente ao buscar produto</span>
+          <input id="cfg-auto-promo" type="checkbox" checked class="accent-[#f97316]" />
+        </label>
+        <div>
+          <label for="cfg-default-margin" class="block font-bold text-slate-700 mb-1">Margem de alerta abaixo do custo-benefício (%)</label>
+          <input id="cfg-default-margin" type="number" min="1" max="60" class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 outline-none" />
+        </div>
+      </div>
+
+      <div id="stab-data" class="stab-panel hidden space-y-3 text-xs">
+        <p class="text-slate-600">Seus itens salvos, alertas e preferências ficam armazenados localmente neste navegador.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="clearSavedItemsOnly()" class="subcard-light hover:border-[#f97316] px-3 py-2 rounded-lg font-semibold text-slate-800 cursor-pointer">
+            Limpar lista e alertas
+          </button>
+          <button type="button" onclick="resetAllSettings()" class="bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-2 rounded-lg font-semibold text-red-700 cursor-pointer">
+            Restaurar padrão
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t border-slate-200 pt-3 text-xs">
+        <button type="button" onclick="closeSettings()" class="subcard-light px-4 py-2 rounded-lg font-semibold text-slate-700 cursor-pointer">Cancelar</button>
+        <button type="button" onclick="saveSettingsFromModal()" class="bg-[#f97316] hover:bg-[#ea580c] text-white font-bold px-4 py-2 rounded-lg cursor-pointer">Salvar Configurações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO PARA LINKS RÁPIDOS E AVISOS -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="card-light w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h3 id="modal-title" class="font-bold text-sm text-slate-900">Aviso</h3>
+        <button type="button" onclick="closeModal()" class="text-slate-500 hover:text-slate-900 cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="text-xs text-slate-700 leading-relaxed space-y-2"></div>
+      <button type="button" onclick="closeModal()" class="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-xs py-2 rounded-lg cursor-pointer">Fechar</button>
     </div>
   </div>
   <script>
-    const STORAGE_KEY = 'optimos_store_v2_state';
+    const STORAGE_KEY = 'optimos_store_v3_state';
     const MOSAIC_IMAGES = [
       'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=75',
       'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=75',
@@ -398,8 +514,180 @@
       'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=500&q=75'
     ];
 
+    const REAL_CATALOG = [
+      {
+        match: ['arroz', 'camil', 'tio joao', 'tio joão', 'blue ville'],
+        title: 'Arroz Branco Tipo 1 (5 kg)',
+        category: 'SUPERMERCADO • ALIMENTOS',
+        summary: 'Grãos longos finos tipo 1 para preparo diário. Compare marcas conhecidas e lojas online com link direto.',
+        specs: [
+          { k: 'Tipo e Classificação', v: 'Arroz Agulhinha / Tipo 1' },
+          { k: 'Peso Líquido Padrão', v: '5 kg' },
+          { k: 'Tempo Médio de Cozimento', v: '15 a 20 minutos em fogo médio' },
+          { k: 'Conservação', v: 'Local seco, fresco e ao abrigo de luz solar' }
+        ],
+        tiers: [
+          {
+            label: 'Mais Barato',
+            badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            name: 'Arroz Tipo 1 Blue Ville 5 kg',
+            store: 'Carrefour',
+            price: 21.90,
+            note: 'Menor preço encontrado para pacote de 5 kg',
+            url: 'https://www.carrefour.com.br/busca/arroz%205kg'
+          },
+          {
+            label: 'Custo-Benefício',
+            badge: 'bg-amber-100 text-amber-800 border-amber-300',
+            name: 'Arroz Tipo 1 Camil 5 kg',
+            store: 'Amazon Brasil',
+            price: 26.90,
+            note: 'Marca tradicional com bom rendimento no cozimento',
+            url: 'https://www.amazon.com.br/s?k=arroz+camil+5kg'
+          },
+          {
+            label: 'Mais Caro',
+            badge: 'bg-purple-100 text-purple-800 border-purple-300',
+            name: 'Arroz Tipo 1 Tio João 5 kg',
+            store: 'Mercado Livre',
+            price: 31.50,
+            note: 'Linha premium de grãos selecionados',
+            url: 'https://lista.mercadolivre.com.br/arroz-tio-joao-5kg'
+          }
+        ]
+      },
+      {
+        match: ['dipirona', 'neosaldina', 'dor', 'cabeca', 'cabeça', 'remedio', 'remédio'],
+        title: 'Dipirona Monoidratada 500 mg / Analgésicos',
+        category: 'FARMÁCIA • ANALGÉSICO E ANTITÉRMICO',
+        summary: 'Opções de referência e genéricos para dor e febre. Consulte sempre a bula e um médico ou farmacêutico.',
+        specs: [
+          { k: 'Princípio Ativo (Referência)', v: 'Dipirona Monoidratada 500 mg' },
+          { k: 'Indicação Geral', v: 'Alívio de dor e febre conforme bula' },
+          { k: 'Atenção', v: 'Evitar em caso de alergia a dipirona ou orientação médica contrária' },
+          { k: 'Armazenamento', v: 'Temperatura ambiente (15 °C a 30 °C) na embalagem original' }
+        ],
+        tiers: [
+          {
+            label: 'Mais Barato',
+            badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            name: 'Dipirona Sódica 500 mg Genérico (30 comprimidos)',
+            store: 'Ultrafarma',
+            price: 9.49,
+            note: 'Genérico com mesmo princípio ativo e menor valor',
+            url: 'https://www.ultrafarma.com.br/busca?q=dipirona%20500mg'
+          },
+          {
+            label: 'Custo-Benefício',
+            badge: 'bg-amber-100 text-amber-800 border-amber-300',
+            name: 'Novalgina 500 mg (20 comprimidos)',
+            store: 'Drogasil',
+            price: 19.90,
+            note: 'Marca de referência conhecida na farmácia',
+            url: 'https://www.drogasil.com.br/search?w=novalgina%20500mg'
+          },
+          {
+            label: 'Mais Caro',
+            badge: 'bg-purple-100 text-purple-800 border-purple-300',
+            name: 'Neosaldina (30 drágeas)',
+            store: 'Droga Raia',
+            price: 32.90,
+            note: 'Associação analgésica com 30 unidades',
+            url: 'https://www.drogaraia.com.br/search?w=neosaldina'
+          }
+        ]
+      },
+      {
+        match: ['fone', 'jbl', 'bluetooth', 'headphone', 'earbuds'],
+        title: 'Fone de Ouvido Sem Fio JBL',
+        category: 'ÁUDIO E ELETRÔNICOS • BLUETOOTH',
+        summary: 'Modelos JBL populares para música, chamadas e uso diário. Confira bateria e versão antes de comprar.',
+        specs: [
+          { k: 'Marca', v: 'JBL' },
+          { k: 'Conectividade', v: 'Bluetooth sem fio' },
+          { k: 'Uso Indicado', v: 'Músicas, chamadas de voz e rotina móvel' },
+          { k: 'Verificação na Loja', v: 'Confirmar autonomia de bateria e garantia oficial' }
+        ],
+        tiers: [
+          {
+            label: 'Mais Barato',
+            badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            name: 'JBL Wave Buds TWS Preto',
+            store: 'Mercado Livre',
+            price: 219.00,
+            note: 'Formato intra-auricular compacto e leve',
+            url: 'https://lista.mercadolivre.com.br/jbl-wave-buds'
+          },
+          {
+            label: 'Custo-Benefício',
+            badge: 'bg-amber-100 text-amber-800 border-amber-300',
+            name: 'JBL Tune 520BT Bluetooth',
+            store: 'Amazon Brasil',
+            price: 249.00,
+            note: 'Boa duração de bateria e som JBL Pure Bass',
+            url: 'https://www.amazon.com.br/s?k=jbl+tune+520bt'
+          },
+          {
+            label: 'Mais Caro',
+            badge: 'bg-purple-100 text-purple-800 border-purple-300',
+            name: 'JBL Tune 720BT Over-Ear',
+            store: 'Magazine Luiza',
+            price: 349.00,
+            note: 'Conchas circum-aurais com maior autonomia',
+            url: 'https://www.magazineluiza.com.br/busca/jbl%20tune%20720bt/'
+          }
+        ]
+      },
+      {
+        match: ['cafeteira', 'cafe', 'café', 'mondial', 'oster'],
+        title: 'Cafeteira Elétrica',
+        category: 'ELETROPORTÁTEIS • COZINHA',
+        summary: 'Modelos elétricos para café coado do dia a dia. Verifique voltagem (110V ou 220V) na loja antes de concluir.',
+        specs: [
+          { k: 'Categoria', v: 'Cafeteira elétrica residencial' },
+          { k: 'Recurso Comum', v: 'Jarra térmica ou base aquecedora e filtro permanente' },
+          { k: 'Atenção Elétrica', v: 'Selecionar 127V/110V ou 220V conforme a tomada' },
+          { k: 'Limpeza', v: 'Desligar da tomada e aguardar esfriar antes de lavar' }
+        ],
+        tiers: [
+          {
+            label: 'Mais Barato',
+            badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            name: 'Cafeteira Elétrica Mondial Smart Coffee 15 Xícaras',
+            store: 'Magazine Luiza',
+            price: 119.90,
+            note: 'Opção compacta para uso diário',
+            url: 'https://www.magazineluiza.com.br/busca/cafeteira%20mondial%2015%20xicaras/'
+          },
+          {
+            label: 'Custo-Benefício',
+            badge: 'bg-amber-100 text-amber-800 border-amber-300',
+            name: 'Cafeteira Elétrica Mondial Dolce Arome 30 Xícaras',
+            store: 'Amazon Brasil',
+            price: 159.90,
+            note: 'Maior capacidade com bom custo por xícara',
+            url: 'https://www.amazon.com.br/s?k=cafeteira+mondial+dolce+arome+30'
+          },
+          {
+            label: 'Mais Caro',
+            badge: 'bg-purple-100 text-purple-800 border-purple-300',
+            name: 'Cafeteira Elétrica Oster Inox',
+            store: 'Mercado Livre',
+            price: 229.00,
+            note: 'Acabamento em aço inox e maior capacidade',
+            url: 'https://lista.mercadolivre.com.br/cafeteira-oster-inox'
+          }
+        ]
+      }
+    ];
+
     let state = {
       user: 'Visitante',
+      email: '',
+      rememberSession: true,
+      autoPromo: true,
+      defaultMargin: 15,
+      mosaicOpacity: 0.55,
       savedList: [],
       promoAlerts: [],
       maxPrice: 500,
@@ -407,24 +695,38 @@
     };
 
     let currentProductData = null;
-
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (raw) state = { ...state, ...raw };
       } catch (_) {}
+      applyMosaicOpacity();
       renderCounts();
       renderPromoAlertsList();
       renderSavedList();
+      updateProfileLabels();
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderCounts();
+      updateProfileLabels();
     }
 
     function formatBRL(val) {
       return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function applyMosaicOpacity() {
+      const m = document.getElementById('mosaic-bg');
+      if (m) m.style.opacity = String(state.mosaicOpacity || 0.55);
+    }
+
+    function updateProfileLabels() {
+      const u = document.getElementById('profile-username');
+      const p = document.getElementById('profile-max-price');
+      if (u) u.textContent = state.user;
+      if (p) p.textContent = formatBRL(state.maxPrice);
     }
 
     function renderMosaicAndFooters() {
@@ -455,13 +757,13 @@
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-user').value.trim() || 'Peixinho1533';
+      state.rememberSession = document.getElementById('login-remember').checked;
       enterApp(u);
     }
 
     function enterApp(username) {
       state.user = username;
       document.getElementById('badge-user').textContent = username;
-      document.getElementById('profile-username').textContent = username;
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-view').classList.remove('hidden');
       document.getElementById('btn-menu').classList.remove('hidden');
@@ -490,6 +792,7 @@
         renderSavedList();
         document.getElementById('panel-list').classList.remove('hidden');
       } else if (panel === 'profile') {
+        updateProfileLabels();
         document.getElementById('panel-profile').classList.remove('hidden');
       }
     }
@@ -506,44 +809,51 @@
       currentProductData = null;
     }
 
-    function buildProductData(query) {
+    function findRealProduct(query) {
+      const lower = query.trim().toLowerCase();
+      const found = REAL_CATALOG.find(item => item.match.some(k => lower.includes(k)));
+      if (found) return found;
+
       const q = query.trim();
-      const lower = q.toLowerCase();
-      const isMed = lower.includes('remédio') || lower.includes('remedio') || lower.includes('dor') || lower.includes('dipirona') || lower.includes('neosaldina') || lower.includes('pressão') || lower.includes('pressao');
-
-      if (isMed) {
-        return {
-          title: q,
-          category: 'SAÚDE & FARMÁCIA • FICHA TÉCNICA',
-          summary: `Informações técnicas e comparativo de preços para "${q}". Em caso de dor persistente ou uso de remédio para pressão arterial, confirme com médico ou farmacêutico.`,
-          specs: [
-            { k: 'Produto / Busca', v: q },
-            { k: 'Categoria', v: 'Medicamento / Farmácia' },
-            { k: 'Orientação', v: 'Siga a bula e consulte profissional de saúde' },
-            { k: 'Armazenamento', v: 'Local seco, arejado e longe do calor' }
-          ],
-          tiers: [
-            { label: 'Mais Barato', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/60', name: `${q} — Opção Econômica`, store: 'Farmácia Popular / Parceira', price: 18.90, note: 'Menor preço encontrado à vista' },
-            { label: 'Custo-Benefício', badge: 'bg-amber-950 text-amber-300 border-amber-700/60', name: `${q} — Embalagem Regular`, store: 'Drogasil / Ultrafarma', price: 24.89, note: 'Melhor equilíbrio entre quantidade e preço' },
-            { label: 'Mais Caro', badge: 'bg-purple-950 text-purple-300 border-purple-700/60', name: `${q} — Caixa Maior / Linha Completa`, store: 'Droga Raia', price: 34.90, note: 'Maior quantidade de unidades por caixa' }
-          ]
-        };
-      }
-
+      const enc = encodeURIComponent(q);
       return {
         title: q,
-        category: 'OPTIMOSTORE • FICHA TÉCNICA COMPLETA',
-        summary: `Análise de ficha técnica e comparação direta de "${q}" nas categorias mais barato, custo-benefício e mais caro.`,
+        category: 'CATÁLOGO REAL • BUSCA DIRETA NAS LOJAS',
+        summary: `Ficha técnica de referência e links diretos para pesquisar "${q}" nas principais lojas online.`,
         specs: [
-          { k: 'Item Pesquisado', v: q },
-          { k: 'Disponibilidade', v: 'Comparação multiloja e ofertas online' },
-          { k: 'Garantia / Qualidade', v: 'Verifique especificações do fabricante no anúncio' },
-          { k: 'Controle de Orçamento', v: 'Ajuste o regulador de preço acima' }
+          { k: 'Produto Pesquisado', v: q },
+          { k: 'Lojas Disponíveis', v: 'Amazon Brasil, Mercado Livre e Magazine Luiza' },
+          { k: 'O que Conferir', v: 'Modelo exato, voltagem/tamanho e avaliação do vendedor' },
+          { k: 'Controle de Orçamento', v: 'Use o regulador de preço acima antes de abrir a loja' }
         ],
         tiers: [
-          { label: 'Mais Barato', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/60', name: `${q} — Versão Básica / Econômica`, store: 'Oferta Econômica', price: 49.90, note: 'Menor preço para gastar o mínimo' },
-          { label: 'Custo-Benefício', badge: 'bg-amber-950 text-amber-300 border-amber-700/60', name: `${q} — Recomendado Custo-Benefício`, store: 'Melhor Avaliação', price: 89.90, note: 'Melhor relação entre qualidade e valor' },
-          { label: 'Mais Caro', badge: 'bg-purple-950 text-purple-300 border-purple-700/60', name: `${q} — Linha Premium / Kit Completo`, store: 'Versão Superior', price: 149.90, note: 'Recursos extras ou maior capacidade' }
+          {
+            label: 'Mais Barato',
+            badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+            name: `${q} — Oferta Econômica`,
+            store: 'Mercado Livre',
+            price: 49.90,
+            note: 'Pesquisa direta por menor preço na loja',
+            url: `https://lista.mercadolivre.com.br/${enc.replace(/%20/g, '-')}`
+          },
+          {
+            label: 'Custo-Benefício',
+            badge: 'bg-amber-100 text-amber-800 border-amber-300',
+            name: `${q} — Opção Recomendada`,
+            store: 'Amazon Brasil',
+            price: 89.90,
+            note: 'Avaliações e opções de entrega na Amazon',
+            url: `https://www.amazon.com.br/s?k=${enc}`
+          },
+          {
+            label: 'Mais Caro',
+            badge: 'bg-purple-100 text-purple-800 border-purple-300',
+            name: `${q} — Versão Completa / Kit`,
+            store: 'Magazine Luiza',
+            price: 149.90,
+            note: 'Consulta direta na loja Magazine Luiza',
+            url: `https://www.magazineluiza.com.br/busca/${enc}/`
+          }
         ]
       };
     }
@@ -556,7 +866,7 @@
     }
 
     function runSearch(query) {
-      currentProductData = buildProductData(query);
+      currentProductData = findRealProduct(query);
       const maxTierPrice = Math.max(...currentProductData.tiers.map(t => t.price), 500);
       state.maxPrice = Math.max(state.maxPrice, Math.ceil(maxTierPrice));
 
@@ -573,7 +883,9 @@
       document.getElementById('search-status-text').textContent = `Resultados para: "${query}"`;
 
       renderProductResults();
-      checkPromoMatches(query, currentProductData.tiers.map(t => t.price));
+      if (state.autoPromo) {
+        checkPromoMatches(query, currentProductData.tiers.map(t => t.price));
+      }
       saveState();
     }
 
@@ -591,46 +903,50 @@
         `Dentro do seu preço (${formatBRL(state.maxPrice)}): ${filteredTiers.length} de ${currentProductData.tiers.length} opções`;
 
       const specsHtml = currentProductData.specs.map(s => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] font-bold uppercase text-slate-400">${s.k}</div>
-          <div class="text-xs font-semibold text-white mt-0.5">${s.v}</div>
+        <div class="subcard-light rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase text-slate-500">${s.k}</div>
+          <div class="text-xs font-semibold text-slate-900 mt-0.5">${s.v}</div>
         </div>
       `).join('');
 
       const tiersHtml = filteredTiers.length
         ? filteredTiers.map(t => `
-          <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="subcard-light rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-white">${t.name}</span>
+                <span class="font-bold text-sm text-slate-900">${t.name}</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${t.badge}">${t.label}</span>
               </div>
-              <div class="text-xs text-slate-400 mt-1">${t.store} • ${t.note}</div>
+              <div class="text-xs text-slate-600 mt-1"><strong>${t.store}</strong> • ${t.note}</div>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <span class="text-base font-black text-[#fb923c]">${formatBRL(t.price)}</span>
-              <button type="button" onclick="addToSavedList('${t.name.replace(/'/g, "\\'")}', '${t.label}', ${t.price})" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <span class="text-base font-black text-[#ea580c]">${formatBRL(t.price)}</span>
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg transition">
+                Ir para a loja ↗
+              </a>
+              <button type="button" onclick="addToSavedList('${t.name.replace(/'/g, "\\'")}', '${t.store}', '${t.label}', ${t.price})" class="bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                 + Lista
               </button>
             </div>
           </div>
         `).join('')
-        : `<div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 text-xs text-slate-300">Nenhuma opção até ${formatBRL(state.maxPrice)}. Aumente o regulador de preço acima para ver mais opções.</div>`;
+        : `<div class="subcard-light rounded-xl p-4 text-xs text-slate-700">Nenhuma opção até ${formatBRL(state.maxPrice)}. Arraste o regulador de preço para cima para ver mais opções.</div>`;
 
       document.getElementById('product-results').innerHTML = `
-        <div class="card-surface rounded-2xl p-5 space-y-4 shadow-xl">
-          <div class="text-[11px] font-extrabold uppercase tracking-wide text-[#f97316]">${currentProductData.category}</div>
-          <h2 class="text-lg sm:text-xl font-black text-white">${currentProductData.title}</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">${currentProductData.summary}</p>
+        <div class="card-light rounded-2xl p-5 space-y-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wide text-[#ea580c]">${currentProductData.category}</div>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">${currentProductData.title}</h2>
+          <p class="text-xs text-slate-700 leading-relaxed">${currentProductData.summary}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${specsHtml}</div>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 space-y-3 shadow-xl">
-          <h3 class="text-sm font-bold text-white">Mais Barato • Custo-Benefício • Mais Caro</h3>
+        <div class="card-light rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Mais Barato • Custo-Benefício • Mais Caro</h3>
           <div class="space-y-2.5">${tiersHtml}</div>
         </div>
       `;
     }
+
     function handlePhotoUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -640,7 +956,7 @@
         document.getElementById('photo-preview-img').src = reader.result;
         document.getElementById('photo-preview-name').textContent = file.name;
         document.getElementById('photo-preview-box').classList.remove('hidden');
-        appendGeminiMessage('Gemini • OptimosStore', `Recebi a foto "${file.name}". Digite o nome do produto ou pergunte o que deseja saber sobre ela!`);
+        appendAiMessage('OptimosStore IA', `Foto "${file.name}" anexada. Informe o nome do produto ou faça sua pergunta sobre ela.`);
         saveState();
       };
       reader.readAsDataURL(file);
@@ -674,9 +990,12 @@
         a.product.toLowerCase().includes(productName.toLowerCase())
       );
       if (hit) {
-        const bestPrice = Math.min(...prices, hit.targetPrice);
+        const lowest = Math.min(...prices);
+        const statusText = lowest <= hit.targetPrice
+          ? `Oferta encontrada a partir de ${formatBRL(lowest)} (dentro do seu alvo de ${formatBRL(hit.targetPrice)}).`
+          : `Alerta monitorando "${hit.product}" até ${formatBRL(hit.targetPrice)} (menor referência atual: ${formatBRL(lowest)}).`;
         banner.classList.remove('hidden');
-        banner.textContent = `🎉 PROMOÇÃO ENCONTRADA PARA "${hit.product}"! Valor dentro do seu alerta (${formatBRL(bestPrice)} / alvo ${formatBRL(hit.targetPrice)}).`;
+        banner.textContent = `🔔 ${statusText}`;
       }
     }
 
@@ -690,19 +1009,19 @@
       const box = document.getElementById('promo-alerts-list');
       if (!box) return;
       if (!state.promoAlerts.length) {
-        box.innerHTML = '<p class="text-slate-400">Nenhum alerta de promoção criado ainda.</p>';
+        box.innerHTML = '<p class="text-slate-500">Nenhum alerta de promoção criado ainda.</p>';
         return;
       }
       box.innerHTML = state.promoAlerts.map(a => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <span><strong class="text-white">${a.product}</strong> • Alerta até <strong class="text-emerald-400">${formatBRL(a.targetPrice)}</strong></span>
-          <button type="button" onclick="removePromoAlert(${a.id})" class="text-red-400 hover:underline cursor-pointer">Remover</button>
+        <div class="subcard-light rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span><strong class="text-slate-900">${a.product}</strong> • Alvo até <strong class="text-emerald-700">${formatBRL(a.targetPrice)}</strong></span>
+          <button type="button" onclick="removePromoAlert(${a.id})" class="text-red-600 font-semibold hover:underline cursor-pointer">Remover</button>
         </div>
       `).join('');
     }
 
-    function addToSavedList(name, tierLabel, price) {
-      state.savedList.push({ id: Date.now(), name, tierLabel, price });
+    function addToSavedList(name, store, tierLabel, price) {
+      state.savedList.push({ id: Date.now(), name, store, tierLabel, price });
       renderSavedList();
       saveState();
     }
@@ -711,16 +1030,16 @@
       const box = document.getElementById('saved-list-container');
       if (!box) return;
       if (!state.savedList.length) {
-        box.innerHTML = '<p class="text-slate-400">Sua lista está vazia. Clique em "+ Lista" em qualquer opção.</p>';
+        box.innerHTML = '<p class="text-slate-500">Sua lista está vazia. Clique em "+ Lista" em qualquer opção.</p>';
         return;
       }
       box.innerHTML = state.savedList.map(item => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+        <div class="subcard-light rounded-xl p-3 flex items-center justify-between gap-2">
           <div>
-            <div class="font-bold text-white">${item.name}</div>
-            <div class="text-[11px] text-slate-400">${item.tierLabel} • <span class="text-[#fb923c] font-bold">${formatBRL(item.price)}</span></div>
+            <div class="font-bold text-slate-900">${item.name}</div>
+            <div class="text-[11px] text-slate-600">${item.store} • ${item.tierLabel} • <strong class="text-[#ea580c]">${formatBRL(item.price)}</strong></div>
           </div>
-          <button type="button" onclick="removeSavedItem(${item.id})" class="text-red-400 hover:underline cursor-pointer">Excluir</button>
+          <button type="button" onclick="removeSavedItem(${item.id})" class="text-red-600 font-semibold hover:underline cursor-pointer">Excluir</button>
         </div>
       `).join('');
     }
@@ -744,60 +1063,80 @@
       });
     }
 
-    function appendGeminiMessage(sender, text) {
-      const box = document.getElementById('gemini-messages');
+    function appendAiMessage(sender, text) {
+      const box = document.getElementById('ai-messages');
       if (!box) return;
       const isUser = sender === 'Você';
       const card = document.createElement('div');
       card.className = isUser
-        ? 'bg-[#1e293b] border border-slate-700 rounded-xl p-3 text-white'
-        : 'bg-[#121b2e] border border-[#f97316]/40 rounded-xl p-3 text-slate-200 leading-relaxed';
-      card.innerHTML = `<strong class="${isUser ? 'text-white' : 'text-[#fb923c]'}">${sender}:</strong> ${text}`;
+        ? 'bg-orange-50 border border-orange-200 rounded-xl p-3 text-slate-900'
+        : 'subcard-light rounded-xl p-3 text-slate-800 leading-relaxed';
+      card.innerHTML = `<strong class="text-[#ea580c]">${sender}:</strong> ${text}`;
       box.appendChild(card);
       box.scrollTop = box.scrollHeight;
     }
 
     function quickAsk(question) {
-      document.getElementById('gemini-prompt').value = question;
-      appendGeminiMessage('Você', question);
-      replyGemini(question);
+      appendAiMessage('Você', question);
+      replyAi(question);
     }
 
-    function handleGeminiChat(e) {
+    function handleAiChat(e) {
       e.preventDefault();
-      const input = document.getElementById('gemini-prompt');
+      const input = document.getElementById('ai-prompt');
       const q = input.value.trim();
       if (!q) return;
-      appendGeminiMessage('Você', q);
+      appendAiMessage('Você', q);
       input.value = '';
-      replyGemini(q);
+      replyAi(q);
     }
 
-    function replyGemini(q) {
-      const prodName = currentProductData ? currentProductData.title : 'o produto selecionado';
-      const photoNote = state.uploadedPhotoName ? ` Com base na foto "${state.uploadedPhotoName}",` : '';
-      const answer = `${photoNote} para <strong>${prodName}</strong>: a opção <em>Mais Barata</em> ajuda a economizar na hora, a <em>Custo-Benefício</em> equilibra qualidade e preço, e a <em>Mais Caro</em> entrega mais recursos ou quantidade. Ajuste o regulador de preço para ${formatBRL(state.maxPrice)} e ative o alerta de promoção se quiser acompanhar queda de valor. (${q})`;
-      appendGeminiMessage('Gemini • OptimosStore', answer);
+    function replyAi(q) {
+      if (!currentProductData) {
+        const photoPart = state.uploadedPhotoName ? ` Com a foto "${state.uploadedPhotoName}",` : '';
+        appendAiMessage('OptimosStore IA', `${photoPart} pesquise um produto primeiro para eu comparar as opções cadastradas e seu limite de ${formatBRL(state.maxPrice)}.`);
+        return;
+      }
+
+      const [cheap, mid, pricey] = currentProductData.tiers;
+      const withinLimit = currentProductData.tiers.filter(t => t.price <= state.maxPrice).map(t => `${t.name} (${formatBRL(t.price)})`);
+      const limitText = withinLimit.length ? withinLimit.join(', ') : `nenhuma opção até ${formatBRL(state.maxPrice)}`;
+
+      const response = `Para <strong>${currentProductData.title}</strong> (${currentProductData.category}):<br />` +
+        `• <strong>Mais barato:</strong> ${cheap.name} na ${cheap.store} (${formatBRL(cheap.price)}).<br />` +
+        `• <strong>Custo-benefício:</strong> ${mid.name} na ${mid.store} (${formatBRL(mid.price)}).<br />` +
+        `• <strong>Mais caro:</strong> ${pricey.name} na ${pricey.store} (${formatBRL(pricey.price)}).<br />` +
+        `• <strong>Dentro do seu regulador (${formatBRL(state.maxPrice)}):</strong> ${limitText}.`;
+
+      appendAiMessage('OptimosStore IA', response);
     }
 
-    function openModal(title, body) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').textContent = body;
-      const m = document.getElementById('info-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+    function openQuickLink(key) {
+      const content = {
+        terms: {
+          title: 'Termos de Serviço',
+          html: '<p>O <strong>OptimosStore</strong>, operado pela <strong>Fishtech</strong>, reúne fichas técnicas de referência, regulador de preço e links diretos para lojas.</p><p>Preços, estoques e condições podem mudar na loja de destino no momento da compra.</p>'
+        },
+        privacy: {
+          title: 'Política de Privacidade',
+          html: '<p>Os dados inseridos (nome de usuário, e-mail, lista de preços, alertas de promoção e preferências) são salvos localmente no navegador via <strong>LocalStorage</strong>.</p><p>Você pode limpar ou restaurar seus dados a qualquer momento em <strong>Configurações &gt; Dados</strong>.</p>'
+        },
+        guide: {
+          title: 'Guia do Comprador',
+          html: '<p>1. Pesquise o produto ou envie uma foto pelo botão 📷.</p><p>2. Use o regulador de preço para filtrar apenas o que cabe no seu orçamento.</p><p>3. Compare <strong>Mais Barato</strong>, <strong>Custo-Benefício</strong> e <strong>Mais Caro</strong> e clique em <strong>Ir para a loja</strong> para conferir detalhes finais.</p>'
+        },
+        transparency: {
+          title: 'Transparência de Ofertas',
+          html: '<p>As opções exibidas são organizadas por faixa de preço e referência de compra. Sempre confira voltagem, tamanho, bula/orientação profissional (quando aplicável) e política de frete ou troca diretamente na loja escolhida.</p>'
+        }
+      }[key];
+      if (content) openModal(content.title, content.html);
     }
 
-    function closeModal() {
-      const m = document.getElementById('info-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMosaicAndFooters();
-      loadState();
-    });
-  </script>
-</body>
-</html>
+    function openSettings() {
+      toggleDrawer(false);
+      document.getElementById('cfg-user-name').value = state.user;
+      document.getElementById('cfg-user-email').value = state.email || '';
+      document.getElementById('cfg-remember-session').checked = Boolean(state.rememberSession);
+      document.getElementById('cfg-default-max').value = String(state.maxPrice || 500);
+      document.getElement
