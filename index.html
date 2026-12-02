@@ -1196,6 +1196,85 @@
         terms: {
           title: 'Termos de Serviço',
           html: '<p>O <strong>OptimosStore</strong>, operado pela <strong>Fishtech</strong>, reúne fichas técnicas de referência, regulador de preço e botões de acesso.</p><
+  <!-- TELA DE LOGIN -->
+  <section id="login-view" class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-8">
+    <div class="max-w-[390px] mx-auto card-surface rounded-2xl p-6">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white text-lg shadow-lg shadow-orange-500/25 mb-2.5">🔒</div>
+        <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
+        <p class="text-xs opacity-75 mt-0.5">Bem-vindo ao OptimosStore</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-3.5">
+        <div>
+          <label for="login-user" class="block text-xs font-semibold mb-1">Usuário ou E-mail</label>
+          <input id="login-user" type="text" required placeholder="Seu usuário ou e-mail" class="field-surface w-full focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+
+        <div>
+          <label for="login-pass" class="block text-xs font-semibold mb-1">Senha</label>
+          <div class="relative">
+            <input id="login-pass" type="password" required placeholder="Sua senha" class="field-surface w-full focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm outline-none" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#fb923c] text-xs cursor-pointer">👁</button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs opacity-85 cursor-pointer select-none">
+          <input id="login-remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded" />
+          <span>Lembrar sessão neste dispositivo</span>
+        </label>
+
+        <button type="submit" class="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm py-2.5 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
+          Acessar o OptimosStore
+        </button>
+
+        <div class="text-center space-y-1 pt-1 text-xs">
+          <div>
+            <button type="button" onclick="openSettings('account', true)" class="text-[#fb923c] font-medium hover:underline cursor-pointer">
+              Esqueceu a senha?
+            </button>
+          </div>
+          <div class="opacity-80">
+            Você não tem conta?
+            <button type="button" onclick="openSettings('account', false)" class="text-[#fb923c] font-semibold hover:underline cursor-pointer">
+              Crie uma aqui
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim() || 'Visitante';
+      state.rememberSession = document.getElementById('login-remember').checked;
+      enterApp(u);
+    }
+
+    function openSettings(tab = 'appearance', isForgotPassword = false) {
+      toggleDrawer(false);
+      document.getElementById('cfg-theme-mode').value = state.theme || 'dark';
+      document.getElementById('cfg-mosaic-opacity').value = String(state.mosaicOpacity || 0.68);
+      document.getElementById('cfg-user-name').value = state.user;
+      document.getElementById('cfg-user-email').value = state.email || '';
+      document.getElementById('cfg-remember-session').checked = Boolean(state.rememberSession);
+      document.getElementById('cfg-default-max').value = String(state.maxPrice || 500);
+      document.getElementById('cfg-default-target-url').value = state.defaultTargetUrl || 'https://fischertech86.github.io/';
+      document.getElementById('cfg-auto-promo').checked = Boolean(state.autoPromo);
+
+      const recoveryBox = document.getElementById('cfg-recovery-notice');
+      if (recoveryBox) {
+        recoveryBox.classList.toggle('hidden', !isForgotPassword);
+      }
+
+      switchSettingsTab(tab);
+      const m = document.getElementById('settings-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+  </script>
+
 
 
 
