@@ -79,7 +79,7 @@
       top: 56%;
       transform: translate(-50%, -50%) rotate(-4deg);
       background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      border: 1px solid rgba(249, 115, 16, 0.35);
       color: rgba(251, 146, 60, 0.32);
       font-weight: 900;
       letter-spacing: 0.14em;
@@ -248,9 +248,9 @@
     </div>
   </aside>
 
-  <!-- LOGIN EM CIMA + INFORMAÇÕES DO APP EMBAIXO (MESMA ROLAGEM) -->
-  <section id="login-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-16 space-y-8">
-    <div class="flex flex-col items-center justify-center">
+  <!-- LOGIN EM CIMA + INFORMAÇÕES DO APP EMPURRADAS PARA QUANDO DESCER -->
+  <section id="login-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-16">
+    <div class="min-h-[78vh] flex flex-col items-center justify-center">
       <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
         <div class="flex flex-col items-center text-center mb-5">
           <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
@@ -305,14 +305,14 @@
       </div>
     </div>
 
-    <!-- INFORMAÇÕES DO APP EMBAIXO DO LOGIN -->
-    <div id="login-app-info-slot"></div>
+    <!-- INFORMAÇÕES DO APP EMBAIXO DO LOGIN (VISÍVEIS AO DESCER) -->
+    <div id="login-app-info-slot" class="pt-12"></div>
   </section>
 
-  <!-- TELA PRINCIPAL DO SITE (ENTRADA DIRETA COM ESPAÇO PARA O TECLADO/BUSCA EM CIMA E INFORMAÇÕES EMBAIXO) -->
-  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-5xl mx-auto px-4 pt-3 pb-16">
+  <!-- TELA PRINCIPAL DO SITE (ENTRADA DIRETA LIMPA PARA DIGITAR; INFORMAÇÕES SÓ APARECEM AO DESCER) -->
+  <main id="app-home-view" class="relative z-10 min-h-screen max-w-5xl mx-auto px-4 pt-3 pb-16">
     <!-- AVISO DE CONTA PARA SALVAR + BOTÃO CRIAR CONTA -->
-    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
       <div class="text-xs leading-relaxed">
         <strong class="text-[#fb923c]">Atenção:</strong> Se você não criar uma conta, <span class="font-bold text-white">não salvará as coisas do site</span> (lista, alertas e configurações). Os dados salvos ficam em um bloco separado no seu navegador após criar conta.
       </div>
@@ -321,8 +321,8 @@
       </button>
     </div>
 
-    <!-- ÁREA SUPERIOR FOCADA NA ENTRADA / TECLADO / BUSCA -->
-    <div id="search-hero" class="flex flex-col items-center justify-center text-center pt-2 pb-4 transition-all">
+    <!-- ÁREA SUPERIOR LIMPA PARA DIGITAR / TECLADO -->
+    <div id="search-hero" class="min-h-[54vh] flex flex-col items-center justify-center text-center pb-8 transition-all">
       <div class="hero-brand-wrap select-none">
         <span class="hero-brand-banner">SALE • OFERTAS</span>
         <h1 class="hero-brand-title text-4xl sm:text-5xl font-black tracking-tight">
@@ -331,18 +331,12 @@
       </div>
 
       <form onsubmit="handleSearchSubmit(event)" class="w-full max-w-xl flex items-center surface-card bg-[#0f172a]/95 border border-[#f97316]/60 focus-within:border-[#f97316] rounded-xl overflow-hidden shadow-2xl">
-        <input id="search-input" type="text" oninput="toggleClearBtn()" placeholder="Digite aqui para pesquisar produtos ou ofertas..." class="input-field flex-1 bg-transparent px-4 py-3.5 text-sm placeholder-slate-400 outline-none" />
+        <input id="search-input" type="text" oninput="toggleClearBtn()" placeholder="Digite aqui para pesquisar..." class="input-field flex-1 bg-transparent px-4 py-3.5 text-sm placeholder-slate-400 outline-none" />
         <button id="btn-clear-search" type="button" onclick="clearSearch()" aria-label="Limpar busca" class="hidden text-slate-400 hover:text-white px-2.5 py-2 text-sm cursor-pointer">✕</button>
         <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-slate-200 hover:text-white px-4 py-3.5 text-sm transition cursor-pointer border-l border-slate-700/80">
           🔍
         </button>
       </form>
-
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-[11px]">
-        <button type="button" onclick="runProductSearch('Remédio de dor de cabeça')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">💊 Remédio de dor de cabeça</button>
-        <button type="button" onclick="runProductSearch('Arroz 5kg & Cesta')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">🛒 Arroz 5kg & Cesta</button>
-        <button type="button" onclick="runProductSearch('Fone Bluetooth ANC')" class="surface-card bg-[#0f172a]/90 border border-slate-800 hover:border-[#f97316] px-3 py-1 rounded-full cursor-pointer">🎧 Fone Bluetooth ANC</button>
-      </div>
     </div>
 
     <div id="search-toolbar" class="hidden surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-4 mt-4 shadow-xl space-y-3">
@@ -380,8 +374,8 @@
         <button type="button" onclick="selectDrawerSection('search')" class="text-xs text-slate-400 hover:text-[#f97316] cursor-pointer">Voltar à busca</button>
       </div>
       <form onsubmit="addPriceAlert(event)" class="flex flex-col sm:flex-row gap-2 text-xs">
-        <input id="alert-product-input" type="text" required placeholder="Produto para monitorar (ex: Café 500g)" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        <input id="alert-target-input" type="text" required placeholder="Preço alvo (ex: R$ 15,00)" class="input-field sm:w-40 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        <input id="alert-product-input" type="text" required placeholder="Produto para monitorar" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
+        <input id="alert-target-input" type="text" required placeholder="Preço alvo" class="input-field sm:w-40 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
         <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold px-4 py-2 rounded-lg cursor-pointer">Criar alerta</button>
       </form>
       <div id="alerts-list-items" class="space-y-2 text-xs"></div>
@@ -395,8 +389,8 @@
       <div id="profile-summary-card" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
     </div>
 
-    <!-- INFORMAÇÕES DO APP & GUIA COMPLETO EMBAIXO -->
-    <div id="home-app-info-slot" class="mt-8"></div>
+    <!-- INFORMAÇÕES DO APP EMBAIXO (APARECEM QUANDO DESCER) -->
+    <div id="home-app-info-slot" class="pt-10"></div>
   </main>
 
   <!-- TEMPLATE REUTILIZÁVEL DE INFORMAÇÕES DO APP -->
@@ -440,7 +434,7 @@
           </h3>
           <ul class="text-slate-300 text-muted-adaptive space-y-1.5 leading-relaxed list-disc pl-4">
             <li><strong class="text-white">Menor Preço Real:</strong> Varredura instantânea nas principais lojas online.</li>
-            <li><strong class="text-white">Ficha Técnica Oficial:</strong> Dados verificados e bulários da Anvisa.</li>
+            <li><strong class="text-white">Ficha Técnica Oficial:</strong> Dados verificados e bulários oficiais.</li>
             <li><strong class="text-white">Índice Custo-Benefício:</strong> Cruzamento direto entre preço e qualidade.</li>
           </ul>
         </div>
@@ -725,26 +719,26 @@
     const CATALOG_DATA = {
       remedio: {
         badge: 'MEDICAMENTO (ANALGÉSICO E ANTIESPASMÓDICO)',
-        title: 'Neosaldina (Dipirona, Mucato de Isometepteno, Cafeína)',
-        desc: 'Medicamento referência no Brasil para o tratamento de dores de cabeça e enxaquecas, combinando ação analgésica, redutora de espasmos e estimulante.',
-        warning: 'Contraindicado para pessoas com alergia a dipirona ou pirazolonas.',
-        refBtn: 'Portal Oficial Anvisa (Bulário)',
+        title: 'Analgésico e Antiespasmódico (Referência)',
+        desc: 'Medicamento de referência para alívio de dores de cabeça e enxaquecas, com ação analgésica, redutora de espasmos e estimulante.',
+        warning: 'Contraindicado para pessoas com alergia aos componentes da fórmula. Consulte a bula e orientação profissional.',
+        refBtn: 'Portal Oficial de Bulas',
         specsTitle: 'Especificações & Dados Técnicos',
-        specsTag: 'Registro Sanitário / Anvisa',
+        specsTag: 'Registro Sanitário',
         specs: [
-          { label: 'PRINCÍPIO ATIVO', value: 'Dipirona Monoidratada (300mg), Mucato de Isometepteno (30mg), Cafeína (30mg)' },
+          { label: 'COMPOSIÇÃO', value: 'Dipirona Monoidratada, Mucato de Isometepteno e Cafeína' },
           { label: 'CLASSE TERAPÊUTICA', value: 'Analgésico e Antiespasmódico' }
         ],
         offers: [
-          { store: 'Ultrafarma', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Menor preço encontrado', price: 'R$ 24,89', highlight: true },
-          { store: 'Drogasil', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 32,50', highlight: false },
-          { store: 'Droga Raia', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Embalagem com 30 drágeas', price: 'R$ 34,90', highlight: false }
+          { store: 'Farmácia Parceira A', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Menor preço encontrado', price: 'R$ 24,89', highlight: true },
+          { store: 'Farmácia Parceira B', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 32,50', highlight: false },
+          { store: 'Farmácia Parceira C', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Embalagem com 30 unidades', price: 'R$ 34,90', highlight: false }
         ]
       },
       mercado: {
         badge: 'MERCADO & CESTA BÁSICA',
         title: 'Arroz Agulhinha Tipo 1 (Pacote 5kg)',
-        desc: 'Grãos selecionados de cozimento soltinho para o dia a dia, com comparação de preço por quilo e condições nas lojas parceiras.',
+        desc: 'Grãos selecionados para o dia a dia, com comparação de preço por quilo e condições nas lojas parceiras.',
         warning: 'Verifique peso líquido, validade e condições de entrega ou retirada na loja.',
         refBtn: 'Tabela Nutricional & Qualidade',
         specsTitle: 'Especificações & Dados Técnicos',
@@ -754,9 +748,9 @@
           { label: 'CLASSIFICAÇÃO', value: 'Arroz Branco Longo Fino Tipo 1' }
         ],
         offers: [
-          { store: 'Atacadão Ofertas', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Retirada ou entrega rápida', price: 'R$ 18,90', highlight: true },
-          { store: 'Hiper Econômico', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 19,75', highlight: false },
-          { store: 'SuperMercado Express', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Entrega agendada', price: 'R$ 21,49', highlight: false }
+          { store: 'Mercado Parceiro A', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Retirada ou entrega rápida', price: 'R$ 18,90', highlight: true },
+          { store: 'Mercado Parceiro B', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 19,75', highlight: false },
+          { store: 'Mercado Parceiro C', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Entrega agendada', price: 'R$ 21,49', highlight: false }
         ]
       }
     };
@@ -947,8 +941,8 @@
       document.getElementById('section-profile').classList.add('hidden');
 
       const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-2');
-      hero.classList.add('pt-1');
+      hero.classList.remove('min-h-[54vh]');
+      hero.classList.add('pt-2', 'pb-4');
 
       const toolbar = document.getElementById('search-toolbar');
       toolbar.classList.remove('hidden');
@@ -956,11 +950,11 @@
 
       const lower = term.toLowerCase();
       let base = CATALOG_DATA.mercado;
-      if (lower.includes('remédio') || lower.includes('dor') || lower.includes('neosaldina') || lower.includes('farmácia')) {
+      if (lower.includes('remédio') || lower.includes('dor') || lower.includes('farmácia')) {
         base = CATALOG_DATA.remedio;
       }
 
-      const detailTitle = lower.includes('remédio') || lower.includes('dor') ? base.title : `${term} — Comparativo OptimosStore`;
+      const detailTitle = `${term} — Comparativo OptimosStore`;
       const container = document.getElementById('product-detail-container');
       container.classList.remove('hidden');
 
@@ -1091,8 +1085,8 @@
       document.getElementById('section-alerts').classList.add('hidden');
       document.getElementById('section-profile').classList.add('hidden');
       const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-1');
-      hero.classList.add('pt-2');
+      hero.classList.remove('pt-2', 'pb-4');
+      hero.classList.add('min-h-[54vh]', 'pb-8');
       document.getElementById('search-hero').classList.remove('hidden');
     }
 
@@ -1147,7 +1141,7 @@
       renderPriceAlerts();
       if (hasAccount()) {
         saveIsolatedDataBlock();
-        notify(`Alerta salvo no bloco separado da sua conta!`);
+        notify('Alerta salvo no bloco separado da sua conta!');
       } else {
         notify('Criado apenas nesta sessão: se não criar conta, não salvará as coisas do site!');
       }
