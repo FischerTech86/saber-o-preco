@@ -133,7 +133,7 @@
   <!-- TOPO -->
   <header class="relative z-20 max-w-6xl mx-auto px-4 pt-4 pb-3 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5">
-      <button id="btn-drawer" type="button" onclick="toggleDrawer(true)" aria-label="Abrir menu" class="hidden surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 w-10 h-10 rounded-xl flex items-center justify-center text-slate-200 shadow-lg transition cursor-pointer">
+      <button id="btn-drawer" type="button" onclick="toggleDrawer(true)" aria-label="Abrir menu" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 w-10 h-10 rounded-xl flex items-center justify-center text-slate-200 shadow-lg transition cursor-pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -158,6 +158,10 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <button id="btn-top-register" type="button" onclick="openRegisterModal()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition cursor-pointer">
+        Criar Conta
+      </button>
+
       <div id="user-pill" class="inline-flex items-center gap-1.5 surface-card bg-[#0f172a]/95 border border-slate-800 px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg">
         <span class="text-[#f97316]">👤</span>
         <span id="status-badge">Visitante</span>
@@ -218,15 +222,18 @@
       </nav>
     </div>
 
-    <div class="p-4 border-t border-slate-800/90">
+    <div class="p-4 border-t border-slate-800/90 space-y-2">
+      <button type="button" onclick="toggleDrawer(false); openRegisterModal();" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+        Criar Conta
+      </button>
       <button type="button" onclick="handleLogout()" class="w-full bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-semibold text-xs py-2.5 rounded-xl transition cursor-pointer">
         Sair da Conta
       </button>
     </div>
   </aside>
 
-  <!-- TELA 1: LOGIN -->
-  <section id="login-view" class="relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
+  <!-- TELA 1: LOGIN (QUANDO CLICAR EM SAIR OU ACESSAR CONTA) -->
+  <section id="login-view" class="hidden relative z-10 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center px-4 py-6">
     <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-6">
         <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-3"></div>
@@ -269,14 +276,29 @@
               Crie uma aqui
             </button>
           </div>
+          <div class="pt-1">
+            <button type="button" onclick="enterSiteDirectly()" class="text-slate-300 hover:text-white underline cursor-pointer">
+              Voltar para a tela do site
+            </button>
+          </div>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- TELA PÓS-LOGIN: BUSCADOR IA + COMPARATIVO + LISTA + ALERTAS + PERFIL -->
-  <main id="app-home-view" class="hidden relative z-10 min-h-[calc(100vh-80px)] max-w-4xl mx-auto px-4 pt-6 pb-16">
-    <div id="search-hero" class="flex flex-col items-center justify-center text-center pt-6 pb-4 transition-all">
+  <!-- TELA PRINCIPAL DO SITE (APARECE LOGO AO ENTRAR) -->
+  <main id="app-home-view" class="relative z-10 min-h-[calc(100vh-80px)] max-w-4xl mx-auto px-4 pt-4 pb-16">
+    <!-- AVISO DE CONTA PARA SALVAR -->
+    <div id="account-save-banner" class="surface-card bg-[#0d1424]/95 border border-[#f97316]/60 rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+      <div class="text-xs leading-relaxed">
+        <strong class="text-[#fb923c]">Atenção:</strong> Se você não criar uma conta, <span class="font-bold text-white">não salvará as coisas do site</span> (sua lista, alertas e configurações).
+      </div>
+      <button type="button" onclick="openRegisterModal()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer">
+        Criar Conta
+      </button>
+    </div>
+
+    <div id="search-hero" class="flex flex-col items-center justify-center text-center pt-4 pb-4 transition-all">
       <div class="hero-brand-wrap select-none">
         <span class="hero-brand-banner">SALE • OFERTAS</span>
         <h1 class="hero-brand-title text-4xl sm:text-5xl font-black tracking-tight">
@@ -543,7 +565,7 @@
     </div>
   </div>
 
-  <!-- MODAL GENÉRICO -->
+  <!-- MODAL GENÉRICO (INCLUI CRIAÇÃO DE CONTA) -->
   <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -615,6 +637,10 @@
       }
     };
 
+    function hasAccount() {
+      return localStorage.getItem('optimos_account_created') === 'true' && Boolean(localStorage.getItem('optimos_user'));
+    }
+
     function renderMarketMosaic() {
       const container = document.getElementById('market-mosaic');
       if (!container) return;
@@ -640,7 +666,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function togglePassword() {
@@ -662,8 +688,18 @@
       document.getElementById('drawer-alerts-count').textContent = String(priceAlerts.length);
     }
 
+    function updateAccountUI() {
+      const activeUser = hasAccount() ? localStorage.getItem('optimos_user') : 'Visitante';
+      document.getElementById('status-badge').textContent = activeUser;
+      document.getElementById('status-badge-desktop').textContent = activeUser;
+      document.getElementById('account-save-banner').classList.toggle('hidden', hasAccount());
+      document.getElementById('btn-top-register').classList.toggle('hidden', hasAccount());
+    }
+
     function selectDrawerSection(section) {
       toggleDrawer(false);
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-home-view').classList.remove('hidden');
       document.getElementById('section-list').classList.add('hidden');
       document.getElementById('section-alerts').classList.add('hidden');
       document.getElementById('section-profile').classList.add('hidden');
@@ -689,10 +725,16 @@
     }
 
     function goHomeView() {
-      const isLogged = localStorage.getItem('optimos_logged_in') === 'true';
-      if (isLogged) {
-        resetSearchView();
-      }
+      enterSiteDirectly();
+      resetSearchView();
+    }
+
+    function enterSiteDirectly() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-home-view').classList.remove('hidden');
+      updateAccountUI();
+      updateCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleClearBtn() {
@@ -718,12 +760,14 @@
       document.getElementById('search-input').value = term;
       toggleClearBtn();
 
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-home-view').classList.remove('hidden');
       document.getElementById('section-list').classList.add('hidden');
       document.getElementById('section-alerts').classList.add('hidden');
       document.getElementById('section-profile').classList.add('hidden');
 
       const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-6');
+      hero.classList.remove('pt-4');
       hero.classList.add('pt-1');
 
       const toolbar = document.getElementById('search-toolbar');
@@ -868,31 +912,41 @@
       document.getElementById('section-profile').classList.add('hidden');
       const hero = document.getElementById('search-hero');
       hero.classList.remove('pt-1');
-      hero.classList.add('pt-6');
+      hero.classList.add('pt-4');
       document.getElementById('search-hero').classList.remove('hidden');
     }
 
     function addToMyList(product, store, price) {
       savedList.push({ id: Date.now(), product, store, price });
-      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
       updateCounters();
-      notify(`${product} (${price}) adicionado à Minha Lista!`);
+      if (hasAccount()) {
+        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
+        notify(`${product} (${price}) salvo na Minha Lista!`);
+      } else {
+        notify(`Adicionado à lista, mas sem criar conta não salvará as coisas do site!`);
+      }
     }
 
     function removeFromMyList(id) {
       savedList = savedList.filter(item => item.id !== id);
-      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
+      if (hasAccount()) {
+        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
+      }
       updateCounters();
       renderSavedList();
     }
 
     function renderSavedList() {
       const box = document.getElementById('saved-list-items');
+      const warningHtml = !hasAccount()
+        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Você não criou uma conta: as coisas da lista não serão salvas ao fechar ou recarregar o site. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
+        : '';
+
       if (!savedList.length) {
-        box.innerHTML = '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
+        box.innerHTML = warningHtml + '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
         return;
       }
-      box.innerHTML = savedList.map(item => `
+      box.innerHTML = warningHtml + savedList.map(item => `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-white">${item.product}</div>
@@ -909,28 +963,38 @@
       const target = document.getElementById('alert-target-input').value.trim();
       if (!prod || !target) return;
       priceAlerts.push({ id: Date.now(), prod, target });
-      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
       document.getElementById('alert-product-input').value = '';
       document.getElementById('alert-target-input').value = '';
       updateCounters();
       renderPriceAlerts();
-      notify(`Alerta criado para ${prod} (${target})!`);
+      if (hasAccount()) {
+        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+        notify(`Alerta salvo para ${prod} (${target})!`);
+      } else {
+        notify(`Alerta criado, mas sem criar conta não salvará as coisas do site!`);
+      }
     }
 
     function removePriceAlert(id) {
       priceAlerts = priceAlerts.filter(a => a.id !== id);
-      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+      if (hasAccount()) {
+        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+      }
       updateCounters();
       renderPriceAlerts();
     }
 
     function renderPriceAlerts() {
       const box = document.getElementById('alerts-list-items');
+      const warningHtml = !hasAccount()
+        ? '<div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-2">⚠️ Sem criar uma conta, os alertas não serão salvos. <button type="button" onclick="openRegisterModal()" class="underline font-bold text-[#fb923c] ml-1 cursor-pointer">Criar Conta agora</button></div>'
+        : '';
+
       if (!priceAlerts.length) {
-        box.innerHTML = '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
+        box.innerHTML = warningHtml + '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
         return;
       }
-      box.innerHTML = priceAlerts.map(a => `
+      box.innerHTML = warningHtml + priceAlerts.map(a => `
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-bold text-white">${a.prod}</div>
@@ -942,7 +1006,7 @@
     }
 
     function renderProfileSummary() {
-      const user = document.getElementById('cfg-username').value.trim() || localStorage.getItem('optimos_user') || 'Visitante';
+      const user = hasAccount() ? localStorage.getItem('optimos_user') : 'Visitante (sem conta)';
       const email = document.getElementById('cfg-email').value.trim() || 'Não informado';
       const goal = document.getElementById('cfg-goal').value;
       document.getElementById('profile-summary-card').innerHTML = `
@@ -953,6 +1017,12 @@
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
           <div class="text-[10px] text-slate-400 uppercase">E-mail Principal</div>
           <div class="font-bold text-white mt-0.5">${email}</div>
+        </div>
+        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
+          <div class="text-[10px] text-slate-400 uppercase">Status de Salvamento</div>
+          <div class="font-bold ${hasAccount() ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">
+            ${hasAccount() ? 'Conta ativa — suas coisas do site são salvas.' : 'Sem conta — se não criar conta, não salvará as coisas do site.'}
+          </div>
         </div>
         <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
           <div class="text-[10px] text-slate-400 uppercase">Objetivo</div>
@@ -1091,25 +1161,24 @@
         chWhatsapp: document.getElementById('ch-whatsapp').checked
       };
 
-      localStorage.setItem('optimos_settings_v2', JSON.stringify(data));
-      localStorage.setItem('optimos_user', username);
-      document.getElementById('user').value = username;
-      document.getElementById('status-badge').textContent = username;
-      document.getElementById('status-badge-desktop').textContent = username;
-
-      if (data.newPass) {
-        document.getElementById('pass').value = data.newPass;
-        document.getElementById('cfg-new-pass').value = '';
-        updatePassStrength();
-      }
-
       applyTheme(data.theme);
       applyFontSize(data.font);
       closeSettingsModal();
-      notify('Configurações salvas e sincronizadas!');
+
+      if (hasAccount()) {
+        localStorage.setItem('optimos_settings_v2', JSON.stringify(data));
+        localStorage.setItem('optimos_user', username);
+        localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
+        localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+        updateAccountUI();
+        notify('Configurações salvas e sincronizadas!');
+      } else {
+        notify('Aplicado agora, mas sem criar conta não salvará as coisas do site!');
+      }
     }
 
     function loadSettingsFromStorage() {
+      if (!hasAccount()) return;
       const raw = localStorage.getItem('optimos_settings_v2');
       if (!raw) return;
       try {
@@ -1158,6 +1227,9 @@
     function openRegisterModal() {
       document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
       document.getElementById('modal-body').innerHTML = `
+        <div class="bg-amber-950/50 border border-amber-700/60 text-amber-200 rounded-xl p-3 mb-3">
+          ⚠️ Se você não criar uma conta, não salvará as coisas do site (lista, alertas e configurações).
+        </div>
         <form onsubmit="saveRegister(event)" class="space-y-3">
           <div>
             <label class="block font-semibold mb-1">Usuário ou E-mail</label>
@@ -1167,7 +1239,7 @@
             <label class="block font-semibold mb-1">Senha</label>
             <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
           </div>
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Acessar</button>
+          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar Conta e Salvar</button>
         </form>`;
       const m = document.getElementById('app-modal');
       m.classList.remove('hidden');
@@ -1178,13 +1250,22 @@
       e.preventDefault();
       const u = document.getElementById('reg-u').value.trim();
       const p = document.getElementById('reg-p').value;
+      if (!u) return;
+
+      localStorage.setItem('optimos_account_created', 'true');
       localStorage.setItem('optimos_user', u);
       localStorage.setItem('optimos_logged_in', 'true');
+      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
+      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
+
       document.getElementById('user').value = u;
       document.getElementById('pass').value = p;
       document.getElementById('cfg-username').value = u;
+      checkUsernameAvailability();
+
       closeModal();
-      enterLoggedStore(u);
+      enterSiteDirectly();
+      notify('Conta criada, ' + u + '! Agora suas coisas do site serão salvas.');
     }
 
     function closeModal() {
@@ -1193,881 +1274,54 @@
       m.classList.remove('flex');
     }
 
-    function enterLoggedStore(username) {
-      document.getElementById('status-badge').textContent = username;
-      document.getElementById('status-badge-desktop').textContent = username;
-      if (!document.getElementById('cfg-username').value.trim()) {
-        document.getElementById('cfg-username').value = username;
-      }
-      document.getElementById('btn-drawer').classList.remove('hidden');
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-home-view').classList.remove('hidden');
-      updateCounters();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('user').value.trim();
       if (!u) return;
-      if (document.getElementById('remember').checked) {
-        localStorage.setItem('optimos_user', u);
-        localStorage.setItem('optimos_logged_in', 'true');
-      }
-      enterLoggedStore(u);
-      notify('Bem-vindo ao OptimosStore, ' + u + '!');
-    }
-
-    function handleLogout() {
-      toggleDrawer(false);
-      localStorage.removeItem('optimos_logged_in');
-      document.getElementById('app-home-view').classList.add('hidden');
-      document.getElementById('btn-drawer').classList.add('hidden');
-      document.getElementById('login-view').classList.remove('hidden');
-      document.getElementById('status-badge').textContent = 'Visitante';
-      document.getElementById('status-badge-desktop').textContent = 'Visitante';
-      notify('Você saiu da conta.');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMarketMosaic();
-      renderBagIcons();
-
-      try {
-        const listRaw = localStorage.getItem('optimos_saved_list');
-        if (listRaw) savedList = JSON.parse(listRaw) || [];
-        const alertsRaw = localStorage.getItem('optimos_price_alerts');
-        if (alertsRaw) priceAlerts = JSON.parse(alertsRaw) || [];
-      } catch (e) {}
-
-      const savedUser = localStorage.getItem('optimos_user');
-      if (savedUser) document.getElementById('user').value = savedUser;
-
-      loadSettingsFromStorage();
-      renderProviders();
-      renderDays();
-      updateCounters();
-
-      if (savedUser && localStorage.getItem('optimos_logged_in') === 'true') {
-        enterLoggedStore(savedUser);
-      }
-    });
-  </script>
-</body>
-</html>
-lass="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">1. Dados Pessoais</button>
-        <button type="button" data-tab="2" onclick="switchSettingsTab('2')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">2. Segurança & Acesso</button>
-        <button type="button" data-tab="3" onclick="switchSettingsTab('3')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">3. Preferências</button>
-        <button type="button" data-tab="4" onclick="switchSettingsTab('4')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">4. Notificações</button>
-      </div>
-
-      <div class="p-5 space-y-4 max-h-[62vh] overflow-y-auto text-xs">
-        <div id="cfg-tab-1" class="cfg-panel space-y-4">
-          <div>
-            <label for="cfg-fullname" class="block font-semibold mb-1.5">Nome de Exibição</label>
-            <input id="cfg-fullname" type="text" placeholder="Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cfg-username" class="font-semibold">Nome de Usuário (Apelido único) <span class="text-[#f97316]">*</span></label>
-              <span class="text-[11px] text-[#fb923c] font-semibold">Obrigatório</span>
-            </div>
-            <div class="relative">
-              <input id="cfg-username" type="text" oninput="checkUsernameAvailability()" placeholder="Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-9 py-2.5 text-sm outline-none" />
-              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold">✓</span>
-            </div>
-            <p id="username-status" class="text-[11px] text-emerald-400 mt-1">Disponível! "Peixinho1533" pode ser usado.</p>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cfg-email" class="font-semibold">E-mail Principal <span class="text-[#f97316]">*</span></label>
-              <span class="text-[11px] text-[#fb923c] font-semibold">Obrigatório</span>
-            </div>
-            <input id="cfg-email" type="email" placeholder="peixinho1533@gmail.com" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cfg-phone" class="font-semibold">Telefone / WhatsApp</label>
-              <span class="text-[11px] text-slate-400">Opcional</span>
-            </div>
-            <div class="flex gap-2">
-              <div class="input-field bg-[#162035] border border-slate-700/80 rounded-lg px-3 py-2.5 text-xs flex items-center gap-1.5 shrink-0">
-                <span>+55 (BR)</span>
-                <span class="text-slate-400">⌄</span>
-              </div>
-              <input id="cfg-phone" type="tel" placeholder="(11) 99999-9999" class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cfg-birthdate" class="font-semibold">Data de Nascimento</label>
-              <span class="text-[11px] text-slate-400">Opcional</span>
-            </div>
-            <div class="relative flex items-center">
-              <input id="cfg-birthdate" type="date" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 pr-11 text-sm outline-none" />
-              <span class="pointer-events-none absolute right-2.5 w-7 h-7 rounded-md bg-[#e67e22] text-white flex items-center justify-center text-xs shadow">📅</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="cfg-tab-2" class="cfg-panel hidden space-y-4">
-          <div>
-            <label for="cfg-new-pass" class="block font-semibold mb-1.5">Redefinir Senha</label>
-            <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Digite uma nova senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-            <div class="mt-1.5 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400">Força da senha:</span>
-              <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
-            </div>
-          </div>
-
-          <div>
-            <span class="block font-semibold mb-1.5">Login Social Vinculado</span>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
-              <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
-              <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-xl px-3.5 py-3">
-            <div>
-              <div class="font-semibold">Autenticação em Dois Fatores (2FA)</div>
-              <div class="text-[11px] text-slate-400">Proteção adicional no acesso à conta</div>
-            </div>
-            <select id="cfg-2fa" class="input-field bg-[#0d1424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs">
-              <option value="off">Desativado</option>
-              <option value="app">App Autenticador</option>
-              <option value="sms">SMS / Código</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="cfg-tab-3" class="cfg-panel hidden space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="cfg-theme" class="block font-semibold mb-1.5">Aparência</label>
-              <select id="cfg-theme" onchange="applyTheme(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-                <option value="dark">Modo Escuro</option>
-                <option value="light">Modo Claro</option>
-              </select>
-            </div>
-            <div>
-              <label for="cfg-font" class="block font-semibold mb-1.5">Tamanho da Fonte</label>
-              <select id="cfg-font" onchange="applyFontSize(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-                <option value="14px">Pequena</option>
-                <option value="16px" selected>Padrão</option>
-                <option value="18px">Grande</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="cfg-goal" class="block font-semibold mb-1.5">Foco no OptimosStore</label>
-            <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-              <option value="Economizar no mercado">Economizar no mercado</option>
-              <option value="Comparar preços e ofertas">Comparar preços e ofertas</option>
-              <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="cfg-tab-4" class="cfg-panel hidden space-y-4">
-          <div>
-            <label for="cfg-reminder-time" class="block font-semibold mb-1.5">Horário de Lembrete de Ofertas</label>
-            <input id="
-cfg-reminder-time" type="time" value="19:00" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5" />
-          </div>
-
-          <div>
-            <span class="block font-semibold mb-1.5">Dias da Semana</span>
-            <div id="days-group" class="flex flex-wrap gap-1.5">
-              <button type="button" data-day="Seg" onclick="toggleDay('Seg')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Seg</button>
-              <button type="button" data-day="Ter" onclick="toggleDay('Ter')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Ter</button>
-              <button type="button" data-day="Qua" onclick="toggleDay('Qua')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qua</button>
-              <button type="button" data-day="Qui" onclick="toggleDay('Qui')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qui</button>
-              <button type="button" data-day="Sex" onclick="toggleDay('Sex')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sex</button>
-              <button type="button" data-day="Sáb" onclick="toggleDay('Sáb')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sáb</button>
-              <button type="button" data-day="Dom" onclick="toggleDay('Dom')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Dom</button>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Alertas por E-mail</span>
-              <input id="ch-email" type="checkbox" checked class="accent-[#f97316]" />
-            </label>
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Notificações Push</span>
-              <input id="ch-push" type="checkbox" checked class="accent-[#f97316]" />
-            </label>
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Avisos no WhatsApp</span>
-              <input id="ch-whatsapp" type="checkbox" class="accent-[#f97316]" />
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="border-t border-slate-800/90 px-5 py-4 space-y-3">
-        <div class="text-center text-xs font-semibold text-emerald-400">
-          ● Tudo salvo e sincronizado
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" onclick="discardSettingsChanges()" class="bg-[#162035] hover:bg-[#1f2c47] border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition cursor-pointer">
-            Descartar Alterações
-          </button>
-          <button type="button" onclick="saveAllSettings()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm py-2.5 rounded-xl shadow-lg transition cursor-pointer">
-            Salvar Alterações
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- MODAL GENÉRICO -->
-  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <h3 id="modal-title" class="font-bold text-sm">Informação</h3>
-        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
-      </div>
-      <div id="modal-body" class="text-xs text-slate-300 text-muted-adaptive leading-relaxed"></div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0f172a] border border-[#f97316] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl"></div>
-
-  <script>
-    let selectedDays = ['Seg', 'Qua', 'Sex'];
-    let linkedProviders = [];
-    let toastTimer = null;
-    let savedList = [];
-    let priceAlerts = [];
-    let currentSearchedTerm = '';
-
-    const MARKET_PHOTOS = [
-      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=440&q=75',
-      'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=440&q=75'
-    ];
-
-    const CATALOG_DATA = {
-      remedio: {
-        badge: 'MEDICAMENTO (ANALGÉSICO E ANTIESPASMÓDICO)',
-        title: 'Neosaldina (Dipirona, Mucato de Isometepteno, Cafeína)',
-        desc: 'Medicamento referência no Brasil para o tratamento de dores de cabeça e enxaquecas, combinando ação analgésica, redutora de espasmos e estimulante.',
-        warning: 'Contraindicado para pessoas com alergia a dipirona ou pirazolonas.',
-        refBtn: 'Portal Oficial Anvisa (Bulário)',
-        specsTitle: 'Especificações & Dados Técnicos',
-        specsTag: 'Registro Sanitário / Anvisa',
-        specs: [
-          { label: 'PRINCÍPIO ATIVO', value: 'Dipirona Monoidratada (300mg), Mucato de Isometepteno (30mg), Cafeína (30mg)' },
-          { label: 'CLASSE TERAPÊUTICA', value: 'Analgésico e Antiespasmódico' }
-        ],
-        offers: [
-          { store: 'Ultrafarma', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Menor preço encontrado', price: 'R$ 24,89', highlight: true },
-          { store: 'Drogasil', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 32,50', highlight: false },
-          { store: 'Droga Raia', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Embalagem com 30 drágeas', price: 'R$ 34,90', highlight: false }
-        ]
-      },
-      mercado: {
-        badge: 'MERCADO & CESTA BÁSICA',
-        title: 'Arroz Agulhinha Tipo 1 (Pacote 5kg)',
-        desc: 'Grãos selecionados de cozimento soltinho para o dia a dia, com comparação de preço por quilo e condições nas lojas parceiras.',
-        warning: 'Verifique peso líquido, validade e condições de entrega ou retirada na loja.',
-        refBtn: 'Tabela Nutricional & Qualidade',
-        specsTitle: 'Especificações & Dados Técnicos',
-        specsTag: 'Tipo 1 • 5kg',
-        specs: [
-          { label: 'PESO LÍQUIDO', value: '5 kg (R$ 3,78/kg no menor preço)' },
-          { label: 'CLASSIFICAÇÃO', value: 'Arroz Branco Longo Fino Tipo 1' }
-        ],
-        offers: [
-          { store: 'Atacadão Ofertas', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Retirada ou entrega rápida', price: 'R$ 18,90', highlight: true },
-          { store: 'Hiper Econômico', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX', price: 'R$ 19,75', highlight: false },
-          { store: 'SuperMercado Express', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Entrega agendada', price: 'R$ 21,49', highlight: false }
-        ]
-      }
-    };
-
-    function renderMarketMosaic() {
-      const container = document.getElementById('market-mosaic');
-      if (!container) return;
-      let html = '';
-      for (let i = 0; i < 64; i++) {
-        const url = MARKET_PHOTOS[i % MARKET_PHOTOS.length];
-        html += `<div class="market-tile"><img src="${url}" alt="" loading="lazy" /></div>`;
-      }
-      container.innerHTML = html;
-    }
-
-    function renderBagIcons() {
-      const tpl = document.getElementById('bag-icon-tpl');
-      if (!tpl) return;
-      document.querySelectorAll('[data-bag-slot]').forEach(slot => {
-        slot.innerHTML = '';
-        slot.appendChild(tpl.content.cloneNode(true));
-      });
-    }
-
-    function notify(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
-
-    function togglePassword() {
-      const i = document.getElementById('pass');
-      i.type = i.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('side-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
-      drawer.classList.toggle('-translate-x-full', !open);
-      backdrop.classList.toggle('hidden', !open);
-    }
-
-    function updateCounters() {
-      const count = savedList.length;
-      document.getElementById('drawer-list-count').textContent = String(count);
-      document.getElementById('toolbar-list-badge').textContent = String(count);
-      document.getElementById('drawer-alerts-count').textContent = String(priceAlerts.length);
-    }
-
-    function selectDrawerSection(section) {
-      toggleDrawer(false);
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-
-      if (section === 'search') {
-        document.getElementById('search-hero').classList.remove('hidden');
-        if (currentSearchedTerm) {
-          document.getElementById('search-toolbar').classList.remove('hidden');
-          document.getElementById('product-detail-container').classList.remove('hidden');
-        }
-      } else if (section === 'list') {
-        renderSavedList();
-        document.getElementById('section-list').classList.remove('hidden');
-      } else if (section === 'alerts') {
-        renderPriceAlerts();
-        document.getElementById('section-alerts').classList.remove('hidden');
-      } else if (section === 'profile') {
-        renderProfileSummary();
-        document.getElementById('section-profile').classList.remove('hidden');
-      } else if (section === 'settings') {
-        openSettingsModal('1');
-      }
-    }
-
-    function goHomeView() {
-      const isLogged = localStorage.getItem('optimos_logged_in') === 'true';
-      if (isLogged) {
-        resetSearchView();
-      }
-    }
-
-    function toggleClearBtn() {
-      const val = document.getElementById('search-input').value;
-      document.getElementById('btn-clear-search').classList.toggle('hidden', !val.length);
-    }
-
-    function clearSearch() {
-      document.getElementById('search-input').value = '';
-      toggleClearBtn();
-      document.getElementById('search-input').focus();
-    }
-
-    function handleSearchSubmit(e) {
-      e.preventDefault();
-      const term = document.getElementById('search-input').value.trim();
-      if (!term) return;
-      runProductSearch(term);
-    }
-
-    function runProductSearch(term) {
-      currentSearchedTerm = term;
-      document.getElementById('search-input').value = term;
-      toggleClearBtn();
-
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-
-      const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-6');
-      hero.classList.add('pt-1');
-
-      const toolbar = document.getElementById('search-toolbar');
-      toolbar.classList.remove('hidden');
-      document.getElementById('ai-status-text').textContent = `Análise OptimosIA conectada à web para: "${term}"`;
-
-      const lower = term.toLowerCase();
-      let base = CATALOG_DATA.mercado;
-      if (lower.includes('remédio') || lower.includes('dor') || lower.includes('neosaldina') || lower.includes('farmácia')) {
-        base = CATALOG_DATA.remedio;
-      }
-
-      const detailTitle = lower.includes('remédio') || lower.includes('dor') ? base.title : `${term} — Comparativo OptimosStore`;
-      const container = document.getElementById('product-detail-container');
-      container.classList.remove('hidden');
-
-      const offersHtml = base.offers.map(o => `
-        <div class="rounded-xl p-4 flex items-center justify-between gap-3 ${o.highlight ? 'bg-[#172138] border border-[#f97316]/60' : 'bg-[#121b2e] border border-slate-800/90'}">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-sm text-white">${o.store}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${o.tagClass}">${o.tag}</span>
-            </div>
-            <div class="text-xs text-slate-400 mt-1">${o.sub}</div>
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <div class="text-right">
-              <div class="text-[10px] text-slate-400">À vista / oferta</div>
-              <div class="text-base font-black text-white">${o.price}</div>
-            </div>
-            <button type="button" onclick="addToMyList('${detailTitle.replace(/'/g, "\\'")}', '${o.store}', '${o.price}')" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
-              + Lista
-            </button>
-          </div>
-        </div>
-      `).join('');
-
-      const specsHtml = base.specs.map(sp => `
-        <div class="bg-[#121b2e] border border-slate-800/80 rounded-xl p-3.5">
-          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">${sp.label}</div>
-          <div class="text-xs font-semibold text-slate-100">${sp.value}</div>
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-4">
-          <div class="flex items-center gap-2 text-[11px] font-extrabold tracking-wide text-[#f97316] uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
-            <span>${base.badge}</span>
-          </div>
-
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${detailTitle}</h2>
-            <p class="text-xs text-slate-300 text-muted-adaptive leading-relaxed mt-2">${base.desc}</p>
-          </div>
-
-          <div class="bg-red-950/35 border border-red-800/50 rounded-xl px-3.5 py-2.5 text-xs text-red-200 flex items-start gap-2">
-            <span>•</span>
-            <span>${base.warning}</span>
-          </div>
-
-          <button type="button" onclick="notify('Abrindo referência oficial: ${base.refBtn}')" class="w-full sm:w-auto bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-2 shadow transition cursor-pointer">
-            <span>🛡️</span>
-            <span>${base.refBtn}</span>
-            <span>↗</span>
-          </button>
-
-          <div class="pt-2 border-t border-slate-800/80 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h3 class="text-xs font-bold text-slate-200">${base.specsTitle}</h3>
-              <span class="text-[11px] font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 px-2.5 py-0.5 rounded-full">${base.specsTag}</span>
-            </div>
-            <div class="space-y-2">${specsHtml}</div>
-          </div>
-        </div>
-
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2 text-xs font-bold text-white">
-              <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
-              <span>Comparativo de Ofertas & Lojas Verificadas</span>
-            </div>
-            <span class="text-[11px] text-slate-400">Ordenado do menor para o maior preço</span>
-          </div>
-          <div class="space-y-2.5">${offersHtml}</div>
-        </div>
-
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-3.5">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#f97316] flex items-center justify-center text-white font-black text-sm shrink-0">✦</div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Assistente Inteligente OptimosIA</h3>
-              <p class="text-xs text-slate-400">Tire dúvidas técnicas, compare alternativas ou pergunte se vale a pena comprar agora</p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2 text-xs">
-            <button type="button" onclick="askOptimosIA('Comparar concorrentes para ${detailTitle.replace(/'/g, "\\'")}')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700/80 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
-              Comparar concorrentes
-            </button>
-            <button type="button" onclick="askOptimosIA('Vale a pena comprar ${detailTitle.replace(/'/g, "\\'")} agora?')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700/80 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
-              Vale a pena agora?
-            </button>
-          </div>
-
-          <form onsubmit="handleAiQuestion(event)" class="flex gap-2">
-            <input id="ai-question-input" type="text" placeholder="Pergunte qualquer coisa sobre es..." class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs outline-none" />
-            <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
-              Perguntar
-            </button>
-          </form>
-
-          <div id="ai-answer-box" class="hidden bg-[#121b2e] border border-[#f97316]/40 rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed"></div>
-        </div>
-      `;
-    }
-
-    function askOptimosIA(question) {
-      const box = document.getElementById('ai-answer-box');
-      if (!box) return;
-      box.classList.remove('hidden');
-      box.innerHTML = `<strong class="text-[#fb923c]">OptimosIA:</strong> Para "<em>${question}</em>", o menor preço atual no comparativo oferece boa economia imediata; confira sempre a quantidade/embalagem e o custo de frete antes de fechar.`;
-    }
-
-    function handleAiQuestion(e) {
-      e.preventDefault();
-      const input = document.getElementById('ai-question-input');
-      const q = input.value.trim();
-      if (!q) return;
-      askOptimosIA(q);
-      input.value = '';
-    }
-
-    function resetSearchView() {
-      currentSearchedTerm = '';
-      document.getElementById('search-input').value = '';
-      toggleClearBtn();
-      document.getElementById('search-toolbar').classList.add('hidden');
-      document.getElementById('product-detail-container').classList.add('hidden');
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-      const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-1');
-      hero.classList.add('pt-6');
-      document.getElementById('search-hero').classList.remove('hidden');
-    }
-
-    function addToMyList(product, store, price) {
-      savedList.push({ id: Date.now(), product, store, price });
-      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-      updateCounters();
-      notify(`${product} (${price}) adicionado à Minha Lista!`);
-    }
-
-    function removeFromMyList(id) {
-      savedList = savedList.filter(item => item.id !== id);
-      localStorage.setItem('optimos_saved_list', JSON.stringify(savedList));
-      updateCounters();
-      renderSavedList();
-    }
-
-    function renderSavedList() {
-      const box = document.getElementById('saved-list-items');
-      if (!savedList.length) {
-        box.innerHTML = '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
-        return;
-      }
-      box.innerHTML = savedList.map(item => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-white">${item.product}</div>
-            <div class="text-[11px] text-slate-400">${item.store} • <span class="text-[#fb923c] font-bold">${item.price}</span></div>
-          </div>
-          <button type="button" onclick="removeFromMyList(${item.id})" class="text-xs text-red-400 hover:underline cursor-pointer">Remover</button>
-        </div>
-      `).join('');
-    }
-
-    function addPriceAlert(e) {
-      e.preventDefault();
-      const prod = document.getElementById('alert-product-input').value.trim();
-      const target = document.getElementById('alert-target-input').value.trim();
-      if (!prod || !target) return;
-      priceAlerts.push({ id: Date.now(), prod, target });
-      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
-      document.getElementById('alert-product-input').value = '';
-      document.getElementById('alert-target-input').value = '';
-      updateCounters();
-      renderPriceAlerts();
-      notify(`Alerta criado para ${prod} (${target})!`);
-    }
-
-    function removePriceAlert(id) {
-      priceAlerts = priceAlerts.filter(a => a.id !== id);
-      localStorage.setItem('optimos_price_alerts', JSON.stringify(priceAlerts));
-      updateCounters();
-      renderPriceAlerts();
-    }
-
-    function renderPriceAlerts() {
-      const box = document.getElementById('alerts-list-items');
-      if (!priceAlerts.length) {
-        box.innerHTML = '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
-        return;
-      }
-      box.innerHTML = priceAlerts.map(a => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-white">${a.prod}</div>
-            <div class="text-[11px] text-[#fb923c]">Preço alvo: ${a.target}</div>
-          </div>
-          <button type="button" onclick="removePriceAlert(${a.id})" class="text-xs text-red-400 hover:underline cursor-pointer">Excluir</button>
-        </div>
-      `).join('');
-    }
-
-    function renderProfileSummary() {
-      const user = document.getElementById('cfg-username').value.trim() || localStorage.getItem('optimos_user') || 'Visitante';
-      const email = document.getElementById('cfg-email').value.trim() || 'Não informado';
-      const goal = document.getElementById('cfg-goal').value;
-      document.getElementById('profile-summary-card').
- = 'font-bold text-emerald-400';
-      }
-    }
-
-    function toggleProvider(name) {
-      if (linkedProviders.includes(name)) {
-        linkedProviders = linkedProviders.filter(p => p !== name);
-      } else {
-        linkedProviders.push(name);
-      }
-      renderProviders();
-    }
-
-    function renderProviders() {
-      ['Google', 'Apple', 'Microsoft'].forEach(name => {
-        const btn = document.getElementById('prov-' + name);
-        if (!btn) return;
-        const active = linkedProviders.includes(name);
-        btn.className = active
-          ? 'bg-[#e67e22]/25 border border-[#f97316] text-[#fb923c] py-2 rounded-lg font-bold cursor-pointer'
-          : 'bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer';
-      });
-    }
-
-    function toggleDay(day) {
-      if (selectedDays.includes(day)) {
-        selectedDays = selectedDays.filter(d => d !== day);
-      } else {
-        selectedDays.push(day);
-      }
-      renderDays();
-    }
-
-    function renderDays() {
-      document.querySelectorAll('.day-btn').forEach(btn => {
-        const active = selectedDays.includes(btn.dataset.day);
-        btn.className = active
-          ? 'day-btn px-2.5 py-1 rounded bg-[#e67e22] text-white font-bold cursor-pointer'
-          : 'day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer';
-      });
-    }
-
-    function applyTheme(mode) {
-      document.body.classList.toggle('light-mode', mode === 'light');
-    }
-
-    function applyFontSize(size) {
-      document.body.style.fontSize = size;
-    }
-
-    function saveAllSettings() {
-      const username = document.getElementById('cfg-username').value.trim() || 'Peixinho1533';
-      const email = document.getElementById('cfg-email').value.trim();
-      const data = {
-        fullName: document.getElementById('cfg-fullname').value.trim(),
-        username,
-        email,
-        phone: document.getElementById('cfg-phone').value.trim(),
-        birthDate: document.getElementById('cfg-birthdate').value,
-        newPass: document.getElementById('cfg-new-pass').value,
-        twoFA: document.getElementById('cfg-2fa').value,
-        providers: linkedProviders,
-        theme: document.getElementById('cfg-theme').value,
-        font: document.getElementById('cfg-font').value,
-        goal: document.getElementById('cfg-goal').value,
-        reminderTime: document.getElementById('cfg-reminder-time').value,
-        days: selectedDays,
-        chEmail: document.getElementById('ch-email').checked,
-        chPush: document.getElementById('ch-push').checked,
-        chWhatsapp: document.getElementById('ch-whatsapp').checked
-      };
-
-      localStorage.setItem('optimos_settings_v2', JSON.stringify(data));
-      localStorage.setItem('optimos_user', username);
-      document.getElementById('user').value = username;
-      document.getElementById('status-badge').textContent = username;
-      document.getElementById('status-badge-desktop').textContent = username;
-
-      if (data.newPass) {
-        document.getElementById('pass').value = data.newPass;
-        document.getElementById('cfg-new-pass').value = '';
-        updatePassStrength();
-      }
-
-      applyTheme(data.theme);
-      applyFontSize(data.font);
-      closeSettingsModal();
-      notify('Configurações salvas e sincronizadas!');
-    }
-
-    function loadSettingsFromStorage() {
-      const raw = localStorage.getItem('optimos_settings_v2');
-      if (!raw) return;
-      try {
-        const s = JSON.parse(raw);
-        if (s.fullName) document.getElementById('cfg-fullname').value = s.fullName;
-        if (s.username) {
-          document.getElementById('cfg-username').value = s.username;
-          checkUsernameAvailability();
-        }
-        if (s.email) document.getElementById('cfg-email').value = s.email;
-        if (s.phone) document.getElementById('cfg-phone').value = s.phone;
-        if (s.birthDate) document.getElementById('cfg-birthdate').value = s.birthDate;
-        if (s.twoFA) document.getElementById('cfg-2fa').value = s.twoFA;
-        if (Array.isArray(s.providers)) linkedProviders = s.providers;
-        if (s.theme) {
-          document.getElementById('cfg-theme').value = s.theme;
-          applyTheme(s.theme);
-        }
-        if (s.font) {
-          document.getElementById('cfg-font').value = s.font;
-          applyFontSize(s.font);
-        }
-        if (s.goal) document.getElementById('cfg-goal').value = s.goal;
-        if (s.reminderTime) document.getElementById('cfg-reminder-time').value = s.reminderTime;
-        if (Array.isArray(s.days)) selectedDays = s.days;
-        document.getElementById('ch-email').checked = s.chEmail !== false;
-        document.getElementById('ch-push').checked = s.chPush !== false;
-        document.getElementById('ch-whatsapp').checked = Boolean(s.chWhatsapp);
-      } catch (err) {
-        localStorage.removeItem('optimos_settings_v2');
-      }
-    }
-
-    function openInfoModal(title, text) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = `<p>${text}</p><button type="button" onclick="closeModal()" class="mt-4 w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 rounded-lg cursor-pointer">Fechar</button>`;
-      const m = document.getElementById('app-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function openForgotModal() {
-      openInfoModal('Esqueceu a Senha', 'Acesse a conta ou abra Configurações → 2. Segurança & Acesso para redefinir sua senha.');
-    }
-
-    function openRegisterModal() {
-      document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
-      document.getElementById('modal-body').innerHTML = `
-        <form onsubmit="saveRegister(event)" class="space-y-3">
-          <div>
-            <label class="block font-semibold mb-1">Usuário ou E-mail</label>
-            <input id="reg-u" type="text" required placeholder="Ex: Peixinho1533" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Senha</label>
-            <input id="reg-p" type="password" required minlength="4" placeholder="Sua senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
-          </div>
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar e Acessar</button>
-        </form>`;
-      const m = document.getElementById('app-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function saveRegister(e) {
-      e.preventDefault();
-      const u = document.getElementById('reg-u').value.trim();
-      const p = document.getElementById('reg-p').value;
+      localStorage.setItem('optimos_account_created', 'true');
       localStorage.setItem('optimos_user', u);
       localStorage.setItem('optimos_logged_in', 'true');
-      document.getElementById('user').value = u;
-      document.getElementById('pass').value = p;
       document.getElementById('cfg-username').value = u;
-      closeModal();
-      enterLoggedStore(u);
-    }
-
-    function closeModal() {
-      const m = document.getElementById('app-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function enterLoggedStore(username) {
-      document.getElementById('status-badge').textContent = username;
-      document.getElementById('status-badge-desktop').textContent = username;
-      if (!document.getElementById('cfg-username').value.trim()) {
-        document.getElementById('cfg-username').value = username;
-      }
-      document.getElementById('btn-drawer').classList.remove('hidden');
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-home-view').classList.remove('hidden');
-      updateCounters();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('user').value.trim();
-      if (!u) return;
-      if (document.getElementById('remember').checked) {
-        localStorage.setItem('optimos_user', u);
-        localStorage.setItem('optimos_logged_in', 'true');
-      }
-      enterLoggedStore(u);
+      loadSettingsFromStorage();
+      enterSiteDirectly();
       notify('Bem-vindo ao OptimosStore, ' + u + '!');
     }
 
     function handleLogout() {
       toggleDrawer(false);
       localStorage.removeItem('optimos_logged_in');
+      localStorage.removeItem('optimos_account_created');
+      updateAccountUI();
       document.getElementById('app-home-view').classList.add('hidden');
-      document.getElementById('btn-drawer').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
-      document.getElementById('status-badge').textContent = 'Visitante';
-      document.getElementById('status-badge-desktop').textContent = 'Visitante';
-      notify('Você saiu da conta.');
+      notify('Você saiu da conta. Sem conta, suas coisas não serão salvas.');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderMarketMosaic();
       renderBagIcons();
 
-      try {
-        const listRaw = localStorage.getItem('optimos_saved_list');
-        if (listRaw) savedList = JSON.parse(listRaw) || [];
-        const alertsRaw = localStorage.getItem('optimos_price_alerts');
-        if (alertsRaw) priceAlerts = JSON.parse(alertsRaw) || [];
-      } catch (e) {}
+      if (hasAccount()) {
+        try {
+          const listRaw = localStorage.getItem('optimos_saved_list');
+          if (listRaw) savedList = JSON.parse(listRaw) || [];
+          const alertsRaw = localStorage.getItem('optimos_price_alerts');
+          if (alertsRaw) priceAlerts = JSON.parse(alertsRaw) || [];
+        } catch (e) {}
 
-      const savedUser = localStorage.getItem('optimos_user');
-      if (savedUser) document.getElementById('user').value = savedUser;
-
-      loadSettingsFromStorage();
+        const savedUser = localStorage.getItem('optimos_user');
+        if (savedUser) {
+          document.getElementById('user').value = savedUser;
+          document.getElementById('cfg-username').value = savedUser;
+        }
+        loadSettingsFromStorage();
+      }
       renderProviders();
       renderDays();
+      updateAccountUI();
       updateCounters();
-
-      if (savedUser && localStorage.getItem('optimos_logged_in') === 'true') {
-        enterLoggedStore(savedUser);
-      }
+      enterSiteDirectly();
     });
   </script>
 </body>
 </html>
-
-
