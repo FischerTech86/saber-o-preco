@@ -14,1585 +14,790 @@
       color: #e2e8f0;
       margin: 0;
       min-height: 100vh;
-      font-size: 16px;
       overflow-x: hidden;
     }
 
-    .market-mosaic-wrap {
+    .mosaic-bg {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(0deg);
-    }
-    .market-mosaic {
+      pointer-events: none;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: 170px;
-      gap: 16px;
-      width: 100%;
-      max-width: 1600px;
-      padding: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 14px;
+      opacity: 0.22;
     }
     @media (min-width: 768px) {
-      .market-mosaic {
+      .mosaic-bg {
         grid-template-columns: repeat(6, 1fr);
-        grid-auto-rows: 190px;
-        gap: 18px;
       }
     }
-    .market-tile {
-      position: relative;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .mosaic-tile {
+      border-radius: 16px;
       overflow: hidden;
-      background-color: #111827;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      opacity: 0.72;
-      filter: brightness(0.95) contrast(1.06);
-      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0f172a;
+      height: 150px;
     }
-    .market-tile img {
+    .mosaic-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .bg-overlay {
+
+    .screen-overlay {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 1;
-      background:
-        radial-gradient(circle at 50% 40%, rgba(5, 8, 17, 0.36) 0%, rgba(5, 8, 17, 0.62) 70%, rgba(5, 8, 17, 0.78) 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.56) 55%, rgba(5, 8, 17, 0.76) 100%);
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 25%, rgba(15, 23, 42, 0.45), rgba(5, 8, 17, 0.92) 78%);
     }
 
-    .hero-brand-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 1rem;
-    }
-    .hero-brand-banner {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      transform: translate(-50%, -50%);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(249, 115, 16, 0.4);
-      color: rgba(251, 146, 60, 0.55);
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      font-size: 0.7rem;
-      padding: 0.25rem 0.9rem;
-      border-radius: 9999px;
-      pointer-events: none;
-      white-space: nowrap;
-      z-index: 0;
-    }
-    .hero-brand-title {
-      position: relative;
-      z-index: 1;
-    }
-
-    body.light-mode {
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
-    body.light-mode .bg-overlay {
-      background: rgba(241, 245, 249, 0.78);
-    }
-    body.light-mode .surface-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      border-color: #cbd5e1;
-      color: #0f172a;
-    }
-    body.light-mode .input-field {
-      background-color: #f8fafc;
-      border-color: #cbd5e1;
-      color: #0f172a;
-    }
-    body.light-mode .text-muted-adaptive {
-      color: #475569;
+    .card-surface {
+      background: rgba(11, 18, 32, 0.95);
+      border: 1px solid rgba(51, 65, 85, 0.75);
     }
   </style>
 </head>
-<body class="relative antialiased">
-  <div class="market-mosaic-wrap" aria-hidden="true">
-    <div id="market-mosaic" class="market-mosaic"></div>
-  </div>
-  <div class="bg-overlay"></div>
-
-  <template id="bag-icon-tpl">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 7h12l1 13H5L6 7z"></path>
-      <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
-    </svg>
-  </template>
+<body class="antialiased">
+  <div id="mosaic-bg" class="mosaic-bg" aria-hidden="true"></div>
+  <div class="screen-overlay" aria-hidden="true"></div>
 
   <!-- TOPO -->
-  <header class="relative z-20 max-w-6xl mx-auto px-4 pt-4 pb-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5">
-      <button id="btn-drawer" type="button" onclick="toggleDrawer(true)" aria-label="Abrir menu" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 w-10 h-10 rounded-xl flex items-center justify-center text-slate-200 shadow-lg transition cursor-pointer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <button type="button" onclick="goHomeView()" class="surface-card bg-[#0f172a]/95 border border-slate-800 px-3.5 py-2 rounded-2xl flex items-center gap-2.5 shadow-lg text-left cursor-pointer">
-        <div data-bag-slot class="w-8 h-8 rounded-xl bg-[#f97316] flex items-center justify-center text-white shrink-0 shadow"></div>
-        <div class="leading-tight">
-          <div class="font-bold text-xs sm:text-sm">OptimosStore</div>
-          <div class="text-[10px] text-slate-400 text-muted-adaptive">Operada por Fishtech</div>
-        </div>
-      </button>
-    </div>
-
-    <div class="hidden sm:flex">
-      <div class="inline-flex items-center gap-2 surface-card bg-[#0f172a]/95 border border-slate-800 px-4 py-1.5 rounded-full text-xs font-medium shadow-lg">
-        <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
-        <span id="status-badge-desktop">Visitante</span>
-      </div>
-    </div>
-
+  <header class="relative z-20 max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2">
-      <button id="btn-top-register" type="button" onclick="openRegisterModal()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-xl shadow transition cursor-pointer">
-        Criar Conta
+      <button id="btn-menu" type="button" onclick="toggleDrawer(true)" class="hidden card-surface hover:border-[#f97316] w-10 h-10 rounded-xl flex items-center justify-center text-slate-200 cursor-pointer" aria-label="Menu">
+        ☰
       </button>
-
-      <div id="user-pill" class="inline-flex items-center gap-1.5 surface-card bg-[#0f172a]/95 border border-slate-800 px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg">
-        <span class="text-[#f97316]">👤</span>
-        <span id="status-badge">Visitante</span>
-      </div>
-
-      <button type="button" onclick="openSettingsModal('1')" aria-label="Configurações" class="surface-card bg-[#0f172a]/95 hover:bg-slate-800 border border-slate-800 hover:border-[#f97316]/60 w-10 h-10 rounded-xl flex items-center justify-center text-[#f97316] shadow-lg transition cursor-pointer">
-        ⚙️
+      <button type="button" onclick="goHome()" class="card-surface px-3 py-2 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer">
+        <span class="w-8 h-8 rounded-xl bg-[#f97316] flex items-center justify-center text-white font-black text-sm">🛍</span>
+        <span class="leading-tight">
+          <span class="block text-xs sm:text-sm font-bold text-white">OptimosStore</span>
+          <span class="block text-[10px] text-slate-400">Operada por Fishtech</span>
+        </span>
       </button>
     </div>
+
+    <div class="card-surface px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
+      <span id="badge-user">Visitante</span>
+    </div>
+
+    <button type="button" onclick="openModal('Configurações', 'Em breve: preferências da conta Peixinho1533 / Visitante, alertas e tema.')" class="card-surface hover:border-[#f97316] px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+      <span class="text-[#f97316]">⚙</span>
+      <span class="hidden sm:inline">Configurações</span>
+    </button>
   </header>
 
-  <!-- MENU LATERAL -->
-  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-[1px]"></div>
-  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] surface-card bg-[#0b1220] border-r border-slate-800/90 shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
-    <div>
-      <div class="flex items-center justify-between px-4 py-4 border-b border-slate-800/90">
-        <div class="flex items-center gap-2.5">
-          <div data-bag-slot class="w-9 h-9 rounded-xl bg-[#f97316] flex items-center justify-center text-white shrink-0"></div>
-          <div class="leading-tight">
-            <div class="font-bold text-sm">OptimosStore</div>
-            <div class="text-[10px] text-slate-400 text-muted-adaptive">Operada por Fishtech</div>
-          </div>
-        </div>
-        <button type="button" onclick="toggleDrawer(false)" class="text-slate-400 hover:text-white text-base px-2 py-1 cursor-pointer">✕</button>
+  <!-- TELA DE LOGIN (1/2) -->
+  <section id="login-view" class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-8">
+    <div class="max-w-[390px] mx-auto card-surface rounded-2xl p-6 shadow-2xl">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white text-lg shadow-lg shadow-orange-500/20 mb-2.5">🔒</div>
+        <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
+        <p class="text-xs text-slate-400 mt-0.5">Bem-vindo ao OptimosStore</p>
       </div>
 
-      <nav class="p-3 space-y-1 text-xs font-medium">
-        <button type="button" onclick="selectDrawerSection('search')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="text-[#f97316] text-sm">🔍</span>
+      <form onsubmit="handleLogin(event)" class="space-y-3.5">
+        <div>
+          <label for="login-user" class="block text-xs font-semibold text-slate-200 mb-1">Usuário ou E-mail</label>
+          <input id="login-user" type="text" required placeholder="Seu usuário ou e-mail" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none" />
+        </div>
+
+        <div>
+          <label for="login-pass" class="block text-xs font-semibold text-slate-200 mb-1">Senha</label>
+          <div class="relative">
+            <input id="login-pass" type="password" required placeholder="Sua senha" class="w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2.5 text-sm text-white placeholder-slate-400 outline-none" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-[#f97316] text-xs cursor-pointer">👁</button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+          <input id="login-remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded" />
+          <span>Lembrar sessão neste dispositivo</span>
+        </label>
+
+        <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-2.5 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
+          Acessar o OptimosStore
+        </button>
+
+        <div class="text-center space-y-1 pt-1 text-xs">
+          <div>
+            <button type="button" onclick="openModal('Recuperar Senha', 'Use seu usuário ou e-mail cadastrado para redefinir o acesso.')" class="text-[#f97316] hover:underline cursor-pointer">
+              Esqueceu a senha?
+            </button>
+          </div>
+          <div class="text-slate-400">
+            Você não tem conta?
+            <button type="button" onclick="enterApp('Visitante')" class="text-[#f97316] font-semibold hover:underline cursor-pointer">
+              Crie uma aqui
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="max-w-[390px] mx-auto mt-3 text-center">
+      <button type="button" onclick="enterApp('Peixinho1533')" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+        Entrar direto na pesquisadora como Peixinho1533
+      </button>
+    </div>
+  </section>
+
+  <!-- MENU LATERAL -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/70"></div>
+  <aside id="side-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] card-surface border-r border-slate-800 transform -translate-x-full transition-transform duration-200 flex flex-col justify-between p-4">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="leading-tight">
+          <div class="font-bold text-sm text-white">OptimosStore</div>
+          <div class="text-[10px] text-slate-400">Operada por Fishtech</div>
+        </div>
+        <button type="button" onclick="toggleDrawer(false)" class="text-slate-400 hover:text-white text-base px-2 cursor-pointer">✕</button>
+      </div>
+
+      <nav class="mt-3 space-y-1 text-xs font-medium">
+        <button type="button" onclick="switchPanel('search')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
+          <span class="text-[#f97316]">🔍</span>
           <span>Início / Buscador IA</span>
         </button>
-
-        <button type="button" onclick="selectDrawerSection('login')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="text-[#f97316] text-sm">🔑</span>
-          <span>Entrar na Conta</span>
-        </button>
-
-        <button type="button" onclick="selectDrawerSection('list')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="flex items-center gap-3">
-            <span class="text-[#f97316] text-sm">🛍️</span>
-            <span>Minha Lista de Preços</span>
-          </span>
+        <button type="button" onclick="switchPanel('list')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
+          <span class="flex items-center gap-3"><span class="text-[#f97316]">🛍</span><span>Minha Lista de Preços</span></span>
           <span id="drawer-list-count" class="bg-[#f97316] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
         </button>
-
-        <button type="button" onclick="selectDrawerSection('alerts')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="flex items-center gap-3">
-            <span class="text-[#f97316] text-sm">🔔</span>
-            <span>Meus Alertas de Oferta</span>
-          </span>
-          <span id="drawer-alerts-count" class="bg-[#1e293b] text-slate-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        <button type="button" onclick="switchPanel('alerts')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
+          <span class="flex items-center gap-3"><span class="text-[#f97316]">🔔</span><span>Meus Alertas de Promoção</span></span>
+          <span id="drawer-alerts-count" class="bg-slate-800 text-slate-200 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
-
-        <button type="button" onclick="selectDrawerSection('profile')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="text-[#f97316] text-sm">👤</span>
+        <button type="button" onclick="switchPanel('profile')" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-[#162035] text-slate-200 text-left cursor-pointer">
+          <span class="text-[#f97316]">👤</span>
           <span>Meu Perfil</span>
-        </button>
-
-        <button type="button" onclick="selectDrawerSection('settings')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-[#162238] text-slate-200 transition cursor-pointer text-left">
-          <span class="text-[#f97316] text-sm">⚙️</span>
-          <span>Configurações</span>
         </button>
       </nav>
     </div>
 
-    <div class="p-4 border-t border-slate-800/90 space-y-3">
-      <button type="button" onclick="toggleDrawer(false); openRegisterModal();" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
-        Criar Conta
-      </button>
-      <button type="button" onclick="handleLogout()" class="w-full bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-semibold text-xs py-2.5 rounded-xl transition cursor-pointer">
-        Sair da Conta
-      </button>
-
-      <div class="bg-[#111a2e] border border-slate-800/90 rounded-xl p-3 text-[11px] space-y-1.5 leading-relaxed">
-        <div class="font-bold text-[#fb923c]">ℹ️ Informações do App</div>
-        <p class="text-slate-300 text-muted-adaptive">
-          OptimosStore (Fishtech) compara ofertas, exibe ficha técnica completa e salva dados em bloco separado após criar conta.
-        </p>
-        <div class="text-[10px] text-slate-400 text-muted-adaptive pt-1 border-t border-slate-800/80">
-          © 2026 Fishtech • OptimosStore
-        </div>
-      </div>
-    </div>
+    <button type="button" onclick="logoutToLogin()" class="w-full bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">
+      Sair da Conta
+    </button>
   </aside>
-  <!-- LOGIN -->
-  <section id="login-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-3 pb-16">
-    <div class="min-h-[88vh] flex flex-col items-center justify-center">
-      <div class="surface-card w-full max-w-[390px] bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-6 shadow-2xl">
-        <div class="flex flex-col items-center text-center mb-5">
-          <div data-bag-slot class="w-11 h-11 rounded-xl bg-[#f97316] flex items-center justify-center text-white shadow-md shadow-orange-500/20 mb-2.5"></div>
-          <h1 class="text-2xl font-black tracking-wide text-[#f97316]">OPTIMOSTORE</h1>
-          <p class="text-xs text-slate-400 text-muted-adaptive mt-0.5">Bem-vindo ao OptimosStore</p>
-        </div>
-
-        <form onsubmit="handleLogin(event)" class="space-y-3.5">
-          <div>
-            <label for="user" class="block text-xs font-semibold mb-1">Usuário ou E-mail</label>
-            <input id="user" type="text" required placeholder="Digite seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2 text-sm placeholder-slate-500 outline-none transition" />
-          </div>
-
-          <div>
-            <label for="pass" class="block text-xs font-semibold mb-1">Senha</label>
-            <div class="relative">
-              <input id="pass" type="password" required placeholder="Digite sua senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg pl-3.5 pr-10 py-2 text-sm placeholder-slate-500 outline-none transition" />
-              <button type="button" onclick="togglePassword()" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#f97316] text-xs cursor-pointer">👁️</button>
-            </div>
-          </div>
-
-          <label class="inline-flex items-center gap-2 text-xs text-slate-400 text-muted-adaptive cursor-pointer select-none">
-            <input id="remember" type="checkbox" checked class="w-3.5 h-3.5 accent-[#f97316] rounded cursor-pointer" />
-            <span>Lembrar sessão neste dispositivo</span>
-          </label>
-
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-sm py-2.5 rounded-lg shadow-lg shadow-orange-500/20 transition cursor-pointer">
-            Acessar o OptimosStore
-          </button>
-
-          <button type="button" onclick="openRegisterModal()" class="w-full bg-[#162035] hover:bg-[#1f2e4b] border border-[#f97316]/60 text-[#fb923c] font-bold text-xs py-2 rounded-lg transition cursor-pointer">
-            Criar Conta
-          </button>
-
-          <div class="text-center space-y-1 pt-0.5 text-xs">
-            <div>
-              <button type="button" onclick="openForgotModal()" class="text-[#f97316] hover:underline cursor-pointer">
-                Esqueceu a senha?
-              </button>
-            </div>
-            <div>
-              <button type="button" onclick="enterSiteDirectly()" class="text-slate-300 hover:text-white underline cursor-pointer">
-                Ir para a tela do site
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div id="login-app-info-slot" class="pt-12"></div>
-  </section>
-
-  <!-- TELA PRINCIPAL -->
-  <main id="app-home-view" class="relative z-10 min-h-screen max-w-5xl mx-auto px-4 pt-3 pb-16">
-    <div id="search-hero" class="min-h-[82vh] flex flex-col items-center justify-center text-center pb-12 transition-all">
-      <div id="visitor-save-notice" class="mb-4 max-w-xl w-full bg-amber-950/60 border border-amber-500/40 text-amber-200 text-xs rounded-xl px-4 py-2.5">
-        Se você não criar uma conta, não vai salvar as coisas que você fizer no site.
-      </div>
-
-      <div class="hero-brand-wrap select-none">
-        <span class="hero-brand-banner">OPTIMOSTORE • OFERTAS</span>
-        <h1 class="hero-brand-title text-4xl sm:text-5xl font-black tracking-tight">
-          <span class="text-[#f97316]">Optimos</span><span class="text-white">Store</span>
-        </h1>
-      </div>
-
-      <form onsubmit="handleSearchSubmit(event)" class="w-full max-w-xl flex items-center surface-card bg-[#0f172a]/95 border border-[#f97316]/60 focus-within:border-[#f97316] rounded-xl overflow-hidden shadow-2xl">
-        <input id="search-input" type="text" oninput="toggleClearBtn()" placeholder="Pesquise no OptimosStore (ex: remédio pressão, arroz, fone)..." class="input-field flex-1 bg-transparent px-4 py-3.5 text-sm placeholder-slate-400 outline-none" />
-        <button id="btn-clear-search" type="button" onclick="clearSearch()" aria-label="Limpar busca" class="hidden text-slate-400 hover:text-white px-2.5 py-2 text-sm cursor-pointer">✕</button>
-        <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-slate-200 hover:text-white px-4 py-3.5 text-sm transition cursor-pointer border-l border-slate-700/80">
-          🔍
-        </button>
-      </form>
-    </div>
-
-    <!-- BARRA DE CONTROLE, REGULADOR DE PREÇO E IA CONECTADA -->
-    <div id="search-toolbar" class="hidden surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-4 mt-4 shadow-xl space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-300 text-muted-adaptive">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2 h-2 rounded-full bg-[#f97316] shrink-0"></span>
-          <span id="ai-status-text" class="truncate">Análise OptimosStore + IA conectada para: "..."</span>
-        </div>
-        <span id="web-mode-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-500/30 shrink-0">
-          Modo Local (API Web não configurada)
-        </span>
-      </div>
-
-      <!-- REGULADOR DO PREÇO QUE A PESSOA QUER PAGAR -->
-      <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 space-y-2">
-        <div class="flex items-center justify-between text-xs">
-          <label for="max-price-slider" class="font-bold text-white">Regule o preço máximo que você quer pagar:</label>
-          <span id="max-price-label" class="font-black text-[#fb923c] text-sm">R$ 500,00</span>
-        </div>
-        <input id="max-price-slider" type="range" min="10" max="3500" step="5" value="500" oninput="onPriceSliderChange(this.value)" class="w-full accent-[#f97316] cursor-pointer" />
-        <div class="flex justify-between text-[10px] text-slate-400">
-          <span>R$ 10</span>
-          <span id="filtered-offers-count">Ofertas dentro do preço: 0</span>
-          <span>R$ 3.500</span>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button type="button" onclick="selectDrawerSection('list')" class="bg-[#162035] hover:bg-[#1f2d4a] border border-slate-700/90 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
-          <span>🛍️</span>
-          <span>Minha Lista</span>
-          <span id="toolbar-list-badge" class="bg-[#f97316] text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
-        </button>
-
-        <button type="button" onclick="resetSearchView()" class="bg-[#162035] hover:bg-[#1f2d4a] border border-slate-700/90 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-          <span>Nova Busca</span>
-          <span class="text-slate-400">✕</span>
-        </button>
-      </div>
-    </div>
-    <div id="product-detail-container" class="hidden space-y-4 mt-4"></div>
-
-    <div id="section-list" class="hidden surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 mt-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="text-sm font-bold text-[#fb923c]">🛍️ Minha Lista de Preços</h2>
-        <button type="button" onclick="selectDrawerSection('search')" class="text-xs text-slate-400 hover:text-[#f97316] cursor-pointer">Voltar à busca</button>
-      </div>
-      <div id="saved-list-items" class="space-y-2.5 text-xs"></div>
-    </div>
-
-    <div id="section-alerts" class="hidden surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 mt-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="text-sm font-bold text-[#fb923c]">🔔 Meus Alertas de Oferta</h2>
-        <button type="button" onclick="selectDrawerSection('search')" class="text-xs text-slate-400 hover:text-[#f97316] cursor-pointer">Voltar à busca</button>
-      </div>
-      <form onsubmit="addPriceAlert(event)" class="flex flex-col sm:flex-row gap-2 text-xs">
-        <input id="alert-product-input" type="text" required placeholder="Produto para monitorar" class="input-field flex-1 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        <input id="alert-target-input" type="text" required placeholder="Preço alvo (ex: R$ 25,00)" class="input-field sm:w-44 bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-[#f97316]" />
-        <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold px-4 py-2 rounded-lg cursor-pointer">Criar alerta</button>
-      </form>
-      <div id="alerts-list-items" class="space-y-2 text-xs"></div>
-    </div>
-
-    <div id="section-profile" class="hidden surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 mt-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="text-sm font-bold text-[#fb923c]">👤 Meu Perfil</h2>
-        <button type="button" onclick="openSettingsModal('1')" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">Editar em Configurações</button>
-      </div>
-      <div id="profile-summary-card" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-    </div>
-
-    <div id="home-app-info-slot" class="pt-12"></div>
-  </main>
-
-  <!-- INFORMAÇÕES DO APP -->
-  <template id="app-info-template">
-    <section class="pt-4 space-y-5">
+  <!-- BLOCO COMPARTILHADO: INFORMAÇÕES DO APP & RODAPÉ -->
+  <template id="app-footer-template">
+    <section class="pt-10 pb-6 space-y-5">
       <div class="text-center space-y-1">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center justify-center gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center justify-center gap-2">
           <span>🚀</span>
-          <span>Informações do App & Guia Completo</span>
+          <span>Informações do App &amp; Guia Completo</span>
         </h2>
-        <p class="text-xs text-slate-400 text-muted-adaptive">
-          Tudo o que você precisa saber sobre a plataforma OptimosStore
-        </p>
+        <p class="text-xs text-slate-400">Tudo o que você precisa saber sobre a plataforma OptimosStore</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
-          <h3 class="font-bold text-[#fb923c]">💡 Comparação OptimosStore</h3>
-          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Compare ofertas, ajuste o preço máximo no controle deslizante e abra o link direto do site/loja para conferir detalhes.
-          </p>
+        <div class="card-surface rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#fb923c]">💡 O que é o OptimosStore?</h3>
+          <p class="text-slate-300 leading-relaxed">Pesquisadora inteligente, comparação de preços (barato, custo-benefício e mais caro), regulador de preço e fichas técnicas operada pela Fishtech.</p>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
+        <div class="card-surface rounded-2xl p-5 space-y-2">
           <h3 class="font-bold text-[#fb923c]">🔒 Segurança e Privacidade Total</h3>
-          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Se você não criar uma conta, não vai salvar as coisas que você fizer no site. Com conta criada, os dados ficam salvos em bloco separado no <strong class="text-white">LocalStorage</strong>.
-          </p>
+          <p class="text-slate-300 leading-relaxed">Listas, alertas de promoção e preferências ficam salvos localmente no seu navegador via LocalStorage.</p>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
-          <h3 class="font-bold text-[#fb923c]">📊 Provas & Ficha Técnica</h3>
-          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Cada busca exibe nota média, avaliações verificadas, pontos fortes, avisos importantes e ficha técnica completa do item.
-          </p>
+        <div class="card-surface rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#fb923c]">📊 Comparação Inteligente</h3>
+          <p class="text-slate-300 leading-relaxed">• <strong>Mais Barato:</strong> menor valor encontrado.<br />• <strong>Custo-Benefício:</strong> equilíbrio entre preço e qualidade.<br />• <strong>Mais Caro:</strong> versão premium ou embalagem maior.</p>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
-          <h3 class="font-bold text-[#fb923c]">🤖 Assistente IA Conectado à Web</h3>
-          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Configure <code class="text-orange-300">GEMINI_WEB_ENDPOINT</code> no código para conectar sua API/busca na internet em tempo real.
-          </p>
+        <div class="card-surface rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#fb923c]">✨ IA Estilo Gemini</h3>
+          <p class="text-slate-300 leading-relaxed">Tire dúvidas técnicas, compare opções, analise fotos de produtos e pergunte se vale a pena comprar agora.</p>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2">
-          <h3 class="font-bold text-[#fb923c]">🏆 Alertas e Economia</h3>
-          <p class="text-slate-300 text-muted-adaptive leading-relaxed">
-            Defina seu preço alvo, acompanhe ofertas dentro do seu orçamento e monte sua lista de compras.
-          </p>
+        <div class="card-surface rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-[#fb923c]">🔔 Alertas de Promoção</h3>
+          <p class="text-slate-300 leading-relaxed">Cadastre o produto que quiser e o preço desejado para receber aviso assim que aparecer promoção.</p>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-2.5">
+        <div class="card-surface rounded-2xl p-5 space-y-2">
           <h3 class="font-bold text-[#fb923c]">🔗 Links Rápidos e Termos</h3>
-          <div class="space-y-2">
-            <a href="https://fischertech86.github.io/" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200">
-              🌐 Abrir Site Oficial (GitHub Pages) ↗
-            </a>
-            <button type="button" onclick="openInfoModal('Termos de Serviço', 'Plataforma OptimosStore operada pela Fishtech com comparação de preços, ficha técnica e regulador de preço.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
-              📄 Termos de Serviço
-            </button>
-            <button type="button" onclick="openInfoModal('Política de Privacidade', 'Se você não criar uma conta, não vai salvar as coisas que você fizer no site. Ao criar conta, os dados ficam em bloco separado no navegador.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-xl px-3.5 py-2 text-left font-medium text-slate-200 cursor-pointer">
-              🔒 Política de Privacidade
-            </button>
+          <div class="space-y-1.5">
+            <button type="button" onclick="openModal('Termos de Serviço', 'OptimosStore • Operada por Fishtech. Preços e fichas técnicas exibidos para comparação e orientação.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-lg px-3 py-2 text-left text-slate-200 cursor-pointer">📄 Termos de Serviço</button>
+            <button type="button" onclick="openModal('Política de Privacidade', 'Seus alertas e listas ficam salvos no seu dispositivo.')" class="w-full bg-[#121b2e] hover:bg-[#192640] border border-slate-800 rounded-lg px-3 py-2 text-left text-slate-200 cursor-pointer">🔒 Política de Privacidade</button>
           </div>
         </div>
       </div>
 
-      <footer class="text-center text-[11px] text-slate-400 text-muted-adaptive pt-4">
-        © 2026 Fishtech. Todos os direitos reservados. OptimosStore.
+      <footer class="text-center text-[11px] text-slate-500 pt-3">
+        © 2026 Fishtech. Todos os direitos reservados. OptimosStore é uma marca registrada.
       </footer>
     </section>
   </template>
-  <!-- MODAL CONFIGURAÇÕES -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
-    <div class="surface-card w-full max-w-2xl bg-[#0b1324] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl my-auto">
-      <div class="bg-[#e67e22] px-5 py-4 flex items-center justify-between gap-3 text-white">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">⚙️</div>
-          <div class="leading-tight">
-            <h2 class="font-extrabold text-sm sm:text-base">Configurações da Conta & Preferências</h2>
-            <p class="text-[11px] text-orange-100">OptimosStore • Central de Controle Fishtech</p>
+
+  <div id="login-footer-slot" class="relative z-10 max-w-5xl mx-auto px-4"></div>
+  <!-- PESQUISADORA OPTIMOSSTORE (4) -->
+  <main id="app-view" class="hidden relative z-10 max-w-5xl mx-auto px-4 pt-3 pb-10">
+    <div id="search-hero" class="min-h-[68vh] flex flex-col items-center justify-center text-center py-6">
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight mb-5 select-none">
+        <span class="text-[#f97316]">Optimos</span><span class="text-white">Store</span>
+      </h1>
+
+      <!-- BARRA DE PESQUISA + BOTÃO DE CÂMERA / TIRAR FOTO DO LADO -->
+      <div class="w-full max-w-xl flex items-center gap-2">
+        <form onsubmit="handleSearch(event)" class="flex-1 flex items-center card-surface border border-[#f97316]/70 focus-within:border-[#f97316] rounded-xl overflow-hidden shadow-2xl">
+          <input id="search-input" type="text" placeholder="Pesquisar qualquer produto, remédio, eletrônico..." class="flex-1 bg-transparent px-4 py-3.5 text-sm text-white placeholder-slate-400 outline-none" />
+          <button type="submit" aria-label="Buscar" class="bg-[#1e293b] hover:bg-[#e67e22] text-white px-4 py-3.5 text-sm transition cursor-pointer">
+            🔍
+          </button>
+        </form>
+
+        <!-- FOTO DE CÂMERA / TIRAR FOTO PARA COLOCAR -->
+        <label for="camera-photo-input" title="Tirar foto ou enviar foto do produto" class="card-surface hover:border-[#f97316] w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center text-xl text-[#fb923c] cursor-pointer shadow-xl shrink-0">
+          📷
+        </label>
+        <input id="camera-photo-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" class="hidden" />
+      </div>
+
+      <!-- PRÉVIA DA FOTO ENVIADA / TIRADA -->
+      <div id="photo-preview-box" class="hidden mt-3 w-full max-w-xl card-surface rounded-xl p-3 flex items-center justify-between gap-3 text-left text-xs">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="photo-preview-img" src="" alt="Foto do produto" class="w-12 h-12 rounded-lg object-cover border border-slate-700 shrink-0" />
+          <div class="truncate">
+            <div id="photo-preview-name" class="font-bold text-white truncate">Foto anexada</div>
+            <div class="text-slate-400">Pronta para analisar na IA estilo Gemini</div>
           </div>
         </div>
-        <button type="button" onclick="closeSettingsModal()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-semibold leading-tight text-center cursor-pointer">
-          <div>Fechar</div>
-          <div>✕</div>
+        <button type="button" onclick="clearPhoto()" class="text-red-400 hover:underline shrink-0 cursor-pointer">Remover</button>
+      </div>
+    </div>
+
+    <!-- CONTROLE DE PREÇO E ATALHOS -->
+    <div id="results-controls" class="hidden card-surface rounded-2xl p-4 mb-4 space-y-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="search-status-text" class="font-semibold text-[#fb923c]">Resultados para: ""</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchPanel('list')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+            Minha Lista (<span id="btn-list-count">0</span>)
+          </button>
+          <button type="button" onclick="switchPanel('alerts')" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+            Alertas (<span id="btn-alerts-count">0</span>)
+          </button>
+          <button type="button" onclick="goHome()" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
+            Nova Busca ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- REGULADOR DO PREÇO QUE A PESSOA QUER -->
+      <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="price-slider" class="font-bold text-white">Regule o preço máximo que você quer pagar:</label>
+          <span id="price-slider-value" class="font-black text-[#fb923c] text-sm">R$ 500,00</span>
+        </div>
+        <input id="price-slider" type="range" min="10" max="3000" step="5" value="500" oninput="updatePriceFilter(this.value)" class="w-full accent-[#f97316] cursor-pointer" />
+        <div class="flex justify-between text-[10px] text-slate-400">
+          <span>R$ 10</span>
+          <span id="price-match-info">Mostrando opções dentro do seu limite</span>
+          <span>R$ 3.000</span>
+        </div>
+      </div>
+    </div>
+    <!-- FICHA TÉCNICA + OPÇÕES (BARATO, CUSTO-BENEFÍCIO, MAIS CARO) -->
+    <div id="product-results" class="hidden space-y-4"></div>
+
+    <!-- ALERTA DE PROMOÇÃO QUANDO A PESSOA COLOCA O PRODUTO QUE QUISER -->
+    <section id="promo-alert-box" class="hidden card-surface rounded-2xl p-5 mt-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 class="text-sm font-bold text-[#fb923c]">🔔 Alerta de Promoção — Coloque o Produto que Quiser</h2>
+        <span id="promo-status-pill" class="text-[11px] bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 px-2.5 py-0.5 rounded-full">Ativo</span>
+      </div>
+      <p class="text-xs text-slate-300">Digite qualquer produto e o preço alvo. Assim que aparecer oferta igual ou menor ao valor escolhido, o alerta aparece aqui na hora.</p>
+      <form onsubmit="createPromoAlert(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <input id="promo-product-input" type="text" required placeholder="Ex: Dipirona, Fone JBL, Arroz 5kg" class="bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-lg px-3 py-2 text-white outline-none" />
+        <input id="promo-target-input" type="number" step="0.01" min="1" required placeholder="Preço alvo (ex: 25.00)" class="bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-lg px-3 py-2 text-white outline-none" />
+        <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 px-4 rounded-lg cursor-pointer">
+          Ativar Alerta de Promoção
+        </button>
+      </form>
+      <div id="promo-triggered-banner" class="hidden bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 rounded-xl p-3.5 text-xs font-semibold"></div>
+      <div id="promo-alerts-list" class="space-y-2 text-xs"></div>
+    </section>
+    <!-- IA SEMELHANTE AO GEMINI -->
+    <section id="gemini-ai-box" class="card-surface rounded-2xl p-5 mt-5 space-y-4 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f97316] to-amber-500 flex items-center justify-center text-white font-black text-base shadow">✦</div>
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Assistente OptimosStore IA (Estilo Gemini)</h2>
+          <p class="text-xs text-slate-400">Pergunte sobre ficha técnica, comparativo de preços, foto do produto ou se vale a pena comprar</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button type="button" onclick="quickAsk('Qual a melhor opção entre barato, custo-benefício e mais caro?')" class="bg-[#121b2e] hover:bg-[#192640] border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 cursor-pointer">
+          Comparar barato x custo-benefício
+        </button>
+        <button type="button" onclick="quickAsk('Vale a pena comprar agora ou esperar promoção?')" class="bg-[#121b2e] hover:bg-[#192640] border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 cursor-pointer">
+          Vale a pena comprar agora?
         </button>
       </div>
 
-      <div class="flex items-center gap-2 px-4 pt-3.5 pb-2 border-b border-slate-800/90 overflow-x-auto text-xs font-bold">
-        <button type="button" data-tab="1" onclick="switchSettingsTab('1')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">1. Dados Pessoais</button>
-        <button type="button" data-tab="2" onclick="switchSettingsTab('2')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">2. Segurança & Acesso</button>
-        <button type="button" data-tab="3" onclick="switchSettingsTab('3')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">3. Preferências</button>
-        <button type="button" data-tab="4" onclick="switchSettingsTab('4')" class="cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition">4. Notificações</button>
-      </div>
+      <form onsubmit="handleGeminiChat(event)" class="flex gap-2">
+        <input id="gemini-prompt" type="text" placeholder="Converse com a IA estilo Gemini sobre o produto..." class="flex-1 bg-[#162035] border border-slate-700 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none" />
+        <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+          Enviar
+        </button>
+      </form>
 
-      <div class="p-5 space-y-4 max-h-[62vh] overflow-y-auto text-xs">
-        <div id="cfg-tab-1" class="cfg-panel space-y-4">
-          <div>
-            <label for="cfg-fullname" class="block font-semibold mb-1.5">Nome de Exibição</label>
-            <input id="cfg-fullname" type="text" placeholder="Seu nome de exibição" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-          <div>
-            <label for="cfg-username" class="block font-semibold mb-1.5">Nome de Usuário</label>
-            <input id="cfg-username" type="text" oninput="checkUsernameAvailability()" placeholder="Escolha um nome de usuário" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-            <p id="username-status" class="text-[11px] text-emerald-400 mt-1">Digite um nome de usuário para verificar disponibilidade.</p>
-          </div>
-          <div>
-            <label for="cfg-email" class="block font-semibold mb-1.5">E-mail Principal</label>
-            <input id="cfg-email" type="email" placeholder="seuemail@exemplo.com" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-          <div>
-            <label for="cfg-phone" class="block font-semibold mb-1.5">Telefone / WhatsApp</label>
-            <input id="cfg-phone" type="tel" placeholder="(00) 00000-0000" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-          <div>
-            <label for="cfg-birthdate" class="block font-semibold mb-1.5">Data de Nascimento</label>
-            <input id="cfg-birthdate" type="date" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-        </div>
-
-        <div id="cfg-tab-2" class="cfg-panel hidden space-y-4">
-          <div>
-            <label for="cfg-new-pass" class="block font-semibold mb-1.5">Redefinir Senha</label>
-            <input id="cfg-new-pass" type="password" oninput="updatePassStrength()" placeholder="Digite uma nova senha" class="input-field w-full bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-lg px-3.5 py-2.5 text-sm outline-none" />
-            <div class="mt-1.5 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400">Força da senha:</span>
-              <span id="pass-strength-label" class="font-bold text-slate-400">—</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div id="pass-strength-bar" class="h-full w-0 bg-red-500 transition-all"></div>
-            </div>
-          </div>
-          <div>
-            <span class="block font-semibold mb-1.5">Login Social Vinculado</span>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="toggleProvider('Google')" id="prov-Google" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Google</button>
-              <button type="button" onclick="toggleProvider('Apple')" id="prov-Apple" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Apple</button>
-              <button type="button" onclick="toggleProvider('Microsoft')" id="prov-Microsoft" class="bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer">Microsoft</button>
-            </div>
-          </div>
-          <div class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-xl px-3.5 py-3">
-            <div>
-              <div class="font-semibold">Autenticação em Dois Fatores (2FA)</div>
-              <div class="text-[11px] text-slate-400">Proteção adicional no acesso à conta</div>
-            </div>
-            <select id="cfg-2fa" class="input-field bg-[#0d1424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs">
-              <option value="off">Desativado</option>
-              <option value="app">App Autenticador</option>
-              <option value="sms">SMS / Código</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="cfg-tab-3" class="cfg-panel hidden space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="cfg-theme" class="block font-semibold mb-1.5">Aparência</label>
-              <select id="cfg-theme" onchange="applyTheme(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-                <option value="dark">Modo Escuro</option>
-                <option value="light">Modo Claro</option>
-              </select>
-            </div>
-            <div>
-              <label for="cfg-font" class="block font-semibold mb-1.5">Tamanho da Fonte</label>
-              <select id="cfg-font" onchange="applyFontSize(this.value)" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-                <option value="14px">Pequena</option>
-                <option value="16px" selected>Padrão</option>
-                <option value="18px">Grande</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="cfg-goal" class="block font-semibold mb-1.5">Foco no OptimosStore</label>
-            <select id="cfg-goal" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5">
-              <option value="Economizar no mercado">Economizar no mercado</option>
-              <option value="Comparar preços e ofertas">Comparar preços e ofertas</option>
-              <option value="Monitorar quedas de preço">Monitorar quedas de preço</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="cfg-tab-4" class="cfg-panel hidden space-y-4">
-          <div>
-            <label for="cfg-reminder-time" class="block font-semibold mb-1.5">Horário de Lembrete de Ofertas</label>
-            <input id="cfg-reminder-time" type="time" value="19:00" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2.5" />
-          </div>
-          <div>
-            <span class="block font-semibold mb-1.5">Dias da Semana</span>
-            <div id="days-group" class="flex flex-wrap gap-1.5">
-              <button type="button" data-day="Seg" onclick="toggleDay('Seg')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Seg</button>
-              <button type="button" data-day="Ter" onclick="toggleDay('Ter')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Ter</button>
-              <button type="button" data-day="Qua" onclick="toggleDay('Qua')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qua</button>
-              <button type="button" data-day="Qui" onclick="toggleDay('Qui')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Qui</button>
-              <button type="button" data-day="Sex" onclick="toggleDay('Sex')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sex</button>
-              <button type="button" data-day="Sáb" onclick="toggleDay('Sáb')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Sáb</button>
-              <button type="button" data-day="Dom" onclick="toggleDay('Dom')" class="day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer">Dom</button>
-            </div>
-          </div>
-          <div class="space-y-2">
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Alertas por E-mail</span>
-              <input id="ch-email" type="checkbox" checked class="accent-[#f97316]" />
-            </label>
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Notificações Push</span>
-              <input id="ch-push" type="checkbox" checked class="accent-[#f97316]" />
-            </label>
-            <label class="flex items-center justify-between bg-[#162035]/80 border border-slate-800 rounded-lg px-3.5 py-2.5 cursor-pointer">
-              <span>Avisos no WhatsApp</span>
-              <input id="ch-whatsapp" type="checkbox" class="accent-[#f97316]" />
-            </label>
-          </div>
+      <div id="gemini-messages" class="space-y-2.5 text-xs max-h-72 overflow-y-auto">
+        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 text-slate-200 leading-relaxed">
+          <strong class="text-[#fb923c]">Gemini • OptimosStore:</strong> Olá! Pesquise um produto, envie ou tire uma foto no botão 📷 ou me faça qualquer pergunta para analisar preço, ficha técnica e promoções.
         </div>
       </div>
+    </section>
 
-      <div class="border-t border-slate-800/90 px-5 py-4 space-y-3">
-        <div class="text-center text-xs font-semibold text-emerald-400">
-          ● Bloco de dados isolado por conta
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" onclick="discardSettingsChanges()" class="bg-[#162035] hover:bg-[#1f2c47] border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition cursor-pointer">
-            Descartar Alterações
-          </button>
-          <button type="button" onclick="saveAllSettings()" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs sm:text-sm py-2.5 rounded-xl shadow-lg transition cursor-pointer">
-            Salvar Alterações
-          </button>
-        </div>
+    <!-- LISTA SALVA -->
+    <section id="panel-list" class="hidden card-surface rounded-2xl p-5 mt-5 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 class="text-sm font-bold text-[#fb923c]">🛍 Minha Lista de Preços</h2>
+        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-400 hover:text-white cursor-pointer">Voltar à busca</button>
       </div>
-    </div>
-  </div>
+      <div id="saved-list-container" class="space-y-2 text-xs"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="panel-profile" class="hidden card-surface rounded-2xl p-5 mt-5 space-y-2 text-xs shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 class="text-sm font-bold text-[#fb923c]">👤 Meu Perfil</h2>
+        <button type="button" onclick="switchPanel('search')" class="text-xs text-slate-400 hover:text-white cursor-pointer">Voltar à busca</button>
+      </div>
+      <p class="text-slate-300"><strong>Usuário ativo:</strong> <span id="profile-username">Visitante</span></p>
+      <p class="text-slate-300"><strong>Plataforma:</strong> OptimosStore • Operada por Fishtech</p>
+    </section>
+
+    <div id="app-footer-slot"></div>
+  </main>
 
   <!-- MODAL GENÉRICO -->
-  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="surface-card w-full max-w-md bg-[#0d1424] border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <h3 id="modal-title" class="font-bold text-sm">Informação</h3>
-        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-[#f97316] cursor-pointer">✕</button>
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 id="modal-title" class="font-bold text-sm text-white">Aviso</h3>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
-      <div id="modal-body" class="text-xs text-slate-300 text-muted-adaptive leading-relaxed"></div>
+      <p id="modal-body" class="text-xs text-slate-300 leading-relaxed"></p>
+      <button type="button" onclick="closeModal()" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs py-2 rounded-lg cursor-pointer">Fechar</button>
     </div>
   </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0f172a] border border-[#f97316] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl"></div>
-
   <script>
-    // Opcional: informe aqui a URL do seu backend/proxy conectado à internet
-    const GEMINI_WEB_ENDPOINT = '';
-
-    const ACCOUNT_BLOCK_KEY = 'optimos_account_block_v1';
-    const DATA_BLOCK_KEY = 'optimos_data_block_v1';
-
-    let selectedDays = ['Seg', 'Qua', 'Sex'];
-    let linkedProviders = [];
-    let toastTimer = null;
-    let savedList = [];
-    let priceAlerts = [];
-    let currentSearchedTerm = '';
-    let currentOffersData = [];
-    let maxDesiredPrice = 500;
-
-    const MARKET_PHOTOS = [
-      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1567306226416-28f0ebdc88ce?auto=format&fit=crop&w=600&q=80'
-
-'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=600&q
+    const STORAGE_KEY = 'optimos_store_v2_state';
+    const MOSAIC_IMAGES = [
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=75',
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=75',
+      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=500&q=75',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=500&q=75',
+      'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=500&q=75',
+      'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=500&q=75'
     ];
-    function buildProductProfile(term) {
-      const lower = term.toLowerCase();
-      const isPressureOrMed = lower.includes('pressão') || lower.includes('pressao') || lower.includes('remédio') || lower.includes('remedio') || lower.includes('dor') || lower.includes('farmácia') || lower.includes('farmacia');
 
-      if (isPressureOrMed) {
-        return {
-          badge: 'OPTIMOSTORE • SAÚDE & FARMÁCIA',
-          title: `${term} — Ficha Técnica, Provas & Ofertas`,
-          rating: '4,8 / 5,0',
-          reviewsCount: '1.420 avaliações verificadas',
-          priceHistory: 'Mínima 40d: R$ 24,89 • Média 40d: R$ 31,40 • Máxima 40d: R$ 36,90',
-          siteUrl: 'https://fischertech86.github.io/',
-          proofs: [
-            'Alto índice de aprovação entre usuários com acompanhamento regular.',
-            'Apresentação e composição conferidas conforme rotulagem oficial.',
-            'Comparação direta de preço evita pagar acima da média entre farmácias.'
-          ],
-          pros: ['Fácil comparação entre ofertas', 'Ficha técnica organizada', 'Aviso claro de atenção à pressão arterial'],
-          cons: ['Uso e dose exigem orientação médica ou farmacêutica', 'Disponibilidade varia por loja e região'],
-          warning: 'AVISO IMPORTANTE (PRESSÃO ARTERIAL / MEDICAMENTOS): Se você tem pressão alta ou usa remédio para pressão, consulte sempre um médico ou farmacêutico antes de iniciar, trocar ou misturar qualquer medicamento. Nunca interrompa tratamento de pressão por conta própria.',
-          specs: [
-            { label: 'ITEM PESQUISADO', value: term },
-            { label: 'ATENÇÃO À PRESSÃO ARTERIAL', value: 'Verifique contraindicações e interação com anti-hipertensivos na bula/médico' },
-            { label: 'APRESENTAÇÃO', value: 'Conforme embalagem / bula oficial' },
-            { label: 'CONSERVAÇÃO', value: 'Manter em local seco, fresco e fora do alcance de crianças' }
-          ],
-          offers: [
-            { store: 'Farmácia Parceira A', url: 'https://fischertech86.github.io/', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Entrega rápida • Verificada', priceNum: 24.89, priceText: 'R$ 24,89', highlight: true },
-            { store: 'Farmácia Parceira B', url: 'https://fischertech86.github.io/', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'À vista no PIX • Retirada', priceNum: 32.50, priceText: 'R$ 32,50', highlight: false },
-            { store: 'Farmácia Parceira C', url: 'https://fischertech86.github.io/', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Embalagem padrão', priceNum: 34.90, priceText: 'R$ 34,90', highlight: false }
-          ]
-        };
+    let state = {
+      user: 'Visitante',
+      savedList: [],
+      promoAlerts: [],
+      maxPrice: 500,
+      uploadedPhotoName: ''
+    };
+
+    let currentProductData = null;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw) state = { ...state, ...raw };
+      } catch (_) {}
+      renderCounts();
+      renderPromoAlertsList();
+      renderSavedList();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderCounts();
+    }
+
+    function formatBRL(val) {
+      return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderMosaicAndFooters() {
+      const mosaic = document.getElementById('mosaic-bg');
+      if (mosaic) {
+        mosaic.innerHTML = Array.from({ length: 18 }, (_, i) => {
+          const src = MOSAIC_IMAGES[i % MOSAIC_IMAGES.length];
+          return `<div class="mosaic-tile"><img src="${src}" alt="" loading="lazy" /></div>`;
+        }).join('');
       }
+      const tpl = document.getElementById('app-footer-template');
+      if (tpl) {
+        ['login-footer-slot', 'app-footer-slot'].forEach(id => {
+          const slot = document.getElementById(id);
+          if (slot) {
+            slot.innerHTML = '';
+            slot.appendChild(tpl.content.cloneNode(true));
+          }
+        });
+      }
+    }
 
-      if (lower.includes('fone') || lower.includes('celular') || lower.includes('tv') || lower.includes('air fryer') || lower.includes('notebook')) {
+    function togglePass() {
+      const input = document.getElementById('login-pass');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim() || 'Peixinho1533';
+      enterApp(u);
+    }
+
+    function enterApp(username) {
+      state.user = username;
+      document.getElementById('badge-user').textContent = username;
+      document.getElementById('profile-username').textContent = username;
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('btn-menu').classList.remove('hidden');
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutToLogin() {
+      toggleDrawer(false);
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('btn-menu').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('side-drawer').classList.toggle('-translate-x-full', !open);
+      document.getElementById('drawer-backdrop').classList.toggle('hidden', !open);
+    }
+
+    function switchPanel(panel) {
+      toggleDrawer(false);
+      document.getElementById('panel-list').classList.add('hidden');
+      document.getElementById('panel-profile').classList.add('hidden');
+      if (panel === 'list') {
+        renderSavedList();
+        document.getElementById('panel-list').classList.remove('hidden');
+      } else if (panel === 'profile') {
+        document.getElementById('panel-profile').classList.remove('hidden');
+      }
+    }
+
+    function goHome() {
+      toggleDrawer(false);
+      document.getElementById('panel-list').classList.add('hidden');
+      document.getElementById('panel-profile').classList.add('hidden');
+      document.getElementById('results-controls').classList.add('hidden');
+      document.getElementById('product-results').classList.add('hidden');
+      document.getElementById('promo-alert-box').classList.add('hidden');
+      document.getElementById('search-hero').classList.remove('hidden');
+      document.getElementById('search-input').value = '';
+      currentProductData = null;
+    }
+
+    function buildProductData(query) {
+      const q = query.trim();
+      const lower = q.toLowerCase();
+      const isMed = lower.includes('remédio') || lower.includes('remedio') || lower.includes('dor') || lower.includes('dipirona') || lower.includes('neosaldina') || lower.includes('pressão') || lower.includes('pressao');
+
+      if (isMed) {
         return {
-          badge: 'OPTIMOSTORE • ELETRÔNICOS & CASA',
-          title: `${term} — Ficha Técnica, Provas & Ofertas`,
-          rating: '4,7 / 5,0',
-          reviewsCount: '3.890 avaliações de compradores',
-          priceHistory: 'Mínima 90d: R$ 289,00 • Média 90d: R$ 369,00 • Máxima 90d: R$ 449,00',
-          siteUrl: 'https://fischertech86.github.io/',
-          proofs: [
-            'Média acima de 4,7 estrelas com destaque para custo-benefício na categoria.',
-            'Relatos consistentes de desempenho no uso diário.',
-            'Comparativo ajuda a filtrar apenas ofertas dentro do preço regulado por você.'
-          ],
-          pros: ['Boa avaliação de compradores', 'Ficha técnica clara', 'Link direto para conferir a oferta'],
-          cons: ['Voltagem ou versão pode variar conforme anúncio', 'Preço muda conforme estoque/promoção'],
-          warning: 'Confira modelo exato, voltagem e garantia no site/loja antes de fechar a compra.',
+          title: q,
+          category: 'SAÚDE & FARMÁCIA • FICHA TÉCNICA',
+          summary: `Informações técnicas e comparativo de preços para "${q}". Em caso de dor persistente ou uso de remédio para pressão arterial, confirme com médico ou farmacêutico.`,
           specs: [
-            { label: 'MODELO / LINHA', value: term },
-            { label: 'ESPECIFICAÇÃO PRINCIPAL', value: 'Conforme ficha do fabricante' },
-            { label: 'GARANTIA', value: 'Garantia legal e suporte do fabricante' },
-            { label: 'CONTEÚDO DA EMBALAGEM', value: 'Produto principal e itens padrão' }
+            { k: 'Produto / Busca', v: q },
+            { k: 'Categoria', v: 'Medicamento / Farmácia' },
+            { k: 'Orientação', v: 'Siga a bula e consulte profissional de saúde' },
+            { k: 'Armazenamento', v: 'Local seco, arejado e longe do calor' }
           ],
-          offers: [
-            { store: 'Loja Parceira A', url: 'https://fischertech86.github.io/', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Menor preço no comparador', priceNum: 289.00, priceText: 'R$ 289,00', highlight: true },
-            { store: 'Loja Parceira B', url: 'https://fischertech86.github.io/', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'Parcelamento disponível', priceNum: 349.00, priceText: 'R$ 349,00', highlight: false },
-            { store: 'Loja Parceira C', url: 'https://fischertech86.github.io/', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Frete calculado no site', priceNum: 399.00, priceText: 'R$ 399,00', highlight: false }
+          tiers: [
+            { label: 'Mais Barato', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/60', name: `${q} — Opção Econômica`, store: 'Farmácia Popular / Parceira', price: 18.90, note: 'Menor preço encontrado à vista' },
+            { label: 'Custo-Benefício', badge: 'bg-amber-950 text-amber-300 border-amber-700/60', name: `${q} — Embalagem Regular`, store: 'Drogasil / Ultrafarma', price: 24.89, note: 'Melhor equilíbrio entre quantidade e preço' },
+            { label: 'Mais Caro', badge: 'bg-purple-950 text-purple-300 border-purple-700/60', name: `${q} — Caixa Maior / Linha Completa`, store: 'Droga Raia', price: 34.90, note: 'Maior quantidade de unidades por caixa' }
           ]
         };
       }
 
       return {
-        badge: 'OPTIMOSTORE • SUPERMERCADO & COMPRAS',
-        title: `${term} — Ficha Técnica, Provas & Ofertas`,
-        rating: '4,8 / 5,0',
-        reviewsCount: '2.150 compras avaliadas',
-        priceHistory: 'Mínima 40d: R$ 18,90 • Média 40d: R$ 22,50 • Máxima 40d: R$ 26,80',
-        siteUrl: 'https://fischertech86.github.io/',
-        proofs: [
-          'Avaliações positivas frequentes sobre qualidade, rendimento e preço.',
-          'Comparação direta entre lojas ajuda a economizar na compra.',
-          'Regulador de preço permite ver apenas opções dentro do valor desejado.'
-        ],
-        pros: ['Comparação direta por preço', 'Ficha técnica resumida e clara', 'Acesso rápido ao link do site'],
-        cons: ['Frete e validade variam por loja', 'Estoque sujeito à disponibilidade'],
-        warning: 'Confira peso, validade e condições de entrega no site antes de finalizar.',
+        title: q,
+        category: 'OPTIMOSTORE • FICHA TÉCNICA COMPLETA',
+        summary: `Análise de ficha técnica e comparação direta de "${q}" nas categorias mais barato, custo-benefício e mais caro.`,
         specs: [
-          { label: 'PRODUTO PESQUISADO', value: term },
-          { label: 'CATEGORIA', value: 'OptimosStore • Comparação de Preços' },
-          { label: 'UNIDADE DE REFERÊNCIA', value: 'Conforme embalagem informada' },
-          { label: 'DICA DE COMPRA', value: 'Use o regulador de preço para filtrar seu orçamento' }
+          { k: 'Item Pesquisado', v: q },
+          { k: 'Disponibilidade', v: 'Comparação multiloja e ofertas online' },
+          { k: 'Garantia / Qualidade', v: 'Verifique especificações do fabricante no anúncio' },
+          { k: 'Controle de Orçamento', v: 'Ajuste o regulador de preço acima' }
         ],
-        offers: [
-          { store: 'Mercado Parceiro A', url: 'https://fischertech86.github.io/', tag: 'Menor Preço', tagClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60', sub: 'Melhor valor à vista', priceNum: 18.90, priceText: 'R$ 18,90', highlight: true },
-          { store: 'Mercado Parceiro B', url: 'https://fischertech86.github.io/', tag: 'Destaque', tagClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60', sub: 'Oferta do dia', priceNum: 22.90, priceText: 'R$ 22,90', highlight: false },
-          { store: 'Mercado Parceiro C', url: 'https://fischertech86.github.io/', tag: 'Preço Médio', tagClass: 'bg-slate-800 text-slate-300 border-slate-700', sub: 'Entrega padrão', priceNum: 25.90, priceText: 'R$ 25,90', highlight: false }
+        tiers: [
+          { label: 'Mais Barato', badge: 'bg-emerald-950 text-emerald-300 border-emerald-700/60', name: `${q} — Versão Básica / Econômica`, store: 'Oferta Econômica', price: 49.90, note: 'Menor preço para gastar o mínimo' },
+          { label: 'Custo-Benefício', badge: 'bg-amber-950 text-amber-300 border-amber-700/60', name: `${q} — Recomendado Custo-Benefício`, store: 'Melhor Avaliação', price: 89.90, note: 'Melhor relação entre qualidade e valor' },
+          { label: 'Mais Caro', badge: 'bg-purple-950 text-purple-300 border-purple-700/60', name: `${q} — Linha Premium / Kit Completo`, store: 'Versão Superior', price: 149.90, note: 'Recursos extras ou maior capacidade' }
         ]
       };
     }
 
-    function formatBRL(num) {
-      return Number(num).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function getAccountBlock() {
-      try {
-        return JSON.parse(localStorage.getItem(ACCOUNT_BLOCK_KEY) || 'null');
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function hasAccount() {
-      const acc = getAccountBlock();
-      return Boolean(acc && acc.created && acc.username);
-    }
-
-    function updateVisitorNotice() {
-      const el = document.getElementById('visitor-save-notice');
-      if (!el) return;
-      el.classList.toggle('hidden', hasAccount());
-    }
-
-    function saveIsolatedDataBlock() {
-      if (!hasAccount()) return;
-      const block = {
-        savedList,
-        priceAlerts,
-        maxDesiredPrice,
-        settings: {
-          fullName: document.getElementById('cfg-fullname').value.trim(),
-          username: document.getElementById('cfg-username').value.trim(),
-          email: document.getElementById('cfg-email').value.trim(),
-          phone: document.getElementById('cfg-phone').value.trim(),
-          birthDate: document.getElementById('cfg-birthdate').value,
-          twoFA: document.getElementById('cfg-2fa').value,
-          providers: linkedProviders,
-          theme: document.getElementById('cfg-theme').value,
-          font: document.getElementById('cfg-font').value,
-          goal: document.getElementById('cfg-goal').value,
-          reminderTime: document.getElementById('cfg-reminder-time').value,
-          days: selectedDays,
-          chEmail: document.getElementById('ch-email').checked,
-          chPush: document.getElementById('ch-push').checked,
-          chWhatsapp: document.getElementById('ch-whatsapp').checked
-        }
-      };
-      localStorage.setItem(DATA_BLOCK_KEY, JSON.stringify(block));
-    }
-
-    function mountAppInfoBlocks() {
-      const tpl = document.getElementById('app-info-template');
-      if (!tpl) return;
-      ['login-app-info-slot', 'home-app-info-slot'].forEach(id => {
-        const slot = document.getElementById(id);
-        if (slot) {
-          slot.innerHTML = '';
-          slot.appendChild(tpl.content.cloneNode(true));
-        }
-      });
-    }
-
-    function renderMarketMosaic() {
-      const container = document.getElementById('market-mosaic');
-      if (!container) return;
-      let html = '';
-      for (let i = 0; i < 24; i++) {
-        const url = MARKET_PHOTOS[i % MARKET_PHOTOS.length];
-        html += `<div class="market-tile"><img src="${url}" alt="" loading="lazy" /></div>`;
-      }
-      container.innerHTML = html;
-    }
-
-    function renderBagIcons() {
-      const tpl = document.getElementById('bag-icon-tpl');
-      if (!tpl) return;
-      document.querySelectorAll('[data-bag-slot]').forEach(slot => {
-        slot.innerHTML = '';
-        slot.appendChild(tpl.content.cloneNode(true));
-      });
-    }
-
-    function updateWebBadge() {
-      const badge = document.getElementById('web-mode-badge');
-      if (!badge) return;
-      if (GEMINI_WEB_ENDPOINT) {
-        badge.textContent = 'IA + Web Conectado';
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shrink-0';
-      } else {
-        badge.textContent = 'Modo Local (API Web não configurada)';
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-500/30 shrink-0';
-      }
-    }
-
-    function notify(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-
-    function togglePassword() {
-      const i = document.getElementById('pass');
-      i.type = i.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('side-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
-      drawer.classList.toggle('-translate-x-full', !open);
-      backdrop.classList.toggle('hidden', !open);
-    }
-
-    function updateCounters() {
-      const count = savedList.length;
-      document.getElementById('drawer-list-count').textContent = String(count);
-      document.getElementById('toolbar-list-badge').textContent = String(count);
-      document.getElementById('drawer-alerts-count').textContent = String(priceAlerts.length);
-    }
-
-    function updateAccountUI() {
-      const acc = getAccountBlock();
-      const activeUser = hasAccount() ? acc.username : 'Visitante';
-      document.getElementById('status-badge').textContent = activeUser;
-      document.getElementById('status-badge-desktop').textContent = activeUser;
-      document.getElementById('btn-top-register').classList.toggle('hidden', hasAccount());
-      updateVisitorNotice();
-    }
-    function selectDrawerSection(section) {
-      toggleDrawer(false);
-
-      if (section === 'login') {
-        document.getElementById('app-home-view').classList.add('hidden');
-        document.getElementById('login-view').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-home-view').classList.remove('hidden');
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-
-      if (section === 'search') {
-        document.getElementById('search-hero').classList.remove('hidden');
-        if (currentSearchedTerm) {
-          document.getElementById('search-toolbar').classList.remove('hidden');
-          document.getElementById('product-detail-container').classList.remove('hidden');
-        }
-      } else if (section === 'list') {
-        renderSavedList();
-        document.getElementById('section-list').classList.remove('hidden');
-      } else if (section === 'alerts') {
-        renderPriceAlerts();
-        document.getElementById('section-alerts').classList.remove('hidden');
-      } else if (section === 'profile') {
-        renderProfileSummary();
-        document.getElementById('section-profile').classList.remove('hidden');
-      } else if (section === 'settings') {
-        openSettingsModal('1');
-      }
-    }
-
-    function goHomeView() {
-      enterSiteDirectly();
-      resetSearchView();
-    }
-
-    function enterSiteDirectly() {
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-home-view').classList.remove('hidden');
-      updateAccountUI();
-      updateCounters();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleClearBtn() {
-      const val = document.getElementById('search-input').value;
-      document.getElementById('btn-clear-search').classList.toggle('hidden', !val.length);
-    }
-
-    function clearSearch() {
-      document.getElementById('search-input').value = '';
-      toggleClearBtn();
-      document.getElementById('search-input').focus();
-    }
-
-    function handleSearchSubmit(e) {
+    function handleSearch(e) {
       e.preventDefault();
-      const term = document.getElementById('search-input').value.trim();
-      if (!term) return;
-      runProductSearch(term);
+      const q = document.getElementById('search-input').value.trim();
+      if (!q && !state.uploadedPhotoName) return;
+      runSearch(q || `Produto da foto (${state.uploadedPhotoName})`);
     }
 
-    function onPriceSliderChange(val) {
-      maxDesiredPrice = Number(val);
-      document.getElementById('max-price-label').textContent = formatBRL(maxDesiredPrice);
-      renderFilteredOffers();
-      if (hasAccount()) saveIsolatedDataBlock();
+    function runSearch(query) {
+      currentProductData = buildProductData(query);
+      const maxTierPrice = Math.max(...currentProductData.tiers.map(t => t.price), 500);
+      state.maxPrice = Math.max(state.maxPrice, Math.ceil(maxTierPrice));
+
+      const slider = document.getElementById('price-slider');
+      slider.max = String(Math.max(3000, Math.ceil(maxTierPrice * 2)));
+      slider.value = String(state.maxPrice);
+      document.getElementById('price-slider-value').textContent = formatBRL(state.maxPrice);
+
+      document.getElementById('search-hero').classList.add('hidden');
+      document.getElementById('results-controls').classList.remove('hidden');
+      document.getElementById('product-results').classList.remove('hidden');
+      document.getElementById('promo-alert-box').classList.remove('hidden');
+      document.getElementById('promo-product-input').value = query;
+      document.getElementById('search-status-text').textContent = `Resultados para: "${query}"`;
+
+      renderProductResults();
+      checkPromoMatches(query, currentProductData.tiers.map(t => t.price));
+      saveState();
     }
 
-    function renderFilteredOffers() {
-      const listEl = document.getElementById('offers-list-box');
-      const countEl = document.getElementById('filtered-offers-count');
-      if (!listEl) return;
-
-      const matching = currentOffersData.filter(o => o.priceNum <= maxDesiredPrice);
-      if (countEl) {
-        countEl.textContent = `Ofertas até ${formatBRL(maxDesiredPrice)}: ${matching.length} de ${currentOffersData.length}`;
-      }
-
-      if (!matching.length) {
-        listEl.innerHTML = `<div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 text-xs text-slate-300">Nenhuma oferta encontrada até ${formatBRL(maxDesiredPrice)}. Arraste o regulador de preço para cima para ver mais opções.</div>`;
-        return;
-      }
-
-      const detailTitle = `${currentSearchedTerm} — OptimosStore`;
-      listEl.innerHTML = matching.map(o => `
-        <div class="rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${o.highlight ? 'bg-[#172138] border border-[#f97316]/60' : 'bg-[#121b2e] border border-slate-800/90'}">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-sm text-white">${o.store}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${o.tagClass}">${o.tag}</span>
-            </div>
-            <div class="text-xs text-slate-400 mt-1">${o.sub}</div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
-            <div class="text-left sm:text-right mr-1">
-              <div class="text-[10px] text-slate-400">À vista / oferta</div>
-              <div class="text-base font-black text-white">${o.priceText}</div>
-            </div>
-            <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="bg-[#162035] hover:bg-[#1f2e4b] border border-slate-700 text-slate-100 font-bold text-xs px-3 py-2 rounded-lg transition">
-              Ir ao site ↗
-            </a>
-            <button type="button" onclick="addToMyList('${detailTitle.replace(/'/g, "\\'")}', '${o.store}', '${o.priceText}')" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
-              + Lista
-            </button>
-          </div>
-        </div>
-      `).join('');
+    function updatePriceFilter(val) {
+      state.maxPrice = Number(val);
+      document.getElementById('price-slider-value').textContent = formatBRL(state.maxPrice);
+      renderProductResults();
+      saveState();
     }
 
-    function runProductSearch(term) {
-      currentSearchedTerm = term;
-      document.getElementById('search-input').value = term;
-      toggleClearBtn();
+    function renderProductResults() {
+      if (!currentProductData) return;
+      const filteredTiers = currentProductData.tiers.filter(t => t.price <= state.maxPrice);
+      document.getElementById('price-match-info').textContent =
+        `Dentro do seu preço (${formatBRL(state.maxPrice)}): ${filteredTiers.length} de ${currentProductData.tiers.length} opções`;
 
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-home-view').classList.remove('hidden');
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-
-      const hero = document.getElementById('search-hero');
-      hero.classList.remove('min-h-[82vh]', 'pb-12');
-      hero.classList.add('pt-2', 'pb-4');
-
-      const toolbar = document.getElementById('search-toolbar');
-      toolbar.classList.remove('hidden');
-      document.getElementById('ai-status-text').textContent = `OptimosStore + Assistente IA para: "${term}"`;
-
-      const profile = buildProductProfile(term);
-      currentOffersData = profile.offers.slice().sort((a, b) => a.priceNum - b.priceNum);
-
-      const highestPrice = Math.max(...currentOffersData.map(o => o.priceNum), 500);
-      maxDesiredPrice = Math.max(maxDesiredPrice, Math.ceil(highestPrice));
-      const slider = document.getElementById('max-price-slider');
-      slider.max = String(Math.max(3500, Math.ceil(highestPrice * 2)));
-      slider.value = String(maxDesiredPrice);
-      document.getElementById('max-price-label').textContent = formatBRL(maxDesiredPrice);
-
-      const container = document.getElementById('product-detail-container');
-      container.classList.remove('hidden');
-
-      const proofsHtml = profile.proofs.map(p => `<li class="text-xs text-slate-200">• ${p}</li>`).join('');
-      const prosHtml = profile.pros.map(p => `<li class="text-xs text-emerald-300">✓ ${p}</li>`).join('');
-      const consHtml = profile.cons.map(c => `<li class="text-xs text-amber-300">! ${c}</li>`).join('');
-      const specsHtml = profile.specs.map(sp => `
-        <div class="bg-[#121b2e] border border-slate-800/80 rounded-xl p-3.5">
-          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">${sp.label}</div>
-          <div class="text-xs font-semibold text-slate-100">${sp.value}</div>
+      const specsHtml = currentProductData.specs.map(s => `
+        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase text-slate-400">${s.k}</div>
+          <div class="text-xs font-semibold text-white mt-0.5">${s.v}</div>
         </div>
       `).join('');
 
-      container.innerHTML = `
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-4">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="flex items-center gap-2 text-[11px] font-extrabold tracking-wide text-[#f97316] uppercase">
-              <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
-              <span>${profile.badge}</span>
-            </span>
-            <span class="text-xs font-bold bg-amber-950/70 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-full">
-              ★ ${profile.rating} (${profile.reviewsCount})
-            </span>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      const tiersHtml = filteredTiers.length
+        ? filteredTiers.map(t => `
+          <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${profile.title}</h2>
-              <p class="text-xs text-[#fb923c] font-semibold mt-1">${profile.priceHistory}</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-white">${t.name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${t.badge}">${t.label}</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-1">${t.store} • ${t.note}</div>
             </div>
-            <a href="${profile.siteUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2.5 rounded-xl shrink-0 text-center transition">
-              Acessar Site ↗
-            </a>
-          </div>
-
-          <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 space-y-2">
-            <div class="text-xs font-bold text-white">Provas de que o produto é bom</div>
-            <ul class="space-y-1.5">${proofsHtml}</ul>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80">
-              <ul class="space-y-1">${prosHtml}</ul>
-              <ul class="space-y-1">${consHtml}</ul>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="text-base font-black text-[#fb923c]">${formatBRL(t.price)}</span>
+              <button type="button" onclick="addToSavedList('${t.name.replace(/'/g, "\\'")}', '${t.label}', ${t.price})" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                + Lista
+              </button>
             </div>
           </div>
+        `).join('')
+        : `<div class="bg-[#121b2e] border border-slate-800 rounded-xl p-4 text-xs text-slate-300">Nenhuma opção até ${formatBRL(state.maxPrice)}. Aumente o regulador de preço acima para ver mais opções.</div>`;
 
-          <div class="bg-red-950/40 border border-red-700/60 rounded-xl px-3.5 py-2.5 text-xs text-red-200">
-            ${profile.warning}
-          </div>
-
-          <div class="pt-2 border-t border-slate-800/80 space-y-2.5">
-            <h3 class="text-xs font-bold text-slate-200">Ficha Técnica Completa</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${specsHtml}</div>
-          </div>
+      document.getElementById('product-results').innerHTML = `
+        <div class="card-surface rounded-2xl p-5 space-y-4 shadow-xl">
+          <div class="text-[11px] font-extrabold uppercase tracking-wide text-[#f97316]">${currentProductData.category}</div>
+          <h2 class="text-lg sm:text-xl font-black text-white">${currentProductData.title}</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">${currentProductData.summary}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${specsHtml}</div>
         </div>
 
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2 text-xs font-bold text-white">
-              <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
-              <span>Comparativo de Preços & Links do Site</span>
-            </div>
-            <span class="text-[11px] text-slate-400">Filtrado pelo seu preço máximo</span>
-          </div>
-          <div id="offers-list-box" class="space-y-2.5"></div>
-        </div>
-
-        <div class="surface-card bg-[#0d1424]/95 border border-slate-800/90 rounded-2xl p-5 shadow-xl space-y-3.5">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#f97316] flex items-center justify-center text-white font-black text-sm shrink-0">✦</div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Assistente IA (Conexão Web Configurável)</h3>
-              <p class="text-xs text-slate-400">Pergunte sobre o produto, alternativas ou atenção à pressão arterial</p>
-            </div>
-          </div>
-
-          <form onsubmit="handleAiQuestion(event)" class="flex gap-2">
-            <input id="ai-question-input" type="text" placeholder="Pergunte ao assistente sobre este produto..." class="input-field flex-1 bg-[#162035] border border-slate-700/80 focus:border-[#f97316] rounded-xl px-3.5 py-2.5 text-xs outline-none" />
-            <button type="submit" class="bg-[#e67e22] hover:bg-[#f97316] text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
-              Perguntar
-            </button>
-          </form>
-
-          <div id="ai-answer-box" class="hidden bg-[#121b2e] border border-[#f97316]/40 rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed"></div>
+        <div class="card-surface rounded-2xl p-5 space-y-3 shadow-xl">
+          <h3 class="text-sm font-bold text-white">Mais Barato • Custo-Benefício • Mais Caro</h3>
+          <div class="space-y-2.5">${tiersHtml}</div>
         </div>
       `;
-
-      renderFilteredOffers();
+    }
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.uploadedPhotoName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('photo-preview-img').src = reader.result;
+        document.getElementById('photo-preview-name').textContent = file.name;
+        document.getElementById('photo-preview-box').classList.remove('hidden');
+        appendGeminiMessage('Gemini • OptimosStore', `Recebi a foto "${file.name}". Digite o nome do produto ou pergunte o que deseja saber sobre ela!`);
+        saveState();
+      };
+      reader.readAsDataURL(file);
     }
 
-    async function askAssistant(question) {
-      const box = document.getElementById('ai-answer-box');
-      if (!box) return;
-      box.classList.remove('hidden');
-      box.innerHTML = `<span class="text-slate-400">Consultando assistente...</span>`;
-
-      if (GEMINI_WEB_ENDPOINT) {
-        try {
-          const res = await fetch(GEMINI_WEB_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: question, product: currentSearchedTerm })
-          });
-          const data = await res.json();
-          const answerText = data.answer || data.reply || data.text || 'Resposta recebida do serviço web.';
-          box.innerHTML = `<strong class="text-[#fb923c]">Assistente (Web):</strong> ${answerText}`;
-          return;
-        } catch (err) {
-          box.innerHTML = `<strong class="text-red-300">Erro na conexão web:</strong> Não foi possível alcançar o endpoint configurado (${err.message}).`;
-          return;
-        }
-      }
-
-      box.innerHTML = `<strong class="text-[#fb923c]">Resposta local (sem conexão web ativa):</strong> Para "${question}" em <strong>${currentSearchedTerm}</strong>, veja as ofertas até ${formatBRL(maxDesiredPrice)}, confira a ficha técnica acima e conecte um endpoint em <code class="text-orange-300">GEMINI_WEB_ENDPOINT</code> para buscas ao vivo na internet.`;
+    function clearPhoto() {
+      state.uploadedPhotoName = '';
+      document.getElementById('camera-photo-input').value = '';
+      document.getElementById('photo-preview-box').classList.add('hidden');
+      saveState();
     }
 
-    function handleAiQuestion(e) {
+    function createPromoAlert(e) {
       e.preventDefault();
-      const input = document.getElementById('ai-question-input');
-      const q = input.value.trim();
-      if (!q) return;
-      askAssistant(q);
-      input.value = '';
+      const product = document.getElementById('promo-product-input').value.trim();
+      const targetPrice = Number(document.getElementById('promo-target-input').value);
+      if (!product || !targetPrice) return;
+
+      state.promoAlerts.unshift({ id: Date.now(), product, targetPrice });
+      document.getElementById('promo-target-input').value = '';
+      renderPromoAlertsList();
+      checkPromoMatches(product, currentProductData ? currentProductData.tiers.map(t => t.price) : [targetPrice]);
+      saveState();
     }
 
-    function resetSearchView() {
-      currentSearchedTerm = '';
-      currentOffersData = [];
-      document.getElementById('search-input').value = '';
-      toggleClearBtn();
-      document.getElementById('search-toolbar').classList.add('hidden');
-      document.getElementById('product-detail-container').classList.add('hidden');
-      document.getElementById('section-list').classList.add('hidden');
-      document.getElementById('section-alerts').classList.add('hidden');
-      document.getElementById('section-profile').classList.add('hidden');
-      const hero = document.getElementById('search-hero');
-      hero.classList.remove('pt-2', 'pb-4');
-      hero.classList.add('min-h-[82vh]', 'pb-12');
-      hero.classList.remove('hidden');
-      updateVisitorNotice();
-    }
-
-    function addToMyList(product, store, price) {
-      savedList.push({ id: Date.now(), product, store, price });
-      updateCounters();
-      if (hasAccount()) {
-        saveIsolatedDataBlock();
-        notify(`${product} (${price}) salvo no bloco separado da sua conta!`);
-      } else {
-        notify('Se você não criar uma conta, não vai salvar as coisas que você fizer no site.');
+    function checkPromoMatches(productName, prices) {
+      const banner = document.getElementById('promo-triggered-banner');
+      if (!banner) return;
+      const hit = state.promoAlerts.find(a =>
+        productName.toLowerCase().includes(a.product.toLowerCase()) ||
+        a.product.toLowerCase().includes(productName.toLowerCase())
+      );
+      if (hit) {
+        const bestPrice = Math.min(...prices, hit.targetPrice);
+        banner.classList.remove('hidden');
+        banner.textContent = `🎉 PROMOÇÃO ENCONTRADA PARA "${hit.product}"! Valor dentro do seu alerta (${formatBRL(bestPrice)} / alvo ${formatBRL(hit.targetPrice)}).`;
       }
     }
 
-    function removeFromMyList(id) {
-      savedList = savedList.filter(item => item.id !== id);
-      if (hasAccount()) saveIsolatedDataBlock();
-      updateCounters();
+    function removePromoAlert(id) {
+      state.promoAlerts = state.promoAlerts.filter(a => a.id !== id);
+      renderPromoAlertsList();
+      saveState();
+    }
+
+    function renderPromoAlertsList() {
+      const box = document.getElementById('promo-alerts-list');
+      if (!box) return;
+      if (!state.promoAlerts.length) {
+        box.innerHTML = '<p class="text-slate-400">Nenhum alerta de promoção criado ainda.</p>';
+        return;
+      }
+      box.innerHTML = state.promoAlerts.map(a => `
+        <div class="bg-[#121b2e] border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span><strong class="text-white">${a.product}</strong> • Alerta até <strong class="text-emerald-400">${formatBRL(a.targetPrice)}</strong></span>
+          <button type="button" onclick="removePromoAlert(${a.id})" class="text-red-400 hover:underline cursor-pointer">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function addToSavedList(name, tierLabel, price) {
+      state.savedList.push({ id: Date.now(), name, tierLabel, price });
       renderSavedList();
+      saveState();
     }
 
     function renderSavedList() {
-      const box = document.getElementById('saved-list-items');
-      if (!savedList.length) {
-        box.innerHTML = '<p class="text-slate-400">Sua lista de preços está vazia. Clique em "+ Lista" em qualquer oferta.</p>';
+      const box = document.getElementById('saved-list-container');
+      if (!box) return;
+      if (!state.savedList.length) {
+        box.innerHTML = '<p class="text-slate-400">Sua lista está vazia. Clique em "+ Lista" em qualquer opção.</p>';
         return;
       }
-      box.innerHTML = savedList.map(item => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
+      box.innerHTML = state.savedList.map(item => `
+        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
           <div>
-            <div class="font-bold text-white">${item.product}</div>
-            <div class="text-[11px] text-slate-400">${item.store} • <span class="text-[#fb923c] font-bold">${item.price}</span></div>
+            <div class="font-bold text-white">${item.name}</div>
+            <div class="text-[11px] text-slate-400">${item.tierLabel} • <span class="text-[#fb923c] font-bold">${formatBRL(item.price)}</span></div>
           </div>
-          <button type="button" onclick="removeFromMyList(${item.id})" class="text-xs text-red-400 hover:underline cursor-pointer">Remover</button>
+          <button type="button" onclick="removeSavedItem(${item.id})" class="text-red-400 hover:underline cursor-pointer">Excluir</button>
         </div>
       `).join('');
     }
 
-    function addPriceAlert(e) {
+    function removeSavedItem(id) {
+      state.savedList = state.savedList.filter(i => i.id !== id);
+      renderSavedList();
+      saveState();
+    }
+
+    function renderCounts() {
+      const c = String(state.savedList.length);
+      const a = String(state.promoAlerts.length);
+      ['drawer-list-count', 'btn-list-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = c;
+      });
+      ['drawer-alerts-count', 'btn-alerts-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = a;
+      });
+    }
+
+    function appendGeminiMessage(sender, text) {
+      const box = document.getElementById('gemini-messages');
+      if (!box) return;
+      const isUser = sender === 'Você';
+      const card = document.createElement('div');
+      card.className = isUser
+        ? 'bg-[#1e293b] border border-slate-700 rounded-xl p-3 text-white'
+        : 'bg-[#121b2e] border border-[#f97316]/40 rounded-xl p-3 text-slate-200 leading-relaxed';
+      card.innerHTML = `<strong class="${isUser ? 'text-white' : 'text-[#fb923c]'}">${sender}:</strong> ${text}`;
+      box.appendChild(card);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function quickAsk(question) {
+      document.getElementById('gemini-prompt').value = question;
+      appendGeminiMessage('Você', question);
+      replyGemini(question);
+    }
+
+    function handleGeminiChat(e) {
       e.preventDefault();
-      const prod = document.getElementById('alert-product-input').value.trim();
-      const target = document.getElementById('alert-target-input').value.trim();
-      if (!prod || !target) return;
-      priceAlerts.push({ id: Date.now(), prod, target });
-      document.getElementById('alert-product-input').value = '';
-      document.getElementById('alert-target-input').value = '';
-      updateCounters();
-      renderPriceAlerts();
-      if (hasAccount()) {
-        saveIsolatedDataBlock();
-        notify('Alerta salvo no bloco separado da sua conta!');
-      } else {
-        notify('Se você não criar uma conta, não vai salvar as coisas que você fizer no site.');
-      }
+      const input = document.getElementById('gemini-prompt');
+      const q = input.value.trim();
+      if (!q) return;
+      appendGeminiMessage('Você', q);
+      input.value = '';
+      replyGemini(q);
     }
 
-    function removePriceAlert(id) {
-      priceAlerts = priceAlerts.filter(a => a.id !== id);
-      if (hasAccount()) saveIsolatedDataBlock();
-      updateCounters();
-      renderPriceAlerts();
+    function replyGemini(q) {
+      const prodName = currentProductData ? currentProductData.title : 'o produto selecionado';
+      const photoNote = state.uploadedPhotoName ? ` Com base na foto "${state.uploadedPhotoName}",` : '';
+      const answer = `${photoNote} para <strong>${prodName}</strong>: a opção <em>Mais Barata</em> ajuda a economizar na hora, a <em>Custo-Benefício</em> equilibra qualidade e preço, e a <em>Mais Caro</em> entrega mais recursos ou quantidade. Ajuste o regulador de preço para ${formatBRL(state.maxPrice)} e ative o alerta de promoção se quiser acompanhar queda de valor. (${q})`;
+      appendGeminiMessage('Gemini • OptimosStore', answer);
     }
 
-    function renderPriceAlerts() {
-      const box = document.getElementById('alerts-list-items');
-      if (!priceAlerts.length) {
-        box.innerHTML = '<p class="text-slate-400">Nenhum alerta ativo no momento.</p>';
-        return;
-      }
-      box.innerHTML = priceAlerts.map(a => `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-white">${a.prod}</div>
-            <div class="text-[11px] text-[#fb923c]">Preço alvo: ${a.target}</div>
-          </div>
-          <button type="button" onclick="removePriceAlert(${a.id})" class="text-xs text-red-400 hover:underline cursor-pointer">Excluir</button>
-        </div>
-      `).join('');
-    }
-    function renderProfileSummary() {
-      const acc = getAccountBlock();
-      const user = hasAccount() ? acc.username : 'Visitante';
-      const email = hasAccount() ? (document.getElementById('cfg-email').value.trim() || acc.email || 'Não informado') : 'Não informado';
-      const goal = document.getElementById('cfg-goal').value;
-      document.getElementById('profile-summary-card').innerHTML = `
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[10px] text-slate-400 uppercase">Usuário</div>
-          <div class="font-bold text-white mt-0.5">${user}</div>
-        </div>
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5">
-          <div class="text-[10px] text-slate-400 uppercase">E-mail Principal</div>
-          <div class="font-bold text-white mt-0.5">${email}</div>
-        </div>
-        <div class="bg-[#121b2e] border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
-          <div class="text-[10px] text-slate-400 uppercase">Objetivo</div>
-          <div class="font-bold text-[#fb923c] mt-0.5">${goal}</div>
-        </div>
-      `;
-    }
-
-    function openSettingsModal(tab = '1') {
-      toggleDrawer(false);
-      switchSettingsTab(tab);
-      const modal = document.getElementById('settings-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSettingsModal() {
-      const modal = document.getElementById('settings-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function switchSettingsTab(tabId) {
-      document.querySelectorAll('.cfg-tab').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
-          ? 'cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition bg-[#e67e22] text-white font-bold'
-          : 'cfg-tab px-3.5 py-2 rounded-lg shrink-0 cursor-pointer transition bg-[#121b2e] text-slate-300 hover:bg-[#1a2640]';
-      });
-      document.querySelectorAll('.cfg-panel').forEach(panel => {
-        panel.classList.toggle('hidden', panel.id !== 'cfg-tab-' + tabId);
-      });
-    }
-
-    function checkUsernameAvailability() {
-      const u = document.getElementById('cfg-username').value.trim();
-      const statusEl = document.getElementById('username-status');
-      if (!u) {
-        statusEl.textContent = 'Digite um nome de usuário para verificar disponibilidade.';
-        return;
-      }
-      statusEl.textContent = `Disponível! "${u}" pode ser usado.`;
-    }
-
-    function discardSettingsChanges() {
-      loadIsolatedDataBlock();
-      notify('Alterações descartadas.');
-    }
-
-    function updatePassStrength() {
-      const val = document.getElementById('cfg-new-pass').value;
-      const bar = document.getElementById('pass-strength-bar');
-      const label = document.getElementById('pass-strength-label');
-      let score = 0;
-      if (val.length >= 6) score += 35;
-      if (/[A-Z]/.test(val)) score += 25;
-      if (/[0-9]/.test(val)) score += 20;
-      if (/[^A-Za-z0-9]/.test(val)) score += 20;
-
-      bar.style.width = score + '%';
-      if (score < 40) {
-        bar.className = 'h-full bg-red-500 transition-all';
-        label.textContent = 'Fraca';
-        label.className = 'font-bold text-red-400';
-      } else if (score < 75) {
-        bar.className = 'h-full bg-amber-400 transition-all';
-        label.textContent = 'Média';
-        label.className = 'font-bold text-amber-400';
-      } else {
-        bar.className = 'h-full bg-emerald-400 transition-all';
-        label.textContent = 'Forte';
-        label.className = 'font-bold text-emerald-400';
-      }
-    }
-
-    function toggleProvider(name) {
-      if (linkedProviders.includes(name)) {
-        linkedProviders = linkedProviders.filter(p => p !== name);
-      } else {
-        linkedProviders.push(name);
-      }
-      renderProviders();
-    }
-
-    function renderProviders() {
-      ['Google', 'Apple', 'Microsoft'].forEach(name => {
-        const btn = document.getElementById('prov-' + name);
-        if (!btn) return;
-        const active = linkedProviders.includes(name);
-        btn.className = active
-          ? 'bg-[#e67e22]/25 border border-[#f97316] text-[#fb923c] py-2 rounded-lg font-bold cursor-pointer'
-          : 'bg-[#162035] border border-slate-700 py-2 rounded-lg font-semibold cursor-pointer';
-      });
-    }
-
-    function toggleDay(day) {
-      if (selectedDays.includes(day)) {
-        selectedDays = selectedDays.filter(d => d !== day);
-      } else {
-        selectedDays.push(day);
-      }
-      renderDays();
-    }
-
-    function renderDays() {
-      document.querySelectorAll('.day-btn').forEach(btn => {
-        const active = selectedDays.includes(btn.dataset.day);
-        btn.className = active
-          ? 'day-btn px-2.5 py-1 rounded bg-[#e67e22] text-white font-bold cursor-pointer'
-          : 'day-btn px-2.5 py-1 rounded bg-[#162035] border border-slate-700 cursor-pointer';
-      });
-    }
-
-    function applyTheme(mode) {
-      document.body.classList.toggle('light-mode', mode === 'light');
-    }
-
-    function applyFontSize(size) {
-      document.body.style.fontSize = size;
-    }
-
-    function saveAllSettings() {
-      const username = document.getElementById('cfg-username').value.trim();
-      const email = document.getElementById('cfg-email').value.trim();
-      const theme = document.getElementById('cfg-theme').value;
-      const font = document.getElementById('cfg-font').value;
-
-      applyTheme(theme);
-      applyFontSize(font);
-      closeSettingsModal();
-
-      if (hasAccount()) {
-        const currentAcc = getAccountBlock();
-        localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
-          ...currentAcc,
-          created: true,
-          username: username || currentAcc.username,
-          email: email || currentAcc.email || ''
-        }));
-        saveIsolatedDataBlock();
-        updateAccountUI();
-        notify('Configurações salvas no bloco separado da conta!');
-      } else {
-        notify('Alterações aplicadas nesta sessão.');
-      }
-    }
-
-    function loadIsolatedDataBlock() {
-      if (!hasAccount()) return;
-      try {
-        const block = JSON.parse(localStorage.getItem(DATA_BLOCK_KEY) || 'null');
-        if (!block) return;
-        savedList = Array.isArray(block.savedList) ? block.savedList : [];
-        priceAlerts = Array.isArray(block.priceAlerts) ? block.priceAlerts : [];
-        if (typeof block.maxDesiredPrice === 'number') maxDesiredPrice = block.maxDesiredPrice;
-        const s = block.settings || {};
-        if (s.fullName) document.getElementById('cfg-fullname').value = s.fullName;
-        if (s.username) {
-          document.getElementById('cfg-username').value = s.username;
-          checkUsernameAvailability();
-        }
-        if (s.email) document.getElementById('cfg-email').value = s.email;
-        if (s.phone) document.getElementById('cfg-phone').value = s.phone;
-        if (s.birthDate) document.getElementById('cfg-birthdate').value = s.birthDate;
-        if (s.twoFA) document.getElementById('cfg-2fa').value = s.twoFA;
-        if (Array.isArray(s.providers)) linkedProviders = s.providers;
-        if (s.theme) {
-          document.getElementById('cfg-theme').value = s.theme;
-          applyTheme(s.theme);
-        }
-        if (s.font) {
-          document.getElementById('cfg-font').value = s.font;
-          applyFontSize(s.font);
-        }
-        if (s.goal) document.getElementById('cfg-goal').value = s.goal;
-        if (s.reminderTime) document.getElementById('cfg-reminder-time').value = s.reminderTime;
-        if (Array.isArray(s.days)) selectedDays = s.days;
-        document.getElementById('ch-email').checked = s.chEmail !== false;
-        document.getElementById('ch-push').checked = s.chPush !== false;
-        document.getElementById('ch-whatsapp').checked = Boolean(s.chWhatsapp);
-      } catch (err) {
-        localStorage.removeItem(DATA_BLOCK_KEY);
-      }
-    }
-
-    function openInfoModal(title, text) {
+    function openModal(title, body) {
       document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = `<p>${text}</p><button type="button" onclick="closeModal()" class="mt-4 w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2 rounded-lg cursor-pointer">Fechar</button>`;
-      const m = document.getElementById('app-modal');
+      document.getElementById('modal-body').textContent = body;
+      const m = document.getElementById('info-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
-    }
-
-    function openForgotModal() {
-      openInfoModal('Esqueceu a Senha', 'Abra Configurações → 2. Segurança & Acesso para redefinir sua senha.');
-    }
-
-    function openRegisterModal() {
-      document.getElementById('modal-title').textContent = 'Criar Conta no OptimosStore';
-      document.getElementById('modal-body').innerHTML = `
-        <form onsubmit="saveRegister(event)" class="space-y-3">
-          <div>
-            <label class="block font-semibold mb-1">Usuário ou E-mail</label>
-            <input id="reg-u" type="text" required placeholder="Digite seu usuário ou e-mail" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Senha</label>
-            <input id="reg-p" type="password" required minlength="4" placeholder="Crie uma senha" class="input-field w-full bg-[#162035] border border-slate-700 rounded-lg px-3 py-2 outline-none" />
-          </div>
-          <button type="submit" class="w-full bg-[#e67e22] hover:bg-[#f97316] text-white font-bold py-2.5 rounded-lg cursor-pointer">Criar Conta</button>
-        </form>`;
-      const m = document.getElementById('app-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function saveRegister(e) {
-      e.preventDefault();
-      const u = document.getElementById('reg-u').value.trim();
-      const p = document.getElementById('reg-p').value;
-      if (!u) return;
-
-      const isEmail = u.includes('@');
-      localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
-        created: true,
-        username: u,
-        email: isEmail ? u : '',
-        pass: p
-      }));
-
-      document.getElementById('cfg-username').value = u;
-      if (isEmail) document.getElementById('cfg-email').value = u;
-      checkUsernameAvailability();
-      saveIsolatedDataBlock();
-
-      closeModal();
-      enterSiteDirectly();
-      notify('Conta criada! Dados salvos em bloco separado no navegador.');
     }
 
     function closeModal() {
-      const m = document.getElementById('app-modal');
+      const m = document.getElementById('info-modal');
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('user').value.trim();
-      const p = document.getElementById('pass').value;
-      if (!u) return;
-
-      const isEmail = u.includes('@');
-      localStorage.setItem(ACCOUNT_BLOCK_KEY, JSON.stringify({
-        created: true,
-        username: u,
-        email: isEmail ? u : '',
-        pass: p
-      }));
-
-      document.getElementById('cfg-username').value = u;
-      if (isEmail) document.getElementById('cfg-email').value = u;
-      checkUsernameAvailability();
-      loadIsolatedDataBlock();
-      saveIsolatedDataBlock();
-      enterSiteDirectly();
-      notify('Acesso concluído!');
-    }
-
-    function handleLogout() {
-      toggleDrawer(false);
-      localStorage.removeItem(ACCOUNT_BLOCK_KEY);
-      localStorage.removeItem(DATA_BLOCK_KEY);
-      savedList = [];
-      priceAlerts = [];
-      document.getElementById('user').value = '';
-      document.getElementById('pass').value = '';
-      document.getElementById('cfg-fullname').value = '';
-      document.getElementById('cfg-username').value = '';
-      document.getElementById('cfg-email').value = '';
-      document.getElementById('cfg-phone').value = '';
-      document.getElementById('cfg-birthdate').value = '';
-      checkUsernameAvailability();
-      updateAccountUI();
-      updateCounters();
-      document.getElementById('app-home-view').classList.add('hidden');
-      document.getElementById('login-view').classList.remove('hidden');
-      notify('Você saiu da conta.');
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      renderMarketMosaic();
-      renderBagIcons();
-      mountAppInfoBlocks();
-      updateWebBadge();
-
-      if (hasAccount()) {
-        const acc = getAccountBlock();
-        document.getElementById('cfg-username').value = acc.username || '';
-        if (acc.email) document.getElementById('cfg-email').value = acc.email;
-        checkUsernameAvailability();
-        loadIsolatedDataBlock();
-      } else {
-        localStorage.removeItem(ACCOUNT_BLOCK_KEY);
-        localStorage.removeItem(DATA_BLOCK_KEY);
-      }
-
-      renderProviders();
-      renderDays();
-      updateAccountUI();
-      updateCounters();
-      enterSiteDirectly();
+      renderMosaicAndFooters();
+      loadState();
     });
   </script>
 </body>
 </html>
-
-
