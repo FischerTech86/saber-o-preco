@@ -1,1 +1,196 @@
-blocos.html
+<style>
+  .blocos-wrapper {
+    padding: 32px;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .blocos-header {
+    margin-bottom: 24px;
+  }
+
+  .blocos-header h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: #f8fafc;
+  }
+
+  .blocos-header p {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .grade-blocos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .bloco-card {
+    background-color: #131b2e;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    height: 115px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bloco-card:hover {
+    background-color: #19233b;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+  }
+
+  .bloco-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #60a5fa;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .bloco-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  /* Estilo exclusivo do bloco de adicionar */
+  .bloco-card.bloco-adicionar {
+    border: 1px dashed #334155;
+    background-color: transparent;
+  }
+
+  .bloco-card.bloco-adicionar:hover {
+    border-color: #2563eb;
+    background-color: rgba(37, 99, 235, 0.08);
+  }
+
+  .bloco-card.bloco-adicionar .icone-mais {
+    font-size: 26px;
+    color: #2563eb;
+    line-height: 1;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+</style>
+
+<section class="blocos-wrapper">
+  <div class="blocos-header">
+    <h2>OptimosStore — Departamentos</h2>
+    <p>Escolha uma categoria para explorar produtos ou adicione uma nova seção</p>
+  </div>
+
+  <div class="grade-blocos" id="grade-blocos">
+    <!-- Periféricos e Setup -->
+    <div class="bloco-card" data-departamento="Periféricos" data-nome="Mouses" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Periféricos</span>
+      <h3>Mouses</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Periféricos" data-nome="Teclados" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Periféricos</span>
+      <h3>Teclados</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Periféricos" data-nome="Headsets e Áudio" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Periféricos</span>
+      <h3>Headsets e Áudio</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Periféricos" data-nome="Mousepads" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Periféricos</span>
+      <h3>Mousepads</h3>
+    </div>
+
+    <!-- Hardware e Monitores -->
+    <div class="bloco-card" data-departamento="Hardware" data-nome="Monitores" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Hardware</span>
+      <h3>Monitores</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Hardware" data-nome="Placas de Vídeo" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Hardware</span>
+      <h3>Placas de Vídeo</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Hardware" data-nome="Processadores" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Hardware</span>
+      <h3>Processadores</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Hardware" data-nome="Gabinetes e Refrigeração" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Hardware</span>
+      <h3>Gabinetes</h3>
+    </div>
+
+    <!-- Mobile e Acessórios -->
+    <div class="bloco-card" data-departamento="Mobile" data-nome="Smartphones" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Mobile</span>
+      <h3>Smartphones</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Acessórios" data-nome="Cabos e Adaptadores" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Acessórios</span>
+      <h3>Cabos e Adaptadores</h3>
+    </div>
+
+    <!-- Destaques da Loja -->
+    <div class="bloco-card" data-departamento="Destaques" data-nome="Ofertas e Promoções" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Destaques</span>
+      <h3>Ofertas</h3>
+    </div>
+
+    <div class="bloco-card" data-departamento="Destaques" data-nome="Lançamentos" onclick="selecionarBlocoLoja(this)">
+      <span class="bloco-tag">Destaques</span>
+      <h3>Lançamentos</h3>
+    </div>
+
+    <!-- Bloco de Adicionar Categoria -->
+    <div class="bloco-card bloco-adicionar" id="btn-adicionar-bloco" onclick="criarNovoBlocoLoja()">
+      <span class="icone-mais">+</span>
+      <h3>Adicionar</h3>
+    </div>
+  </div>
+</section>
+
+<script>
+  function selecionarBlocoLoja(elemento) {
+    const departamento = elemento.getAttribute('data-departamento');
+    const nome = elemento.getAttribute('data-nome');
+    // Dispara evento para abrir os produtos dessa categoria
+    document.dispatchEvent(new CustomEvent('categoriaSelecionada', {
+      detail: { departamento, nome }
+    }));
+  }
+
+  function criarNovoBlocoLoja() {
+    const titulo = prompt('Digite o nome da nova categoria de produtos:');
+    if (!titulo || titulo.trim() === '') return;
+
+    const departamento = prompt('Digite o departamento (ex: Periféricos, Hardware, Ofertas):') || 'Personalizado';
+    const grade = document.getElementById('grade-blocos');
+    const btnAdicionar = document.getElementById('btn-adicionar-bloco');
+
+    const novoCard = document.createElement('div');
+    novoCard.className = 'bloco-card';
+    novoCard.setAttribute('data-departamento', departamento.trim());
+    novoCard.setAttribute('data-nome', titulo.trim());
+    novoCard.onclick = function() { selecionarBlocoLoja(this); };
+
+    novoCard.innerHTML = `
+      <span class="bloco-tag">${departamento.trim()}</span>
+      <h3>${titulo.trim()}</h3>
+    `;
+
+    grade.insertBefore(novoCard, btnAdicionar);
+  }
+</script>
